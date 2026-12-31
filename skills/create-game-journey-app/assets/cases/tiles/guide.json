@@ -1,0 +1,87 @@
+{
+  "title": "Turns & Tiles",
+  "scope": {
+    "kind": "finite",
+    "label": "Two moves",
+    "detail": "Both moves in this synthetic puzzle. Solve them in either order."
+  },
+  "routeLabel": "Moves",
+  "steps": [
+    {
+      "id": "trade",
+      "title": "Swap the tiles",
+      "description": "Swap the two striped tiles. Watch for the green outline.",
+      "safe": {
+        "display": "open",
+        "finish": "Both striped tiles have a green outline."
+      },
+      "media": [
+        {
+          "kind": "image",
+          "src": "/media/swap.webp",
+          "alt": "Two striped tiles framed in green.",
+          "caption": "Both frames turn green after the swap.",
+          "safe": true
+        },
+        {
+          "kind": "video",
+          "src": "/media/swap.webm",
+          "alt": "The two tiles exchange places, then their frames light up.",
+          "caption": "Watch the swap and check both frames.",
+          "transcript": [
+            "Swap the two striped tiles.",
+            "Check for a green outline around each tile."
+          ],
+          "safe": true
+        }
+      ]
+    },
+    {
+      "id": "west",
+      "title": "Face west",
+      "description": "Rotate the arrow until its point faces the left edge.",
+      "safe": {
+        "display": "protected",
+        "title": "Set the arrow",
+        "hint": "Use the rotation control.",
+        "finish": "The arrow frame lights up."
+      },
+      "help": [
+        {
+          "id": "rim",
+          "kind": "hint",
+          "cue": "Give me a small hint",
+          "steps": [
+            { "action": "Compare the arrow tip with the four edges of the board.", "expect": "One edge has a matching notch." }
+          ]
+        },
+        {
+          "id": "turn",
+          "kind": "method",
+          "cue": "Show the exact moves",
+          "steps": [
+            { "action": "Select the bronze arrow tile.", "expect": "A rotation handle appears above this tile." },
+            { "action": "Turn it one quarter at a time. Stop when the tip points left.", "expect": "The frame turns green on the matching edge." }
+          ]
+        },
+        {
+          "id": "focus",
+          "kind": "problem",
+          "cue": "I see stripes and no handle",
+          "steps": [
+            { "action": "Leave the swap control and select the square with a single solid shape.", "expect": "The two striped squares are no longer selected together." }
+          ],
+          "link": "trade"
+        }
+      ],
+      "media": [
+        {
+          "kind": "image",
+          "src": "/media/arrow.webp",
+          "alt": "A bronze arrow pointing left in a green frame.",
+          "caption": "Point the arrow west to light up the frame."
+        }
+      ]
+    }
+  ]
+}

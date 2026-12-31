@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "scope": "Fictional valley. One save, switchable difficulty and water level. The proof rules hold throughout both changes.",
+  "components": [
+    {
+      "id": "valley",
+      "basis": "Independent expectations for server/contexts.js checked against the sample catalog in tests/routes.test.js. All numbers are fictional.",
+      "axes": {
+        "difficulty": ["normal", "expert"],
+        "water": ["dry", "flooded"]
+      },
+      "audit": {
+        "difficulty": {
+          "varies": ["presence", "mechanics", "resources", "access", "goals", "routing", "timing", "presentation"],
+          "fixed": ["identity", "sources", "risks", "evidence"],
+          "note": "The rules change strength, price, duration and payout. In flood conditions expert also removes the upgrade. The same quest gates, sources and evidence hold."
+        },
+        "water": {
+          "varies": ["presence", "sources", "resources", "access", "goals", "routing", "timing", "presentation"],
+          "fixed": ["identity", "mechanics", "risks", "evidence"],
+          "note": "Flooding moves a marker and a recovery source. The tool keeps its strength. A simultaneous expert flood removes the service and its price."
+        }
+      },
+      "outputs": {
+        "strength": ["mechanics"],
+        "price": ["resources"],
+        "service": ["presence", "access", "goals", "routing", "presentation"],
+        "alternate": ["sources", "presentation"],
+        "marker": ["sources", "routing", "presentation"],
+        "signal": ["timing"],
+        "west": ["timing"],
+        "trade": ["resources"]
+      },
+      "cases": [
+        {
+          "at": {
+            "difficulty": "normal",
+            "water": "dry"
+          },
+          "expect": {
+            "strength": 3,
+            "price": 2,
+            "service": true,
+            "alternate": "Ridge shop",
+            "marker": "jetty",
+            "signal": 2,
+            "west": 6,
+            "trade": 8
+          }
+        },
+        {
+          "at": {
+            "difficulty": "normal",
+            "water": "flooded"
+          },
+          "expect": {
+            "strength": 3,
+            "price": 2,
+            "service": true,
+            "alternate": "Gate stall",
+            "marker": "tower",
+            "signal": 2,
+            "west": 7,
+            "trade": 8
+          }
+        },
+        {
+          "at": {
+            "difficulty": "expert",
+            "water": "dry"
+          },
+          "expect": {
+            "strength": 5,
+            "price": 4,
+            "service": true,
+            "alternate": "Ridge shop",
+            "marker": "jetty",
+            "signal": 6,
+            "west": 9,
+            "trade": 12
+          }
+        },
+        {
+          "at": {
+            "difficulty": "expert",
+            "water": "flooded"
+          },
+          "expect": {
+            "strength": 5,
+            "price": null,
+            "service": false,
+            "alternate": "Gate stall",
+            "marker": "tower",
+            "signal": 6,
+            "west": 11,
+            "trade": 12
+          }
+        }
+      ]
+    }
+  ],
+  "clocks": [
+    {
+      "id": "fork",
+      "unit": "minutes of active play",
+      "start": "At the fork with the quest item intact",
+      "end": "Payment received or signal acknowledged",
+      "included": "One interaction or both handoff and signal. Default spread 0.35 on the complete sequence.",
+      "excluded": "Earlier prerequisites, approach, travel from a previous area and resets.",
+      "basis": "Authored fixture durations, normal and expert",
+      "validation": "Expect 4 or 8 minutes to signal versus 2 to sell from the same gate."
+    },
+    {
+      "id": "action",
+      "unit": "minutes of active play",
+      "start": "Last unambiguous location, or start of next action when unknown",
+      "end": "Visible check cue",
+      "included": "Action duration and a single two-minute cross-area leg when known.",
+      "excluded": "Extra travel from a guessed location, pauses, unobserved waits",
+      "basis": "Authored fixture times and one fixed transfer",
+      "validation": "East to west includes two minutes on dry land and zero during a flood."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "path",
+      "options": ["delivery", "trade"],
+      "criteria": {
+        "awards": [0, 1, "max"],
+        "time": [2, 8, "min"],
+        "coins": [0, 12, "max"]
+      },
+      "clock": "fork",
+      "applies": "Plan at any time before commitment. Act with an intact seal beyond the gate before the cutoff.",
+      "consequence": "Payment consumes the seal. Losing delivery also prevents the signal and its award. Delivery forgoes the cash.",
+      "recovery": "Keep an earlier game save. A tracker undo changes no in-game decision.",
+      "evidence": "Direct sale or handoff evidence overrides the plan. The rescue award separately proves the signal and handoff."
+    }
+  ]
+}

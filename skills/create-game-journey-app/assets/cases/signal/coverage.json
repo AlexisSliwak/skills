@@ -1,0 +1,15 @@
+{
+  "scope": "Signal Box. One complete solo tabletop round, including all four legal moves and the two checks on the scorecard.",
+  "basis": {
+    "card": "Independent test card. Each of Bell, Lamp, Fuse and Latch can be played once. Fuse must precede Lamp. If Latch is first among Latch and Lamp, Lamp becomes unavailable. The scorecard counts only Bell and Lamp."
+  },
+  "roster": {
+    "source": "card",
+    "steps": ["bell", "lamp", "fuse", "latch"],
+    "awards": [],
+    "credits": {"world":["bell", "lamp"]}
+  },
+  "world": {"world":2},
+  "deadlines": {"total":1,"critical":["lamp"],"deadlines":{"lamp": "latch"}},
+  "noFamilies": "The four named moves are independent records. No sets of collectible objects appear on this card."
+}

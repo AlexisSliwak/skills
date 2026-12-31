@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "scope": "One circuit. Inspect a cue only if it determines the next move.",
+  "omitted": {
+    "decisions": "The correct socket follows from the circuit, regardless of preference.",
+    "clocks": "Actions have no time limit. The strategy counts inspections and insertions."
+  },
+  "decisions": [],
+  "clocks": [],
+  "components": [
+    {
+      "id": "wiring",
+      "basis": "Independent bench test of the four board configurations.",
+      "axes": { "pilot": ["lit", "dark"], "stripe": ["up", "down"] },
+      "audit": {
+        "pilot": {
+          "varies": ["access", "routing", "presence", "goals"],
+          "fixed": ["identity", "evidence", "risks", "mechanics", "presentation"],
+          "outside": ["sources", "resources", "timing"],
+          "note": "A lit lamp always requires the middle socket."
+        },
+        "stripe": {
+          "varies": ["access", "routing", "presence", "goals"],
+          "fixed": ["identity", "evidence", "risks", "mechanics", "presentation"],
+          "outside": ["sources", "resources", "timing"],
+          "note": "When the lamp is dark the stripe chooses which outer socket works."
+        }
+      },
+      "outputs": { "socket": ["access", "routing", "presence", "goals"] },
+      "cases": [
+        { "at": { "pilot": "dark", "stripe": "up" }, "expect": { "socket": "top" } },
+        { "at": { "pilot": "dark", "stripe": "down" }, "expect": { "socket": "bottom" } },
+        { "at": { "pilot": "lit", "stripe": "down" }, "expect": { "socket": "middle" } },
+        { "at": { "pilot": "lit", "stripe": "up" }, "expect": { "socket": "middle" } }
+      ]
+    }
+  ],
+  "walkthroughs": [
+    {
+      "name": "Avoid an unnecessary inspection",
+      "goal": "everything",
+      "checkpoints": [
+        { "next": null, "question": "ctx-pilot", "pending": true },
+        { "set": { "ctx-pilot": "lit" }, "next": "middle", "question": null, "count": [0, 1], "known": [], "unknown": ["middle"] },
+        { "play": "middle", "next": null, "count": [1, 1], "finished": true },
+        { "set": { "middle": "todo" }, "next": "middle", "count": [0, 1], "finished": false },
+        { "set": { "ctx-pilot": "todo" }, "next": null, "question": "ctx-pilot", "pending": true }
+      ]
+    },
+    {
+      "name": "Inspect the stripe first by choice",
+      "goal": "everything",
+      "checkpoints": [
+        { "set": { "ctx-stripe": "up" }, "next": null, "question": "ctx-pilot" },
+        { "set": { "ctx-pilot": "lit" }, "next": "middle", "count": [0, 1] },
+        { "set": { "ctx-pilot": "dark" }, "next": "top", "count": [0, 1] }
+      ]
+    },
+    {
+      "name": "Correct a misread stripe before insertion",
+      "goal": "everything",
+      "checkpoints": [
+        { "set": { "ctx-pilot": "dark" }, "next": null, "question": "ctx-stripe" },
+        { "set": { "ctx-stripe": "up" }, "next": "top", "count": [0, 1] },
+        { "set": { "ctx-stripe": "down" }, "next": "bottom", "avoid": ["top", "middle"] },
+        { "play": "bottom", "count": [1, 1], "finished": true }
+      ]
+    }
+  ],
+  "strategies": [
+    {
+      "name": "One plug, four hidden boards",
+      "basis": "The switch accepts one plug. A wrong insertion breaks the fuse. A visual inspection is safe.",
+      "goal": "everything",
+      "expected": 3,
+      "shortest": true,
+      "start": ["lit-up", "lit-down", "dark-up", "dark-down"],
+      "states": {
+        "lit-up": { "see": "start", "moves": { "?ctx-pilot": ["bypass"], "?ctx-stripe": ["lit-high"], "top": ["fused"], "middle": ["won-middle"], "bottom": ["fused"] } },
+        "lit-down": { "see": "start", "moves": { "?ctx-pilot": ["bypass"], "?ctx-stripe": ["lit-low"], "top": ["fused"], "middle": ["won-middle"], "bottom": ["fused"] } },
+        "dark-up": { "see": "start", "moves": { "?ctx-pilot": ["high"], "?ctx-stripe": ["dark-high"], "top": ["won-top"], "middle": ["fused"], "bottom": ["fused"] } },
+        "dark-down": { "see": "start", "moves": { "?ctx-pilot": ["low"], "?ctx-stripe": ["dark-low"], "top": ["fused"], "middle": ["fused"], "bottom": ["won-bottom"] } },
+        "lit-high": { "see": "stripe first up", "moves": { "?ctx-pilot": ["bypass"], "top": ["fused"], "middle": ["won-middle"], "bottom": ["fused"] } },
+        "lit-low": { "see": "stripe first down", "moves": { "?ctx-pilot": ["bypass"], "top": ["fused"], "middle": ["won-middle"], "bottom": ["fused"] } },
+        "dark-high": { "see": "stripe first up", "moves": { "?ctx-pilot": ["upper"], "top": ["won-top"], "middle": ["fused"], "bottom": ["fused"] } },
+        "dark-low": { "see": "stripe first down", "moves": { "?ctx-pilot": ["lower"], "top": ["fused"], "middle": ["fused"], "bottom": ["won-bottom"] } },
+        "bypass": { "see": "lit", "moves": { "middle": ["won-middle"] } },
+        "high": { "see": "dark", "moves": { "?ctx-stripe": ["upper"], "top": ["won-top"], "bottom": ["fused"] } },
+        "low": { "see": "dark", "moves": { "?ctx-stripe": ["lower"], "top": ["fused"], "bottom": ["won-bottom"] } },
+        "upper": { "see": "above", "moves": { "top": ["won-top"] } },
+        "lower": { "see": "below", "moves": { "bottom": ["won-bottom"] } },
+        "fused": { "see": "reset" },
+        "won-middle": { "see": "middle lit", "won": true },
+        "won-top": { "see": "top lit", "won": true },
+        "won-bottom": { "see": "bottom lit", "won": true }
+      },
+      "views": {
+        "start": [],
+        "lit": [{ "ctx-pilot": "lit" }],
+        "dark": [{ "ctx-pilot": "dark" }],
+        "above": [{ "ctx-pilot": "dark" }, { "ctx-stripe": "up" }],
+        "below": [{ "ctx-pilot": "dark" }, { "ctx-stripe": "down" }],
+        "middle lit": [{ "ctx-pilot": "lit" }, { "middle": "done" }],
+        "top lit": [{ "ctx-pilot": "dark" }, { "ctx-stripe": "up" }, { "top": "done" }],
+        "bottom lit": [{ "ctx-pilot": "dark" }, { "ctx-stripe": "down" }, { "bottom": "done" }]
+      }
+    }
+  ]
+}

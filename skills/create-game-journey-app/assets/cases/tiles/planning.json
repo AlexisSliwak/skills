@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "scope": "One board, either order",
+  "components": [],
+  "clocks": [],
+  "decisions": [],
+  "omitted": {
+    "components": "Fixed board rules.",
+    "clocks": "Untimed with no observed durations.",
+    "decisions": "Neither move changes the other."
+  },
+  "walkthroughs": [
+    {
+      "name": "Solve in reverse order",
+      "goal": "everything",
+      "checkpoints": [
+        {
+          "count": [0, 2],
+          "next": "trade",
+          "unknown": ["trade", "west"]
+        },
+        {
+          "set": {
+            "west": "done"
+          },
+          "next": "trade",
+          "count": [1, 2],
+          "review": false,
+          "unknown": ["trade"]
+        },
+        {
+          "set": {
+            "trade": "done"
+          },
+          "next": null,
+          "count": [2, 2],
+          "finished": true,
+          "review": false
+        },
+        {
+          "set": {
+            "west": "todo"
+          },
+          "next": "west",
+          "count": [1, 2],
+          "finished": false
+        }
+      ]
+    },
+    {
+      "name": "Follow the suggested moves from an empty board",
+      "goal": "everything",
+      "checkpoints": [
+        { "next": "trade", "count": [0, 2] },
+        { "play": "trade", "next": "west", "count": [1, 2], "review": false },
+        { "play": "west", "next": null, "count": [2, 2], "finished": true, "review": false }
+      ]
+    }
+  ]
+}

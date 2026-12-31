@@ -1,0 +1,22 @@
+{
+  "name": "journey-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "build": "vite build",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "convex": "1.52.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "7.3.8"
+  },
+  "description": "Local game journey starter"
+}

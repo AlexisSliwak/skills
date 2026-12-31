@@ -1,0 +1,876 @@
+{
+  "version": 1,
+  "scope": "Pin Press. One book with one proof sent and no second chance to earn brass or indigo.",
+  "omitted": {
+    "decisions": "All seven entries can coexist.",
+    "clocks": "No measured timing or attempt limit.",
+    "components": "One fixed rule sheet applies to every book."
+  },
+  "decisions": [],
+  "clocks": [],
+  "components": [],
+  "walkthroughs": [
+    {
+      "name": "Complete a book, keeping the claim separate from play",
+      "goal": "everything",
+      "checkpoints": [
+        {
+          "count": [
+            0,
+            7
+          ],
+          "accessCounts": {
+            "r": { "choices": ["c", "b", "a"], "minimum": 2, "confirmed": 0 }
+          },
+          "next": "s"
+        },
+        {
+          "play": "s",
+          "count": [
+            1,
+            7
+          ],
+          "next": "a",
+          "avoid": [
+            "p",
+            "c",
+            "r",
+            "f"
+          ]
+        },
+        {
+          "play": "a",
+          "count": [
+            2,
+            7
+          ],
+          "next": "b",
+          "avoid": [
+            "p",
+            "r"
+          ]
+        },
+        {
+          "play": "b",
+          "count": [
+            3,
+            7
+          ],
+          "accessCounts": {
+            "r": { "choices": ["a", "b", "c"], "minimum": 2, "confirmed": 2 }
+          },
+          "next": "p",
+          "unknown": [
+            "r"
+          ]
+        },
+        {
+          "play": "p",
+          "count": [
+            4,
+            7
+          ],
+          "next": "c",
+          "unknown": [
+            "r"
+          ],
+          "warnings": {},
+          "review": false
+        },
+        {
+          "play": "c",
+          "count": [
+            5,
+            7
+          ],
+          "accessCounts": {
+            "r": { "choices": ["a", "b", "c"], "minimum": 2, "confirmed": 3 }
+          },
+          "next": "r",
+          "unknown": [
+            "r"
+          ]
+        },
+        {
+          "play": "r",
+          "count": [
+            6,
+            7
+          ],
+          "next": "f",
+          "gained": [],
+          "review": false
+        },
+        {
+          "play": "f",
+          "count": [
+            7,
+            7
+          ],
+          "next": null,
+          "finished": true
+        },
+        {
+          "set": {
+            "f": "todo"
+          },
+          "count": [
+            6,
+            7
+          ],
+          "next": "f",
+          "finished": false
+        }
+      ]
+    },
+    {
+      "name": "Two older imprints or a late substitute",
+      "goal": "pair",
+      "checkpoints": [
+        {
+          "count": [
+            0,
+            2
+          ],
+          "next": "s"
+        },
+        {
+          "play": "s",
+          "count": [
+            0,
+            2
+          ],
+          "next": "a",
+          "avoid": [
+            "p"
+          ]
+        },
+        {
+          "play": "a",
+          "count": [
+            1,
+            2
+          ],
+          "next": "b",
+          "avoid": [
+            "p"
+          ]
+        },
+        {
+          "play": "b",
+          "count": [
+            2,
+            2
+          ],
+          "next": null,
+          "finished": true,
+          "unknown": [
+            "r",
+            "p"
+          ]
+        },
+        {
+          "set": {
+            "b": "todo"
+          },
+          "accessCounts": {
+            "r": { "choices": ["b", "c", "a"], "minimum": 2, "confirmed": 1 }
+          },
+          "count": [
+            1,
+            2
+          ],
+          "next": "b",
+          "finished": false
+        },
+        {
+          "set": {
+            "p": "done"
+          },
+          "count": [
+            1,
+            2
+          ],
+          "next": "c",
+          "avoid": [
+            "b"
+          ],
+          "warnings": {
+            "closing": [
+              "b"
+            ]
+          },
+          "review": true
+        },
+        {
+          "play": "c",
+          "count": [
+            2,
+            2
+          ],
+          "next": null,
+          "finished": true,
+          "unknown": [
+            "b",
+            "r"
+          ]
+        },
+        {
+          "set": {
+            "a": "todo"
+          },
+          "count": [
+            1,
+            2
+          ],
+          "next": null,
+          "finished": false,
+          "avoid": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "set": {
+            "b": "done"
+          },
+          "count": [
+            2,
+            2
+          ],
+          "next": null,
+          "finished": true,
+          "unknown": [
+            "a",
+            "r"
+          ]
+        },
+        {
+          "set": {
+            "r": "done",
+            "b": "todo",
+            "c": "todo"
+          },
+          "count": [
+            2,
+            2
+          ],
+          "next": null,
+          "identified": 0,
+          "unnamed": 2,
+          "finished": true,
+          "unknown": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "set": {
+            "r": "todo"
+          },
+          "count": [
+            0,
+            2
+          ],
+          "finished": false,
+          "unknown": [
+            "a",
+            "b",
+            "c"
+          ],
+          "avoid": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "A published book alone proves no imprint or claim",
+      "goal": "story",
+      "checkpoints": [
+        {
+          "count": [
+            0,
+            3
+          ],
+          "next": "s"
+        },
+        {
+          "set": {
+            "f": "done"
+          },
+          "count": [
+            3,
+            3
+          ],
+          "next": null,
+          "finished": true,
+          "gained": [
+            "s",
+            "p"
+          ],
+          "review": true,
+          "warnings": {
+            "closing": [
+              "a",
+              "b"
+            ]
+          },
+          "unknown": [
+            "a",
+            "b",
+            "c",
+            "r"
+          ]
+        },
+        {
+          "set": {
+            "f": "todo"
+          },
+          "count": [
+            0,
+            3
+          ],
+          "next": "s",
+          "finished": false,
+          "lost": [
+            "s",
+            "p"
+          ],
+          "review": false
+        }
+      ]
+    },
+    {
+      "name": "Late claim records no specific imprint",
+      "goal": "claim",
+      "checkpoints": [
+        {
+          "count": [
+            0,
+            1
+          ],
+          "next": "s"
+        },
+        {
+          "set": {
+            "r": "done"
+          },
+          "count": [
+            1,
+            1
+          ],
+          "next": null,
+          "finished": true,
+          "gained": [
+            "p",
+            "s"
+          ],
+          "unknown": [
+            "a",
+            "b",
+            "c",
+            "f"
+          ],
+          "warnings": {
+            "closing": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        {
+          "set": {
+            "r": "todo"
+          },
+          "count": [
+            0,
+            1
+          ],
+          "next": "s",
+          "finished": false,
+          "lost": [
+            "p",
+            "s"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Early save with one old stamp and a correction",
+      "goal": "everything",
+      "checkpoints": [
+        {
+          "count": [
+            0,
+            7
+          ],
+          "next": "s"
+        },
+        {
+          "set": {
+            "p": "done"
+          },
+          "count": [
+            2,
+            7
+          ],
+          "gained": [
+            "s"
+          ],
+          "review": true,
+          "warnings": {
+            "closing": [
+              "a",
+              "b"
+            ]
+          },
+          "unknown": [
+            "a",
+            "b",
+            "c",
+            "f",
+            "r"
+          ],
+          "avoid": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "set": {
+            "a": "done"
+          },
+          "count": [
+            3,
+            7
+          ],
+          "next": "c",
+          "unknown": [
+            "b",
+            "r"
+          ],
+          "warnings": {},
+          "review": false
+        },
+        {
+          "play": "c",
+          "count": [
+            4,
+            7
+          ],
+          "unknown": [
+            "b",
+            "r"
+          ],
+          "next": "r"
+        },
+        {
+          "set": {
+            "r": "done"
+          },
+          "count": [
+            5,
+            7
+          ],
+          "known": [
+            "a",
+            "s",
+            "p",
+            "c",
+            "r"
+          ],
+          "unknown": [
+            "b",
+            "f"
+          ],
+          "gained": []
+        },
+        {
+          "set": {
+            "a": "todo"
+          },
+          "count": [
+            5,
+            7
+          ],
+          "identified": 4,
+          "unnamed": 1,
+          "unknown": [
+            "a",
+            "b"
+          ],
+          "warnings": {},
+          "review": false
+        },
+        {
+          "set": {
+            "b": "done"
+          },
+          "count": [
+            5,
+            7
+          ],
+          "identified": 5,
+          "unnamed": 0,
+          "unknown": [
+            "a"
+          ],
+          "review": false
+        },
+        {
+          "set": {
+            "p": "todo"
+          },
+          "count": [
+            5,
+            7
+          ],
+          "known": [
+            "p",
+            "r",
+            "s",
+            "c",
+            "b"
+          ],
+          "lost": [],
+          "review": false
+        },
+        {
+          "set": {
+            "c": "todo"
+          },
+          "count": [
+            5,
+            7
+          ],
+          "identified": 4,
+          "unnamed": 1,
+          "known": [
+            "p",
+            "r",
+            "s",
+            "b"
+          ],
+          "unknown": [
+            "c",
+            "a"
+          ]
+        },
+        {
+          "set": {
+            "r": "todo"
+          },
+          "count": [
+            2,
+            7
+          ],
+          "known": [
+            "s",
+            "b"
+          ],
+          "unknown": [
+            "a",
+            "p",
+            "c",
+            "r",
+            "f"
+          ],
+          "lost": [
+            "p"
+          ],
+          "next": "a"
+        },
+        {
+          "set": {
+            "b": "todo"
+          },
+          "count": [
+            0,
+            7
+          ],
+          "lost": [
+            "s"
+          ],
+          "next": "s"
+        }
+      ]
+    },
+    {
+      "name": "Imperfect book can still claim with scarlet",
+      "goal": "claim",
+      "checkpoints": [
+        {
+          "count": [
+            0,
+            1
+          ],
+          "next": "s"
+        },
+        {
+          "play": "s",
+          "count": [
+            0,
+            1
+          ],
+          "next": "a",
+          "avoid": [
+            "p",
+            "r"
+          ]
+        },
+        {
+          "play": "a",
+          "count": [
+            0,
+            1
+          ],
+          "next": "b",
+          "avoid": [
+            "r"
+          ]
+        },
+        {
+          "set": {
+            "p": "done"
+          },
+          "count": [
+            0,
+            1
+          ],
+          "next": "c",
+          "avoid": [
+            "r",
+            "b"
+          ],
+          "warnings": {
+            "closing": [
+              "b"
+            ]
+          },
+          "review": true
+        },
+        {
+          "play": "c",
+          "count": [
+            0,
+            1
+          ],
+          "next": "r",
+          "unknown": [
+            "r",
+            "b"
+          ]
+        },
+        {
+          "play": "r",
+          "count": [
+            1,
+            1
+          ],
+          "next": null,
+          "finished": true,
+          "unknown": [
+            "b",
+            "f"
+          ]
+        },
+        {
+          "set": {
+            "r": "todo"
+          },
+          "count": [
+            0,
+            1
+          ],
+          "next": "r",
+          "finished": false
+        },
+        {
+          "set": {
+            "a": "todo"
+          },
+          "count": [
+            0,
+            1
+          ],
+          "next": null,
+          "avoid": [
+            "r",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "set": {
+            "b": "done"
+          },
+          "count": [
+            0,
+            1
+          ],
+          "next": "r",
+          "avoid": [
+            "a"
+          ]
+        },
+        {
+          "play": "r",
+          "count": [
+            1,
+            1
+          ],
+          "next": null,
+          "finished": true,
+          "unknown": [
+            "a",
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Both older imprints unlock claim only after sending",
+      "goal": "claim",
+      "checkpoints": [
+        {
+          "count": [
+            0,
+            1
+          ],
+          "next": "s"
+        },
+        {
+          "set": {
+            "b": "done",
+            "a": "done"
+          },
+          "next": "p",
+          "unknown": [
+            "p",
+            "r"
+          ],
+          "avoid": [
+            "r",
+            "c"
+          ],
+          "gained": [
+            "s"
+          ]
+        },
+        {
+          "play": "p",
+          "count": [
+            0,
+            1
+          ],
+          "next": "r",
+          "unknown": [
+            "r"
+          ],
+          "avoid": [
+            "c"
+          ]
+        },
+        {
+          "play": "r",
+          "count": [
+            1,
+            1
+          ],
+          "next": null,
+          "finished": true,
+          "unknown": [
+            "c"
+          ]
+        },
+        {
+          "set": {
+            "r": "todo"
+          },
+          "count": [
+            0,
+            1
+          ],
+          "next": "r",
+          "finished": false
+        }
+      ]
+    },
+    {
+      "name": "Claim remains available after publishing with indigo and scarlet",
+      "goal": "claim",
+      "checkpoints": [
+        {
+          "count": [
+            0,
+            1
+          ],
+          "next": "s"
+        },
+        {
+          "set": {
+            "f": "done",
+            "b": "done"
+          },
+          "count": [
+            0,
+            1
+          ],
+          "next": "c",
+          "unknown": [
+            "a",
+            "c",
+            "r"
+          ],
+          "avoid": [
+            "r"
+          ],
+          "gained": [
+            "s",
+            "p"
+          ],
+          "warnings": {
+            "closing": [
+              "a"
+            ]
+          }
+        },
+        {
+          "play": "c",
+          "count": [
+            0,
+            1
+          ],
+          "next": "r",
+          "unknown": [
+            "r"
+          ]
+        },
+        {
+          "play": "r",
+          "count": [
+            1,
+            1
+          ],
+          "next": null,
+          "finished": true
+        },
+        {
+          "set": {
+            "r": "todo",
+            "c": "todo"
+          },
+          "count": [
+            0,
+            1
+          ],
+          "next": "c",
+          "finished": false
+        }
+      ]
+    }
+  ]
+}

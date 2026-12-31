@@ -1,0 +1,13 @@
+{
+  "name": "All possible cards, including faded stamps",
+  "facts": ["fern", "kite", "shell", "moon", "ribbon"],
+  "rules": [{ "from": ["kite", "shell", "moon", "fern"], "minimum": 3, "target": "ribbon" }],
+  "constraints": [{ "members": ["moon", "fern", "shell", "kite"], "when": "ribbon", "min": 3 }],
+  "creditSets": [["moon", "fern", "kite", "shell"], ["fern", "shell"], ["kite", "ribbon"]],
+  "cases": [
+    { "checked": [], "result": [], "creditFloors": [0, 0, 0] },
+    { "checked": ["ribbon"], "result": ["ribbon"], "creditFloors": [3, 1, 1] },
+    { "checked": ["ribbon", "kite"], "result": ["ribbon", "kite"], "creditFloors": [3, 1, 2] },
+    { "checked": ["fern", "kite", "moon"], "must": ["ribbon"], "unknown": ["shell"], "creditFloors": [3, 1, 2] }
+  ]
+}

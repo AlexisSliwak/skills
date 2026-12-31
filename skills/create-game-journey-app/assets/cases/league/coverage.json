@@ -1,0 +1,22 @@
+{
+  "scope": "One training season on either edition",
+  "basis": {
+    "rules": "Independent scoring card for the synthetic circuit."
+  },
+  "roster": {
+    "source": "rules",
+    "steps": ["qualify", "west", "draft", "switch", "drift", "rally", "sprint", "final"],
+    "awards": ["podium", "badge-home"]
+  },
+  "noFamilies": "A season consists of drills and heats with no collections.",
+  "goals": {
+    "warmup": {
+      "targets": ["switch", "draft", "west"],
+      "minimum": 2
+    }
+  },
+  "deadlines": {
+    "total": 0,
+    "exclusive": [["sprint", "drift", "rally"]]
+  }
+}

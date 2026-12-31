@@ -1,0 +1,244 @@
+/* Entry details arrive after the summary. Keep the header and commands still. */
+.version-panel[open] {
+  margin-block-start: min(8dvh, 6rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 10px;
+  overflow: hidden;
+}
+.version-panel > h2 {
+  align-self: center;
+  margin: 0;
+}
+.version-body {
+  min-width: 0;
+  grid-column: 1 / -1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.version-body:focus-visible {
+  outline: 2px solid #dfb46c;
+  outline-offset: 2px;
+}
+.version-body > p:first-child {
+  margin-top: 0;
+}
+.version-actions {
+  display: flex;
+  gap: 6px;
+}
+.version-actions button {
+  flex: 1;
+  min-width: 0;
+  padding: 6px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+@media (max-height: 380px) {
+  .version-panel[open] {
+    margin-block-start: 2dvh;
+    padding: 6px 12px;
+    gap: 5px 10px;
+    max-height: 96dvh;
+  }
+}
+
+.records-filters,
+.records-scope-actions,
+.records-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.records-toolbar {
+  justify-content: space-between;
+  gap: 4px 14px;
+}
+.records-scope-actions {
+  gap: 2px 16px;
+}
+.records-disputes button,
+.records-toolbar .text-btn,
+.records-scope-actions .text-btn,
+.records-version-entry button,
+.recovery-panel .text-btn,
+.records-merge button {
+  min-height: 44px;
+  height: auto;
+  font-size: 14px;
+  white-space: normal;
+  text-align: left;
+}
+.records-filters input,
+.records-filters select,
+.sync-fields .records-disputes input[type='search'] {
+  flex: 1 1 180px;
+  min-width: 0;
+  min-height: 44px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #475463;
+  border-radius: 9px;
+  background: #0c0e11;
+  color: #ebecec;
+  font-size: 16px;
+}
+.records-filters label {
+  display: grid;
+  flex: 1 1 180px;
+  gap: 4px;
+  min-width: 0;
+  font-size: 14px;
+}
+.records-filters input::placeholder {
+  color: #b6beca;
+}
+.records-filters input:focus,
+.records-filters select:focus,
+.records-filters:focus-visible,
+.records-disputes input[type='search']:focus,
+.records-version-entry input:focus-visible {
+  outline: 2px solid #f3c88a;
+  outline-offset: 2px;
+}
+.records-version,
+.records-version > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.records-version {
+  flex-wrap: wrap;
+}
+.records-version > span {
+  flex: 1 1 160px;
+}
+.records-entries,
+.records-selection,
+.records-version-entry,
+.records-disputes,
+.records-difference,
+.records-merge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.records-entries {
+  margin: 14px 0;
+  gap: 12px;
+}
+.records-version-entry,
+.records-disputes {
+  justify-items: start;
+  padding-block: 8px;
+  border-bottom: 1px solid #39414f;
+}
+.records-version-entry label,
+.recovery-panel .recovery-consent {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 10px;
+  margin: 0;
+  cursor: pointer;
+}
+.records-version-entry label input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #e6bb7d;
+}
+.records-selection small,
+.records-toolbar small,
+.recovery-panel section > small,
+.records-suggestions small {
+  color: #b6beca;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.recovery-panel section {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.recovery-panel section > p,
+.recovery-panel section > h3 {
+  margin: 0;
+}
+.recovery-panel .records-suggestions {
+  align-items: center;
+  gap: 2px 12px;
+}
+.recovery-panel .records-suggestions small {
+  font-weight: 600;
+}
+.recovery-panel .records-suggestions button {
+  flex: 0 1 auto;
+}
+.recovery-panel .recovery-list {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.records-difference {
+  border: 1px solid #39414f;
+  border-radius: 10px;
+  background: #161a21;
+}
+.records-difference:has(input:checked) {
+  border-color: #83ccb577;
+}
+.records-difference:has(input:checked) small {
+  color: #8dd1bd;
+}
+.records-difference button {
+  justify-self: start;
+  margin-inline: 14px;
+}
+.recovery-panel .recovery-list label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0;
+  color: #ebecec;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+}
+.recovery-panel .recovery-list label:has(input:disabled) {
+  cursor: default;
+}
+.recovery-panel .recovery-list label:has(+ button) {
+  padding-bottom: 0;
+}
+.records-merge {
+  padding-block: 10px;
+  background: #171e27;
+  border-block: 1px solid #475463;
+  color: #ebecec;
+  font-size: 14px;
+}
+.records-merge .run-actions button {
+  min-width: 0;
+  padding: 10px 12px;
+}
+.records-merge .records-toolbar span {
+  flex: 1 1 120px;
+}
+@media (min-height: 540px) {
+  .records-merge {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+  }
+  .recovery-panel .recovery-list label,
+  .recovery-panel .recovery-list input,
+  .records-merge ~ button {
+    scroll-margin-top: 148px;
+  }
+}

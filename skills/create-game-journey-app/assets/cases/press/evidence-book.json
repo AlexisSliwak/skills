@@ -1,0 +1,2996 @@
+{
+ "name": "Pin Press. Every positive history on one book, including receipts before imprints",
+ "facts": [
+  "s",
+  "a",
+  "b",
+  "p",
+  "c",
+  "r",
+  "f"
+ ],
+ "rules": [
+  {
+   "from": [
+    "a"
+   ],
+   "target": "s"
+  },
+  {
+   "from": [
+    "b"
+   ],
+   "target": "s"
+  },
+  {
+   "from": [
+    "p"
+   ],
+   "target": "s"
+  },
+  {
+   "from": [
+    "c"
+   ],
+   "target": "p"
+  },
+  {
+   "from": [
+    "r"
+   ],
+   "target": "p"
+  },
+  {
+   "from": [
+    "f"
+   ],
+   "target": "p"
+  }
+ ],
+ "constraints": [
+  {
+   "when": "r",
+   "members": [
+    "c",
+    "b",
+    "a"
+   ],
+   "min": 2
+  }
+ ],
+ "creditSets": [
+  [
+   "a",
+   "b",
+   "c"
+  ],
+  [
+   "a",
+   "b"
+  ],
+  [
+   "s",
+   "a",
+   "b",
+   "p",
+   "c",
+   "r",
+   "f"
+  ]
+ ],
+ "cases": [
+  {
+   "checked": [],
+   "result": [],
+   "locked": [],
+   "creditFloors": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "checked": [
+    "s"
+   ],
+   "result": [
+    "s"
+   ],
+   "locked": [],
+   "creditFloors": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "checked": [
+    "a"
+   ],
+   "result": [
+    "s",
+    "a"
+   ],
+   "locked": [
+    "s"
+   ],
+   "creditFloors": [
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "checked": [
+    "b"
+   ],
+   "result": [
+    "s",
+    "b"
+   ],
+   "locked": [
+    "s"
+   ],
+   "creditFloors": [
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "checked": [
+    "p"
+   ],
+   "result": [
+    "s",
+    "p"
+   ],
+   "locked": [
+    "s"
+   ],
+   "creditFloors": [
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "checked": [
+    "c"
+   ],
+   "result": [
+    "s",
+    "p",
+    "c"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    1,
+    0,
+    3
+   ]
+  },
+  {
+   "checked": [
+    "r"
+   ],
+   "result": [
+    "s",
+    "p",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "f"
+   ],
+   "result": [
+    "s",
+    "p",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    0,
+    0,
+    3
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a"
+   ],
+   "result": [
+    "s",
+    "a"
+   ],
+   "locked": [
+    "s"
+   ],
+   "creditFloors": [
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "b"
+   ],
+   "result": [
+    "s",
+    "b"
+   ],
+   "locked": [
+    "s"
+   ],
+   "creditFloors": [
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "p"
+   ],
+   "result": [
+    "s",
+    "p"
+   ],
+   "locked": [
+    "s"
+   ],
+   "creditFloors": [
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "c"
+   ],
+   "result": [
+    "s",
+    "p",
+    "c"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    1,
+    0,
+    3
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "r"
+   ],
+   "result": [
+    "s",
+    "p",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "f"
+   ],
+   "result": [
+    "s",
+    "p",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    0,
+    0,
+    3
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "b"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b"
+   ],
+   "locked": [
+    "s"
+   ],
+   "creditFloors": [
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "p"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p"
+   ],
+   "locked": [
+    "s"
+   ],
+   "creditFloors": [
+    1,
+    1,
+    3
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "c"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "c"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "r"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    1,
+    1,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "b",
+    "p"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p"
+   ],
+   "locked": [
+    "s"
+   ],
+   "creditFloors": [
+    1,
+    1,
+    3
+   ]
+  },
+  {
+   "checked": [
+    "b",
+    "c"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "c"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "b",
+    "r"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "b",
+    "f"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    1,
+    1,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "p",
+    "c"
+   ],
+   "result": [
+    "s",
+    "p",
+    "c"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    1,
+    0,
+    3
+   ]
+  },
+  {
+   "checked": [
+    "p",
+    "r"
+   ],
+   "result": [
+    "s",
+    "p",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "p",
+    "f"
+   ],
+   "result": [
+    "s",
+    "p",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    0,
+    0,
+    3
+   ]
+  },
+  {
+   "checked": [
+    "c",
+    "r"
+   ],
+   "result": [
+    "s",
+    "p",
+    "c",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "c",
+    "f"
+   ],
+   "result": [
+    "s",
+    "p",
+    "c",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    1,
+    0,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "p",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "b"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b"
+   ],
+   "locked": [
+    "s"
+   ],
+   "creditFloors": [
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "p"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p"
+   ],
+   "locked": [
+    "s"
+   ],
+   "creditFloors": [
+    1,
+    1,
+    3
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "c"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "c"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "r"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    1,
+    1,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "b",
+    "p"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p"
+   ],
+   "locked": [
+    "s"
+   ],
+   "creditFloors": [
+    1,
+    1,
+    3
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "b",
+    "c"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "c"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "b",
+    "r"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "b",
+    "f"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    1,
+    1,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "p",
+    "c"
+   ],
+   "result": [
+    "s",
+    "p",
+    "c"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    1,
+    0,
+    3
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "p",
+    "r"
+   ],
+   "result": [
+    "s",
+    "p",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "p",
+    "f"
+   ],
+   "result": [
+    "s",
+    "p",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    0,
+    0,
+    3
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "c",
+    "r"
+   ],
+   "result": [
+    "s",
+    "p",
+    "c",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "c",
+    "f"
+   ],
+   "result": [
+    "s",
+    "p",
+    "c",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    1,
+    0,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "p",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "b",
+    "p"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p"
+   ],
+   "locked": [
+    "s"
+   ],
+   "creditFloors": [
+    2,
+    2,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "b",
+    "c"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    3,
+    2,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "b",
+    "r"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    2,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "b",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    2,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "p",
+    "c"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "c"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "p",
+    "r"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "p",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    1,
+    1,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "c",
+    "r"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "c",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "c",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "c",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "b",
+    "p",
+    "c"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "c"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "b",
+    "p",
+    "r"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "b",
+    "p",
+    "f"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    1,
+    1,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "b",
+    "c",
+    "r"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "c",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "b",
+    "c",
+    "f"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "c",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "b",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "p",
+    "c",
+    "r"
+   ],
+   "result": [
+    "s",
+    "p",
+    "c",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "p",
+    "c",
+    "f"
+   ],
+   "result": [
+    "s",
+    "p",
+    "c",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    1,
+    0,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "p",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "p",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "c",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "b",
+    "p"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p"
+   ],
+   "locked": [
+    "s"
+   ],
+   "creditFloors": [
+    2,
+    2,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "b",
+    "c"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    3,
+    2,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "b",
+    "r"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    2,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "b",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    2,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "p",
+    "c"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "c"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "p",
+    "r"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "p",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    1,
+    1,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "c",
+    "r"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "c",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "c",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "c",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "b",
+    "p",
+    "c"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "c"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "b",
+    "p",
+    "r"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "b",
+    "p",
+    "f"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    1,
+    1,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "b",
+    "c",
+    "r"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "c",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "b",
+    "c",
+    "f"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "c",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "b",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "p",
+    "c",
+    "r"
+   ],
+   "result": [
+    "s",
+    "p",
+    "c",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "p",
+    "c",
+    "f"
+   ],
+   "result": [
+    "s",
+    "p",
+    "c",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    1,
+    0,
+    4
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "p",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "p",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "c",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "b",
+    "p",
+    "c"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    3,
+    2,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "b",
+    "p",
+    "r"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    2,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "b",
+    "p",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    2,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "b",
+    "c",
+    "r"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    3,
+    2,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "b",
+    "c",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    3,
+    2,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "b",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    2,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "p",
+    "c",
+    "r"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "c",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "p",
+    "c",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "c",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "p",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "c",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "b",
+    "p",
+    "c",
+    "r"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "c",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "b",
+    "p",
+    "c",
+    "f"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "c",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "b",
+    "p",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "b",
+    "c",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    3,
+    2,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "r"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    2,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    2,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "b",
+    "c",
+    "r"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    3,
+    2,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "b",
+    "c",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    3,
+    2,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "b",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    2,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "p",
+    "c",
+    "r"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "c",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "p",
+    "c",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "c",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "p",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "c",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "b",
+    "p",
+    "c",
+    "r"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "c",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "b",
+    "p",
+    "c",
+    "f"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "c",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "b",
+    "p",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "b",
+    "c",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "b",
+    "p",
+    "c",
+    "r"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    3,
+    2,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "b",
+    "p",
+    "c",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    3,
+    2,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "b",
+    "p",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    2,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "b",
+    "c",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    3,
+    2,
+    7
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "b",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c",
+    "r"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c",
+    "r"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    3,
+    2,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    3,
+    2,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    2,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "b",
+    "c",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    3,
+    2,
+    7
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "b",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "b",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "checked": [
+    "a",
+    "b",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    3,
+    2,
+    7
+   ]
+  },
+  {
+   "checked": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "result": [
+    "s",
+    "a",
+    "b",
+    "p",
+    "c",
+    "r",
+    "f"
+   ],
+   "locked": [
+    "s",
+    "p"
+   ],
+   "creditFloors": [
+    3,
+    2,
+    7
+   ]
+  }
+ ]
+}

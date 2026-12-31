@@ -1,0 +1,65 @@
+{
+  "scope": "Drift Studio, table rules 2, shared console",
+  "variables": {
+    "position": "Closed interval of possible coordinates this beat. Use exact decimals, null for an expired reading and [] for a conflict. Never store the private coordinate.",
+    "offset": "Range of possible partner offsets this beat, or unknown. Never store an intended choice.",
+    "mode": "Current fan switch reading. On, off or unread.",
+    "name": "The publicly agreed title of this drawing. Null means none entered."
+  },
+  "rules": {
+    "band": {
+      "reads": [],
+      "writes": ["position"],
+      "effect": "Use the fresh public band. Reject reversed bounds. Drop the reading on expiry, even when the old interval seemed safe."
+    },
+    "motion": {
+      "reads": ["position", "mode"],
+      "writes": ["offset", "position"],
+      "effect": "Use [-1,1] as the offset range only in the base mode. Motion adds both inputs simultaneously. Invalidate the band on movement."
+    },
+    "fan": {
+      "reads": [],
+      "writes": ["mode"],
+      "unknown": "With the switch off use the base offset. With it on or unread the possible offsets are unverified.",
+      "recheck": "Obtain the expansion sheet and confirm the offset rule and timing."
+    },
+    "title": {
+      "reads": [],
+      "writes": ["name"],
+      "effect": "Use the latest agreed text. Undo a correction within this drawing only. Clear on a new drawing."
+    },
+    "score": {"exclude": "No score or finish exists. Check the absence of a score on the shared console."}
+  },
+  "answers": {
+    "control": {
+      "reads": ["position", "offset"],
+      "contract": "For a current band [L,H] within the board and fan off, intersect [-2,2] with [-3-L,3-H]. Linear motion stays inside iff both endpoints do. Each extreme is possible. No promise past this beat.",
+      "surface": "Show a continuous range and exact endpoints, a single safe position or why none is safe. Ask to correct conflicting bounds. Ask for a fresh band after each beat. Hide stale advice on return.",
+      "fit": "custom",
+      "why": "A finite task list loses the real-valued bounds and a single selected move would hide valid choices.",
+      "fallback": {"fan": {"hold": "verify-fan", "scoreShown": false}}
+    },
+    "caption": {
+      "reads": ["name"],
+      "contract": "Display only the current drawing's agreed title.",
+      "surface": "Title field beside the drawing, with correction and history. Never show a partner's draft.",
+      "fit": "reuse",
+      "why": "An editable shared note scoped to the drawing supports the agreed title and correction independently of movement."
+    }
+  },
+  "projection": {
+    "left":      {"position": [-1,1], "offset": [-1,1], "name": null},
+    "right":     {"position": [-1,1], "offset": [-1,1]},
+    "edge":      {"position": [3,4], "offset": [-1,1]},
+    "named":     {"position": [3,4], "offset": [-1,1], "name": "Arc"},
+    "wide":      {"position": [-4,4], "offset": [-1,1]},
+    "narrow":    {"position": [-3.25,2.7499999999999999], "offset": [-1,1]},
+    "single":    {"position": [-3.25,2.75], "offset": [-1,1]},
+    "beyond":    {"position": [-3.25,2.7500000000000001], "offset": [-1,1]},
+    "conflict":  {"position": [], "offset": [-1,1], "name": "Arc"},
+    "variant":   {"position": [3,4], "offset": null, "name": "Arc"},
+    "paused":    {"position": null, "offset": [-1,1], "name": "Arc"},
+    "corrected": {"position": [3,4], "offset": null, "name": "Ink"},
+    "new":       {"position": [-1,1], "offset": null, "name": null}
+  }
+}

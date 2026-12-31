@@ -1,0 +1,31 @@
+{
+  "scope": "Echo Loom revision 2, one card. Match both Fold rows and exactly the plaques issued with this card.",
+  "basis": {
+    "card": "Paper face has only two squares. Brass has both squares plus a numbered pair of plaques."
+  },
+  "roster": {
+    "source": "card",
+    "kind": "finite",
+    "steps": [
+      "02",
+      "7"
+    ],
+    "awards": [
+      "seal:2",
+      "seal:1"
+    ],
+    "platforms": {
+      "brass": [
+        "seal:2",
+        "7",
+        "seal:1",
+        "02"
+      ],
+      "paper": [
+        "7",
+        "02"
+      ]
+    }
+  },
+  "noFamilies": "This card has individually inspected results. There is no aggregate counter or separate inventory."
+}

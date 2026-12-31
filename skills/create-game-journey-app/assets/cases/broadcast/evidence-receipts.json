@@ -1,0 +1,186 @@
+{
+  "facts": [
+    "carrier",
+    "stereo",
+    "constellation"
+  ],
+  "context": {
+    "axes": {
+      "platform": [
+        "counter",
+        "hall",
+        "classroom"
+      ]
+    }
+  },
+  "constraints": [
+    {
+      "members": [
+        "carrier",
+        "stereo"
+      ],
+      "max": 0,
+      "context": {
+        "platform": "classroom"
+      }
+    },
+    {
+      "members": [
+        "carrier",
+        "stereo"
+      ],
+      "max": 0,
+      "context": {
+        "platform": "hall"
+      }
+    },
+    {
+      "members": [
+        "constellation"
+      ],
+      "max": 0,
+      "context": {
+        "platform": "counter"
+      }
+    },
+    {
+      "members": [
+        "constellation"
+      ],
+      "max": 0,
+      "context": {
+        "platform": "classroom"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "from": [
+        "stereo"
+      ],
+      "target": "carrier"
+    }
+  ],
+  "cases": [
+    {
+      "checked": [],
+      "result": []
+    },
+    {
+      "checked": [
+        "carrier"
+      ],
+      "result": [
+        "carrier"
+      ],
+      "unknown": [
+        "stereo",
+        "constellation"
+      ]
+    },
+    {
+      "checked": [
+        "stereo"
+      ],
+      "result": [
+        "carrier",
+        "stereo"
+      ],
+      "locked": [
+        "carrier"
+      ]
+    },
+    {
+      "checked": [
+        "carrier",
+        "stereo"
+      ],
+      "result": [
+        "carrier",
+        "stereo"
+      ]
+    },
+    {
+      "checked": [
+        "constellation"
+      ],
+      "result": [
+        "constellation"
+      ]
+    },
+    {
+      "checked": [
+        "constellation",
+        "carrier"
+      ],
+      "conflict": true
+    },
+    {
+      "checked": [
+        "stereo",
+        "constellation"
+      ],
+      "conflict": true
+    },
+    {
+      "observed": {
+        "platform": "counter"
+      },
+      "checked": [
+        "stereo"
+      ],
+      "result": [
+        "carrier",
+        "stereo"
+      ],
+      "locked": [
+        "carrier"
+      ]
+    },
+    {
+      "observed": {
+        "platform": "counter"
+      },
+      "checked": [
+        "constellation"
+      ],
+      "conflict": true
+    },
+    {
+      "observed": {
+        "platform": "hall"
+      },
+      "checked": [
+        "constellation"
+      ],
+      "result": [
+        "constellation"
+      ]
+    },
+    {
+      "observed": {
+        "platform": "hall"
+      },
+      "checked": [
+        "stereo"
+      ],
+      "conflict": true
+    },
+    {
+      "observed": {
+        "platform": "classroom"
+      },
+      "checked": [],
+      "result": []
+    },
+    {
+      "observed": {
+        "platform": "classroom"
+      },
+      "checked": [
+        "carrier"
+      ],
+      "conflict": true
+    }
+  ]
+}

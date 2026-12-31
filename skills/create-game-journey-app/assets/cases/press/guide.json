@@ -1,0 +1,203 @@
+{
+  "title": "Pin Press",
+  "scope": {
+    "kind": "finite",
+    "label": "Complete one book",
+    "detail": "All seven entries on one book. Before sending the proof, earn brass and indigo. After sending, earn scarlet, claim your rosette and publish."
+  },
+  "runLabels": {
+    "book": "One book"
+  },
+  "routeLabel": "Book ledger",
+  "defaultGoal": "everything",
+  "goals": [
+    {
+      "id": "story",
+      "label": "Publish a book",
+      "detail": "Start the book, send the proof and publish. The imprint games are optional.",
+      "targets": [
+        "s",
+        "p",
+        "f"
+      ]
+    },
+    {
+      "id": "pair",
+      "label": "Earn a pair",
+      "detail": "Any two different imprints qualify. Send the proof before claiming the rosette separately.",
+      "targets": [
+        "a",
+        "b",
+        "c"
+      ],
+      "minimum": 2
+    },
+    {
+      "id": "claim",
+      "label": "Claim pair rosette",
+      "targets": [
+        "r"
+      ],
+      "detail": "Earn any two different imprints, send the proof and claim the rosette as a separate action."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s",
+      "title": "Start a book",
+      "description": "Enter a title in a blank book. Choose Start. Keep each book in a separate tracker.",
+      "safe": {
+        "display": "open",
+        "finish": "The title appears in the book ledger."
+      }
+    },
+    {
+      "id": "a",
+      "title": "Emboss brass",
+      "access": [
+        "s"
+      ],
+      "extra": true,
+      "description": "Before sending the proof, select Emboss. Win the game and check for the brass imprint. If it is blank you can retry before sending.",
+      "safe": {
+        "display": "open",
+        "finish": "The brass seal is filled in the book ledger."
+      },
+      "window": {
+        "until": "p",
+        "priority": "critical",
+        "type": "imprint",
+        "landmark": "Before choosing Send proof",
+        "when": "In the titled book",
+        "impact": "Sending disables Emboss. You need brass for the complete book. Indigo and scarlet can still make a pair.",
+        "recovery": "Check the brass seal in this book. If blank after sending, only a fresh book can earn brass."
+      }
+    },
+    {
+      "id": "b",
+      "title": "Marble indigo",
+      "access": [
+        "s"
+      ],
+      "extra": true,
+      "description": "Before sending the proof, select Marble. Win the game and check for indigo. If it is blank you can retry before sending.",
+      "safe": {
+        "display": "open",
+        "finish": "The indigo swirl is filled in the book ledger."
+      },
+      "window": {
+        "until": "p",
+        "priority": "critical",
+        "type": "imprint",
+        "landmark": "Before choosing Send proof",
+        "when": "In the titled book",
+        "impact": "Sending disables Marble. You need indigo for the complete book. Brass and scarlet can still make a pair.",
+        "recovery": "Check the indigo swirl in this book. If blank after sending, only a fresh book can earn indigo."
+      }
+    },
+    {
+      "id": "p",
+      "title": "Send proof",
+      "access": [
+        "s"
+      ],
+      "description": "Check for brass and indigo first. Sending shuts both games. For a pair, one of these plus scarlet will do. Choose Send proof only once ready.",
+      "safe": {
+        "display": "open",
+        "finish": "The ledger reads Proof sent."
+      }
+    },
+    {
+      "id": "c",
+      "title": "Set scarlet type",
+      "access": [
+        "p"
+      ],
+      "extra": true,
+      "description": "After sending the proof, select Set type. Win the game. A blank stamp lets you retry, even after publishing.",
+      "safe": {
+        "display": "open",
+        "finish": "The scarlet letter is filled in the ledger."
+      }
+    },
+    {
+      "id": "r",
+      "title": "Claim pair rosette",
+      "description": "After sending the proof, check for two different imprints and choose Claim pair rosette. Two imprints alone do not earn it. If both early imprints are missing, keep this record and try another book.",
+      "safe": {
+        "display": "open",
+        "finish": "A rosette appears beside this book title."
+      },
+      "access": [
+        "p"
+      ],
+      "accessCount": {
+        "from": [
+          "a",
+          "b",
+          "c"
+        ],
+        "minimum": 2
+      },
+      "extra": true
+    },
+    {
+      "id": "f",
+      "title": "Publish",
+      "access": [
+        "p"
+      ],
+      "description": "With Proof sent visible, choose Publish. Setting type and claiming the rosette still work afterward.",
+      "safe": {
+        "display": "open",
+        "finish": "Your book title appears under Published."
+      }
+    }
+  ],
+  "rules": [
+    {
+      "from": [
+        "a",
+        "b",
+        "p"
+      ],
+      "minimum": 1,
+      "target": "s",
+      "reason": "Both early games and sending require a titled book."
+    },
+    {
+      "from": [
+        "c",
+        "f",
+        "r"
+      ],
+      "minimum": 1,
+      "target": "p",
+      "reason": "Setting type, publishing and claiming unlock only after sending the proof."
+    }
+  ],
+  "constraints": [
+    {
+      "when": "r",
+      "members": [
+        "a",
+        "b",
+        "c"
+      ],
+      "min": 2,
+      "reason": "Each claim needs at least two different imprints from this same book."
+    }
+  ],
+  "discoveryGroups": [
+    {
+      "key": "ink",
+      "label": "Imprints",
+      "mode": "book",
+      "ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  ]
+}

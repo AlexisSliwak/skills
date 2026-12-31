@@ -1,0 +1,15 @@
+{
+  "scope": "Two signal buttons",
+  "basis": {
+    "manual": "The training card lists a left arrow sequence and a right signal button. Either works first."
+  },
+  "roster": {
+    "source": "manual",
+    "steps": [
+      "press",
+      "lamp"
+    ],
+    "awards": []
+  },
+  "noFamilies": "Two separate tasks without any trophy families or collections."
+}

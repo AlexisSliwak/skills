@@ -1,0 +1,60 @@
+{
+  "scope": "Relay Editions, cabinet A, one ticket",
+  "questions": {
+    "now": "What can I safely do with this ticket?"
+  },
+  "findings": {
+    "print": {
+      "covers": ["purpose", "actors", "state", "change", "information", "variation"],
+      "dependsOn": ["recharge"],
+      "basis": "Card 1 on cabinet A. One player. A white latch records a print permanently on this ticket. Press on a steady dial. A miss can be retried."
+    },
+    "recharge": {
+      "covers": ["time", "exceptions", "information"],
+      "dependsOn": ["print"],
+      "basis": "Service flap, card 2. A miss leaves an empty latch and starts recharge. Pressing then voids the ticket. The dial steadies on its own. Read the ticket and dial again on return."
+    }
+  },
+  "probes": {
+    "ready": {
+      "history": "A new ticket with a steady dial.",
+      "observed": {"latch": "empty", "dial": "steady"},
+      "exercises": ["print"],
+      "expect": {"now": "press"}
+    },
+    "miss": {
+      "history": "The press missed and the dial is recharging.",
+      "after": {"probe": "ready", "via": ["print", "recharge"]},
+      "observed": {"latch": "empty", "dial": "charging"},
+      "exercises": ["print", "recharge"],
+      "expect": {"now": "wait"}
+    },
+    "again": {
+      "history": "The dial settled. The latch did not change.",
+      "after": {"probe": "miss", "via": ["recharge"]},
+      "observed": {"latch": "empty", "dial": "steady"},
+      "exercises": ["recharge"],
+      "expect": {"now": "press"}
+    },
+    "return": {
+      "history": "Return to an empty latch after an interruption. No fresh dial reading.",
+      "observed": {"latch": "empty"},
+      "exercises": ["recharge"],
+      "expect": {"now": "inspect"}
+    },
+    "success": {
+      "history": "The second print was accepted.",
+      "after": {"probe": "again", "via": ["print"]},
+      "observed": {"latch": "white", "dial": "steady"},
+      "exercises": ["print"],
+      "expect": {"now": "finished"}
+    },
+    "void": {
+      "history": "A player pressed again during recharge.",
+      "after": {"probe": "miss", "via": ["recharge"]},
+      "observed": {"latch": "void", "dial": "charging"},
+      "exercises": ["recharge"],
+      "expect": {"now": "stop"}
+    }
+  }
+}

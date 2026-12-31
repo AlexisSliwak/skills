@@ -1,0 +1,79 @@
+{
+  "title": "Faint Sky Dispatch",
+  "scope": {
+    "kind": "finite",
+    "label": "This reel's receipts",
+    "detail": "Read the roll under your listener number. Each receiver uses a different roll. The classroom model cannot issue receipts."
+  },
+  "runLabels": {
+    "reel": "Listening reel",
+    "restored": "Restored reel"
+  },
+  "platforms": [
+    {
+      "id": "counter",
+      "label": "Counter radio",
+      "award": "Slips"
+    },
+    {
+      "id": "hall",
+      "label": "Planetarium wall",
+      "award": "Seals"
+    },
+    {
+      "id": "classroom",
+      "label": "School kit"
+    }
+  ],
+  "shareAwards": true,
+  "steps": [],
+  "awards": [
+    {
+      "id": "stereo",
+      "platforms": [
+        "counter"
+      ],
+      "title": "Double echo",
+      "description": "Open Roll → Twin tracks. Select your listener number, then both grooves. Rescan the same reel if the track is blank.",
+      "safe": {
+        "display": "open",
+        "finish": "Two speaker marks and your listener number appear together on the same slip."
+      }
+    },
+    {
+      "id": "carrier",
+      "platforms": [
+        "counter"
+      ],
+      "title": "Carrier captured",
+      "description": "Open Roll → Header. Compare the listener number beside the raised dot. Check the next roll if the number differs.",
+      "safe": {
+        "display": "open",
+        "finish": "Your number is printed over a single raised dot."
+      }
+    },
+    {
+      "id": "constellation",
+      "platforms": [
+        "hall"
+      ],
+      "title": "Northern triangle",
+      "description": "Open Seals → My reel. Check the third socket for a triangle cut into a brass disk. Change the selected reel if its number differs.",
+      "safe": {
+        "display": "protected",
+        "title": "Third socket",
+        "hint": "Compare the punched shape on the third disk with the outline in the reel window.",
+        "finish": "The third socket has an embossed disk with your reel number."
+      }
+    }
+  ],
+  "rules": [
+    {
+      "from": [
+        "stereo"
+      ],
+      "target": "carrier",
+      "reason": "The counter can stamp the twin grooves only after printing the header on this reel."
+    }
+  ]
+}

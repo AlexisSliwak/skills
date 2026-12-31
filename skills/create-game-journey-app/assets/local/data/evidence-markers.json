@@ -1,0 +1,141 @@
+{
+  "facts": [
+    "start",
+    "pass",
+    "east",
+    "north",
+    "west",
+    "summit",
+    "award:pair",
+    "award:all",
+    "award:peak"
+  ],
+  "rules": [
+    {
+      "target": "start",
+      "from": [
+        "pass"
+      ]
+    },
+    {
+      "target": "pass",
+      "from": [
+        "east"
+      ]
+    },
+    {
+      "target": "pass",
+      "from": [
+        "north"
+      ]
+    },
+    {
+      "target": "pass",
+      "from": [
+        "west"
+      ]
+    },
+    {
+      "target": "pass",
+      "from": [
+        "award:pair"
+      ]
+    },
+    {
+      "target": "award:pair",
+      "from": [
+        "east",
+        "north",
+        "west"
+      ],
+      "minimum": 2
+    },
+    {
+      "target": "award:all",
+      "from": [
+        "east",
+        "north",
+        "west"
+      ]
+    },
+    {
+      "target": "east",
+      "from": [
+        "award:all"
+      ]
+    },
+    {
+      "target": "north",
+      "from": [
+        "award:all"
+      ]
+    },
+    {
+      "target": "west",
+      "from": [
+        "award:all"
+      ]
+    },
+    {
+      "target": "award:pair",
+      "from": [
+        "summit"
+      ]
+    },
+    {
+      "target": "summit",
+      "from": [
+        "award:peak"
+      ]
+    },
+    {
+      "target": "award:peak",
+      "from": [
+        "summit"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "checked": [
+        "award:peak"
+      ],
+      "must": [
+        "award:pair",
+        "pass",
+        "start",
+        "summit"
+      ],
+      "unknown": [
+        "east",
+        "north",
+        "west"
+      ]
+    },
+    {
+      "checked": [
+        "award:all"
+      ],
+      "must": [
+        "east",
+        "north",
+        "west",
+        "pass",
+        "start",
+        "award:pair"
+      ],
+      "unknown": [
+        "summit"
+      ]
+    },
+    {
+      "checked": [
+        "east",
+        "east"
+      ],
+      "unknown": [
+        "award:pair"
+      ]
+    }
+  ]
+}

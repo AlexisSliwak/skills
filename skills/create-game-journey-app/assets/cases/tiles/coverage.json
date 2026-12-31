@@ -1,0 +1,12 @@
+{
+  "scope": "Synthetic puzzle, one board",
+  "basis": {
+    "manual": "Two independent targets printed on the test board."
+  },
+  "roster": {
+    "source": "manual",
+    "steps": ["trade", "west"],
+    "awards": []
+  },
+  "noFamilies": "Both moves are standalone. There are no collections or game counters."
+}

@@ -1,0 +1,31 @@
+{
+  "title": "　Lichtzeichen　",
+  "scope": {
+    "kind": "finite",
+    "label": "Zwei Signale",
+    "detail": "Beide Felder auf einer Karte müssen leuchten. Die Reihenfolge ist frei."
+  },
+  "steps": [
+    {
+      "id": "press",
+      "title": "#2",
+      "description": "Gib die Pfeile am Feld #2 zeilenweise ein. Bei Rot beginnst du von vorn.\n↑ ↓ ↑\n↓ ← →\n→ → ↓\n← ↑ →",
+      "safe": {
+        "display": "open",
+        "finish": "Das linke Feld leuchtet grün."
+      },
+      "area": "Westturm"
+    },
+    {
+      "id": "lamp",
+      "title": "!?…",
+      "description": "Drücke rechts die Taste mit dem Zeichen „!?…“. Bleibt das Licht aus, setze die Karte erneut ein.",
+      "safe": {
+        "display": "open",
+        "finish": "Das rechte Feld leuchtet blau."
+      },
+      "area": "Ostturm"
+    }
+  ],
+  "routeLabel": "Küstenleuchtturmwärterausbildung"
+}

@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "scope": "Fresh unmarked paper",
+  "components": [],
+  "clocks": [],
+  "decisions": [],
+  "omitted": {
+    "components": "One printing of the rules.",
+    "clocks": "No timing condition or observed timing data.",
+    "decisions": "Any order is legal. Only one order gets the star."
+  },
+  "walkthroughs": [
+    {
+      "name": "Optional move still counts on the board",
+      "goal": "world",
+      "checkpoints": [
+        {
+          "count": [0, 2],
+          "next": "layout"
+        },
+        {
+          "set": {
+            "layout": "done"
+          },
+          "next": "award:shell"
+        },
+        {
+          "set": {
+            "灯:二": "done"
+          },
+          "count": [1, 2],
+          "next": "award:shell",
+          "review": true,
+          "order": null
+        },
+        {
+          "set": {
+            "award:shell": "done"
+          },
+          "count": [2, 2],
+          "finished": true,
+          "unknown": ["star"],
+          "next": null
+        },
+        { "set": { "award:shell": "todo" }, "next": "award:shell", "count": [1, 2], "finished": false }
+      ]
+    },
+    {
+      "name": "The order of logging is not evidence of move order",
+      "goal": "awards",
+      "checkpoints": [
+        {
+          "count": [0, 1],
+          "next": "layout"
+        },
+        {
+          "play": "layout",
+          "next": "award:shell",
+          "order": {
+            "id": "star",
+            "status": "ready"
+          },
+          "avoid": ["灯:二"]
+        },
+        {
+          "play": "award:shell",
+          "next": "灯:二",
+          "order": {
+            "id": "star",
+            "status": "ready"
+          }
+        },
+        {
+          "play": "灯:二",
+          "count": [0, 1],
+          "unknown": ["star"],
+          "next": null,
+          "order": {
+            "id": "star",
+            "status": "verify"
+          },
+          "review": false
+        },
+        {
+          "set": {
+            "star": "done"
+          },
+          "finished": true,
+          "count": [1, 1],
+          "review": false,
+          "next": null,
+          "order": null
+        },
+        { "set": { "star": "todo" }, "next": null, "count": [0, 1], "finished": false,
+          "order": { "id": "star", "status": "verify" } }
+      ]
+    },
+    {
+      "name": "Independent marks survive a corrected receipt",
+      "goal": "everything",
+      "checkpoints": [
+        {
+          "count": [0, 4],
+          "next": "layout"
+        },
+        {
+          "set": {
+            "award:shell": "done"
+          },
+          "count": [1, 4]
+        },
+        {
+          "set": {
+            "star": "done"
+          },
+          "known": ["灯:二", "award:shell", "star"],
+          "unknown": ["layout"],
+          "gained": ["灯:二"],
+          "review": true,
+          "next": "layout"
+        },
+        { "set": { "layout": "done" }, "next": null, "count": [4, 4], "finished": true },
+        { "set": { "layout": "todo" }, "next": "layout", "count": [3, 4], "finished": false },
+        {
+          "set": {
+            "star": "todo"
+          },
+          "lost": ["灯:二"],
+          "count": [1, 4],
+          "known": ["award:shell"],
+          "unknown": ["star", "灯:二"]
+        }
+      ]
+    },
+    {
+      "name": "A missing earlier stamp needs verification",
+      "goal": "awards",
+      "checkpoints": [
+        {
+          "count": [0, 1],
+          "next": "layout"
+        },
+        {
+          "set": {
+            "layout": "done"
+          },
+          "order": {
+            "id": "star",
+            "status": "ready"
+          },
+          "next": "award:shell",
+          "avoid": ["灯:二"]
+        },
+        {
+          "set": {
+            "灯:二": "done"
+          },
+          "review": true,
+          "order": {
+            "id": "star",
+            "status": "verify"
+          },
+          "unknown": ["award:shell", "star"],
+          "next": null
+        },
+        {
+          "set": {
+            "灯:二": "todo"
+          },
+          "review": false,
+          "order": {
+            "id": "star",
+            "status": "ready"
+          },
+          "next": "award:shell"
+        },
+        {
+          "set": {
+            "star": "done"
+          },
+          "review": true,
+          "finished": true,
+          "count": [1, 1],
+          "gained": ["灯:二", "award:shell"],
+          "order": null
+        }
+      ]
+    }
+  ]
+}

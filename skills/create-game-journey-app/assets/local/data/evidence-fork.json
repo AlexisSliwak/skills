@@ -1,0 +1,110 @@
+{
+  "facts": [
+    "start",
+    "pass",
+    "courier",
+    "delivery",
+    "signal",
+    "trade",
+    "award:rescue"
+  ],
+  "rules": [
+    {
+      "target": "start",
+      "from": [
+        "pass"
+      ]
+    },
+    {
+      "target": "start",
+      "from": [
+        "courier"
+      ]
+    },
+    {
+      "target": "pass",
+      "from": [
+        "delivery"
+      ]
+    },
+    {
+      "target": "pass",
+      "from": [
+        "trade"
+      ]
+    },
+    {
+      "target": "courier",
+      "from": [
+        "delivery"
+      ]
+    },
+    {
+      "target": "courier",
+      "from": [
+        "trade"
+      ]
+    },
+    {
+      "target": "delivery",
+      "from": [
+        "signal"
+      ]
+    },
+    {
+      "target": "award:rescue",
+      "from": [
+        "signal"
+      ]
+    },
+    {
+      "target": "signal",
+      "from": [
+        "award:rescue"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "members": [
+        "trade",
+        "delivery"
+      ],
+      "max": 1
+    }
+  ],
+  "cases": [
+    {
+      "checked": [
+        "award:rescue"
+      ],
+      "must": [
+        "delivery",
+        "signal",
+        "courier",
+        "start",
+        "pass"
+      ],
+      "unknown": [
+        "trade"
+      ]
+    },
+    {
+      "checked": [
+        "trade",
+        "award:rescue"
+      ],
+      "conflict": true
+    },
+    {
+      "checked": [
+        "courier",
+        "pass"
+      ],
+      "unknown": [
+        "delivery",
+        "trade"
+      ]
+    }
+  ]
+}

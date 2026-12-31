@@ -1,0 +1,1123 @@
+{
+  "facts": [
+    "signal",
+    "winch",
+    "seal",
+    "envelope",
+    "kite",
+    "tug",
+    "dispatch",
+    "roll"
+  ],
+  "rules": [
+    {
+      "from": [
+        "roll"
+      ],
+      "target": "dispatch"
+    },
+    {
+      "from": [
+        "kite"
+      ],
+      "target": "dispatch"
+    },
+    {
+      "from": [
+        "tug"
+      ],
+      "target": "dispatch"
+    },
+    {
+      "from": [
+        "dispatch"
+      ],
+      "target": "seal"
+    },
+    {
+      "from": [
+        "envelope"
+      ],
+      "target": "seal"
+    },
+    {
+      "from": [
+        "seal"
+      ],
+      "target": "winch"
+    },
+    {
+      "from": [
+        "seal"
+      ],
+      "target": "signal"
+    }
+  ],
+  "constraints": [
+    {
+      "members": [
+        "kite",
+        "tug"
+      ],
+      "max": 1
+    },
+    {
+      "when": "dispatch",
+      "members": [
+        "kite",
+        "tug"
+      ],
+      "min": 1
+    }
+  ],
+  "creditSets": [
+    [
+      "kite",
+      "tug"
+    ],
+    [
+      "signal",
+      "winch",
+      "seal",
+      "dispatch",
+      "roll"
+    ]
+  ],
+  "cases": [
+    {
+      "checked": [],
+      "result": [],
+      "locked": [],
+      "unknown": [
+        "dispatch",
+        "envelope",
+        "kite",
+        "roll",
+        "seal",
+        "signal",
+        "tug",
+        "winch"
+      ],
+      "creditFloors": [
+        0,
+        0
+      ]
+    },
+    {
+      "checked": [
+        "signal"
+      ],
+      "result": [
+        "signal"
+      ],
+      "locked": [],
+      "unknown": [
+        "dispatch",
+        "envelope",
+        "kite",
+        "roll",
+        "seal",
+        "tug",
+        "winch"
+      ],
+      "creditFloors": [
+        0,
+        1
+      ]
+    },
+    {
+      "checked": [
+        "winch"
+      ],
+      "result": [
+        "winch"
+      ],
+      "locked": [],
+      "unknown": [
+        "dispatch",
+        "envelope",
+        "kite",
+        "roll",
+        "seal",
+        "signal",
+        "tug"
+      ],
+      "creditFloors": [
+        0,
+        1
+      ]
+    },
+    {
+      "checked": [
+        "seal"
+      ],
+      "result": [
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "dispatch",
+        "envelope",
+        "kite",
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        0,
+        3
+      ]
+    },
+    {
+      "checked": [
+        "envelope"
+      ],
+      "result": [
+        "envelope",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "dispatch",
+        "kite",
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        0,
+        3
+      ]
+    },
+    {
+      "checked": [
+        "kite"
+      ],
+      "result": [
+        "dispatch",
+        "kite",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        4
+      ]
+    },
+    {
+      "checked": [
+        "tug"
+      ],
+      "result": [
+        "dispatch",
+        "seal",
+        "signal",
+        "tug",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "kite",
+        "roll"
+      ],
+      "creditFloors": [
+        1,
+        4
+      ]
+    },
+    {
+      "checked": [
+        "dispatch"
+      ],
+      "result": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "kite",
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        4
+      ]
+    },
+    {
+      "checked": [
+        "roll"
+      ],
+      "result": [
+        "dispatch",
+        "roll",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "kite",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        5
+      ]
+    },
+    {
+      "checked": [
+        "signal",
+        "winch"
+      ],
+      "result": [
+        "signal",
+        "winch"
+      ],
+      "locked": [],
+      "unknown": [
+        "dispatch",
+        "envelope",
+        "kite",
+        "roll",
+        "seal",
+        "tug"
+      ],
+      "creditFloors": [
+        0,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "signal",
+        "seal"
+      ],
+      "result": [
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "dispatch",
+        "envelope",
+        "kite",
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        0,
+        3
+      ]
+    },
+    {
+      "checked": [
+        "signal",
+        "envelope"
+      ],
+      "result": [
+        "envelope",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "dispatch",
+        "kite",
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        0,
+        3
+      ]
+    },
+    {
+      "checked": [
+        "signal",
+        "kite"
+      ],
+      "result": [
+        "dispatch",
+        "kite",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        4
+      ]
+    },
+    {
+      "checked": [
+        "signal",
+        "tug"
+      ],
+      "result": [
+        "dispatch",
+        "seal",
+        "signal",
+        "tug",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "kite",
+        "roll"
+      ],
+      "creditFloors": [
+        1,
+        4
+      ]
+    },
+    {
+      "checked": [
+        "signal",
+        "dispatch"
+      ],
+      "result": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "kite",
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        4
+      ]
+    },
+    {
+      "checked": [
+        "signal",
+        "roll"
+      ],
+      "result": [
+        "dispatch",
+        "roll",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "kite",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        5
+      ]
+    },
+    {
+      "checked": [
+        "winch",
+        "seal"
+      ],
+      "result": [
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "dispatch",
+        "envelope",
+        "kite",
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        0,
+        3
+      ]
+    },
+    {
+      "checked": [
+        "winch",
+        "envelope"
+      ],
+      "result": [
+        "envelope",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "dispatch",
+        "kite",
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        0,
+        3
+      ]
+    },
+    {
+      "checked": [
+        "winch",
+        "kite"
+      ],
+      "result": [
+        "dispatch",
+        "kite",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        4
+      ]
+    },
+    {
+      "checked": [
+        "winch",
+        "tug"
+      ],
+      "result": [
+        "dispatch",
+        "seal",
+        "signal",
+        "tug",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "kite",
+        "roll"
+      ],
+      "creditFloors": [
+        1,
+        4
+      ]
+    },
+    {
+      "checked": [
+        "winch",
+        "dispatch"
+      ],
+      "result": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "kite",
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        4
+      ]
+    },
+    {
+      "checked": [
+        "winch",
+        "roll"
+      ],
+      "result": [
+        "dispatch",
+        "roll",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "kite",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        5
+      ]
+    },
+    {
+      "checked": [
+        "seal",
+        "envelope"
+      ],
+      "result": [
+        "envelope",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "dispatch",
+        "kite",
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        0,
+        3
+      ]
+    },
+    {
+      "checked": [
+        "seal",
+        "kite"
+      ],
+      "result": [
+        "dispatch",
+        "kite",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        4
+      ]
+    },
+    {
+      "checked": [
+        "seal",
+        "tug"
+      ],
+      "result": [
+        "dispatch",
+        "seal",
+        "signal",
+        "tug",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "kite",
+        "roll"
+      ],
+      "creditFloors": [
+        1,
+        4
+      ]
+    },
+    {
+      "checked": [
+        "seal",
+        "dispatch"
+      ],
+      "result": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "kite",
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        4
+      ]
+    },
+    {
+      "checked": [
+        "seal",
+        "roll"
+      ],
+      "result": [
+        "dispatch",
+        "roll",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "kite",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        5
+      ]
+    },
+    {
+      "checked": [
+        "envelope",
+        "kite"
+      ],
+      "result": [
+        "dispatch",
+        "envelope",
+        "kite",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        4
+      ]
+    },
+    {
+      "checked": [
+        "envelope",
+        "tug"
+      ],
+      "result": [
+        "dispatch",
+        "envelope",
+        "seal",
+        "signal",
+        "tug",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "kite",
+        "roll"
+      ],
+      "creditFloors": [
+        1,
+        4
+      ]
+    },
+    {
+      "checked": [
+        "envelope",
+        "dispatch"
+      ],
+      "result": [
+        "dispatch",
+        "envelope",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "kite",
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        4
+      ]
+    },
+    {
+      "checked": [
+        "envelope",
+        "roll"
+      ],
+      "result": [
+        "dispatch",
+        "envelope",
+        "roll",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "kite",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        5
+      ]
+    },
+    {
+      "checked": [
+        "kite",
+        "tug"
+      ],
+      "conflict": true
+    },
+    {
+      "checked": [
+        "kite",
+        "dispatch"
+      ],
+      "result": [
+        "dispatch",
+        "kite",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "roll",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        4
+      ]
+    },
+    {
+      "checked": [
+        "kite",
+        "roll"
+      ],
+      "result": [
+        "dispatch",
+        "kite",
+        "roll",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        5
+      ]
+    },
+    {
+      "checked": [
+        "tug",
+        "dispatch"
+      ],
+      "result": [
+        "dispatch",
+        "seal",
+        "signal",
+        "tug",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "kite",
+        "roll"
+      ],
+      "creditFloors": [
+        1,
+        4
+      ]
+    },
+    {
+      "checked": [
+        "tug",
+        "roll"
+      ],
+      "result": [
+        "dispatch",
+        "roll",
+        "seal",
+        "signal",
+        "tug",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "kite"
+      ],
+      "creditFloors": [
+        1,
+        5
+      ]
+    },
+    {
+      "checked": [
+        "dispatch",
+        "roll"
+      ],
+      "result": [
+        "dispatch",
+        "roll",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "kite",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        5
+      ]
+    },
+    {
+      "checked": [
+        "signal",
+        "winch",
+        "roll"
+      ],
+      "result": [
+        "dispatch",
+        "roll",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "kite",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        5
+      ]
+    },
+    {
+      "checked": [
+        "kite",
+        "tug",
+        "roll"
+      ],
+      "conflict": true
+    },
+    {
+      "checked": [
+        "seal",
+        "kite",
+        "dispatch",
+        "roll"
+      ],
+      "result": [
+        "dispatch",
+        "kite",
+        "roll",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "locked": [
+        "dispatch",
+        "seal",
+        "signal",
+        "winch"
+      ],
+      "unknown": [
+        "envelope",
+        "tug"
+      ],
+      "creditFloors": [
+        1,
+        5
+      ]
+    }
+  ]
+}

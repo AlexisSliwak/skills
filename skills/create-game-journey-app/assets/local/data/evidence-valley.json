@@ -1,0 +1,38 @@
+{
+  "name": "Valley arrivals and alternate compass sources",
+  "facts": ["start", "case", "compass", "calibrate", "lookout"],
+  "rules": [
+    {"from": ["case"], "target": "compass"},
+    {"from": ["calibrate"], "target": "compass"},
+    {"from": ["compass"], "target": "start"},
+    {"from": ["lookout"], "target": "start"}
+  ],
+  "cases": [
+    {
+      "checked": [],
+      "result": [],
+      "unknown": ["start", "case", "compass", "calibrate", "lookout"]
+    },
+    {
+      "checked": ["case"],
+      "result": ["case", "compass", "start"],
+      "locked": ["compass", "start"],
+      "unknown": ["lookout", "calibrate"]
+    },
+    {
+      "checked": ["calibrate"],
+      "result": ["calibrate", "compass", "start"],
+      "unknown": ["case", "lookout"]
+    },
+    {
+      "checked": ["lookout"],
+      "result": ["lookout", "start"],
+      "unknown": ["case", "compass", "calibrate"]
+    },
+    {
+      "checked": ["compass"],
+      "result": ["compass", "start"],
+      "unknown": ["case", "calibrate", "lookout"]
+    }
+  ]
+}

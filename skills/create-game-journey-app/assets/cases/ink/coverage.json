@@ -1,0 +1,17 @@
+{
+  "scope": "墨の秒針・練習帳の試作第2版、2026-12-27。見本2枚のみ。",
+  "basis": {
+    "cards": "独立した試作カード「は」「ば」。自由練習、未公開の課題は含まない。"
+  },
+  "roster": {
+    "source": "cards",
+    "steps": [
+      "ば",
+      "は"
+    ],
+    "awards": [],
+    "kind": "partial",
+    "asOf": "2026-12-27"
+  },
+  "noFamilies": "Each card is signed separately. There is no total in the book, shared award, map or sequence."
+}

@@ -1,0 +1,16 @@
+{
+  "facts": [
+    "stamp-12"
+  ],
+  "rules": [],
+  "cases": [
+    {
+      "checked": []
+    },
+    {
+      "checked": [
+        "stamp-12"
+      ]
+    }
+  ]
+}

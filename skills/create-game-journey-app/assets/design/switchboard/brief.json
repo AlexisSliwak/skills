@@ -1,0 +1,76 @@
+{
+  "scope": "The last circuit, one unspent board or its successful receipt",
+  "questions": {"play": "What do I inspect or plug in next with the fewest necessary inspections?"},
+  "findings": {
+    "light": {
+      "covers": ["information", "state", "variation"],
+      "basis": "Wiring diagram. The pilot light can be inspected without spending an attempt. A lit lamp selects the middle socket regardless of stripe."
+    },
+    "stripe": {
+      "covers": ["information", "variation"],
+      "basis": "Diagram legend. On a dark board the stripe selects top when high and bottom when low. Either marking can be inspected safely."
+    },
+    "plug": {
+      "covers": ["purpose", "actors", "change", "time", "exceptions"],
+      "together": ["light", "stripe"],
+      "dependsOn": ["light", "stripe"],
+      "basis": "Board instructions. A solo player gets one insertion. The correct ring goes green and ends play. A wrong plug ends the attempt. After a loss use a new board. No guessing."
+    }
+  },
+  "probes": {
+    "blank": {
+      "history": "No markings observed. The lamp alone may suffice.",
+      "observed": {},
+      "exercises": ["light", "stripe", "plug"],
+      "expect": {"play": {"ask": "ctx-pilot", "offer": [], "complete": false}}
+    },
+    "lit": {
+      "history": "The lamp is lit. The stripe is still unknown.",
+      "after": {"probe": "blank", "via": ["light"], "input": {"ctx-pilot": "lit"}},
+      "observed": {"ctx-pilot": "lit"},
+      "exercises": ["light", "stripe", "plug"],
+      "expect": {"play": {"ask": null, "offer": ["middle"], "complete": false}}
+    },
+    "dark": {
+      "history": "The lamp is dark. No stripe reading yet.",
+      "after": {"probe": "blank", "via": ["light"], "input": {"ctx-pilot": "dark"}},
+      "observed": {"ctx-pilot": "dark"},
+      "exercises": ["light", "stripe"],
+      "expect": {"play": {"ask": "ctx-stripe", "offer": [], "complete": false}}
+    },
+    "high": {
+      "history": "A high stripe on a dark board.",
+      "after": {"probe": "dark", "via": ["stripe"], "input": {"ctx-stripe": "up"}},
+      "observed": {"ctx-pilot": "dark", "ctx-stripe": "up"},
+      "exercises": ["light", "stripe", "plug"],
+      "expect": {"play": {"ask": null, "offer": ["top"], "complete": false}}
+    },
+    "low": {
+      "history": "Correct a misread stripe from high to low before inserting.",
+      "after": {"probe": "high", "via": ["stripe"], "input": {"ctx-stripe": "down"}},
+      "observed": {"ctx-pilot": "dark", "ctx-stripe": "down"},
+      "exercises": ["light", "stripe", "plug"],
+      "expect": {"play": {"ask": null, "offer": ["bottom"], "complete": false}}
+    },
+    "first": {
+      "history": "Read the stripe first. A low stripe alone permits two different sockets.",
+      "observed": {"ctx-stripe": "down"},
+      "exercises": ["stripe", "light"],
+      "expect": {"play": {"ask": "ctx-pilot", "offer": [], "complete": false}}
+    },
+    "low-first": {
+      "history": "Read the same dark lamp after already seeing a low stripe. The earlier observation now matters.",
+      "after": {"probe": "first", "via": ["light"], "input": {"ctx-pilot": "dark"}},
+      "observed": {"ctx-stripe": "down", "ctx-pilot": "dark"},
+      "exercises": ["light", "stripe", "plug"],
+      "expect": {"play": {"ask": null, "offer": ["bottom"], "complete": false}}
+    },
+    "green": {
+      "history": "Observed the middle green ring after using the lit board.",
+      "after": {"probe": "lit", "via": ["plug"], "input": {"middle": "done"}},
+      "observed": {"ctx-pilot": "lit", "middle": "done"},
+      "exercises": ["light", "plug"],
+      "expect": {"play": {"ask": null, "offer": [], "complete": true}}
+    }
+  }
+}

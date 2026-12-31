@@ -1,0 +1,31 @@
+{
+  "scope": "The last circuit, one unspent board or its successful receipt",
+  "variables": {
+    "cues": "Current board's known lamp and stripe readings. Missing means unobserved. Inspect again on a new board.",
+    "rings": "Green sockets on this board. Empty before success. Correct a false entry separately from starting another board."
+  },
+  "rules": {
+    "light": {"reads": [], "writes": ["cues"], "effect": "Reading or correcting the lamp updates only that observation."},
+    "stripe": {"reads": [], "writes": ["cues"], "effect": "Reading or correcting the stripe updates only that observation."},
+    "plug": {"reads": ["cues"], "writes": ["rings"], "effect": "Only a confirmed green ring records success. Stop on a wrong plug and start a separate board."}
+  },
+  "answers": {
+    "play": {
+      "reads": ["cues", "rings"],
+      "contract": "With no green ring, ask for the lamp first. A dark reading needs the stripe. Offer only the unique safe plug. A successful receipt ends prompts.",
+      "surface": "One inspection or safe insertion on the active board, then the ring result with correction. Show the new-board instruction before use.",
+      "fit": "reuse",
+      "why": "Fixed board variants, observable inspection cues and one durable success fit the finite adapter within this scope."
+    }
+  },
+  "projection": {
+    "blank": {"cues": {}, "rings": []},
+    "lit":   {"cues": {"pilot": "lit"}, "rings": []},
+    "dark":  {"cues": {"pilot": "dark"}, "rings": []},
+    "high":  {"cues": {"pilot": "dark", "stripe": "up"}, "rings": []},
+    "low":   {"cues": {"pilot": "dark", "stripe": "down"}, "rings": []},
+    "first": {"cues": {"stripe": "down"}, "rings": []},
+    "low-first": {"cues": {"stripe": "down", "pilot": "dark"}, "rings": []},
+    "green": {"cues": {"pilot": "lit"}, "rings": ["middle"]}
+  }
+}

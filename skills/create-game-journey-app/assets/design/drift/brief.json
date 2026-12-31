@@ -1,0 +1,116 @@
+{
+  "scope": "Drift Studio, table rules 2, shared console",
+  "questions": {
+    "control": "Which slider positions keep the ribbon on the board for the next beat?",
+    "caption": "What title did we give the current drawing?"
+  },
+  "findings": {
+    "band": {
+      "covers": ["purpose", "actors", "information", "state", "time"],
+      "basis": "Rule 1. Each beat the shared console reports a closed interval containing the ribbon's true coordinate. Either artist can read this band. The exact position is private. A stale reading expires."
+    },
+    "motion": {
+      "covers": ["change", "time", "exceptions", "coordination"],
+      "together": ["band", "fan"],
+      "dependsOn": ["band", "fan"],
+      "basis": "Rule 2. Keep the ribbon in [-4,4] for as long as desired. Simultaneously choose a slider in [-2,2] and a private partner offset in [-1,1]. Any pair is possible. Move linearly by their sum for one beat. Leaving the board breaks the line."
+    },
+    "fan": {
+      "covers": ["variation", "information"],
+      "basis": "Expansion label. A visible fan switch changes the offset rule when on. The expansion manual is missing."
+    },
+    "title": {
+      "covers": ["actors", "state", "change", "information"],
+      "basis": "Card reverse. Artists may agree to name or rename their drawing at any time. The title lasts until changed or a new drawing starts. A line break preserves the drawing."
+    },
+    "score": {
+      "covers": ["purpose"],
+      "basis": "Rule 3. Free drawing has no points, ranks or final beat."
+    }
+  },
+  "probes": {
+    "left": {
+      "history": "Before the first beat the true coordinate is -1. The partner privately intends -1.",
+      "observed": {"band": [-1,1], "fan": false, "title": null},
+      "exercises": ["band", "motion", "fan", "score", "title"],
+      "expect": {"control": {"range": [-2,2], "scoreShown": false}, "caption": null}
+    },
+    "right": {
+      "history": "The same console reading hides a coordinate of 1 and an intended offset of 1.",
+      "observed": {"band": [-1,1], "fan": false, "title": null},
+      "exercises": ["motion", "band"],
+      "expect": {"control": {"range": [-2,2], "scoreShown": false}}
+    },
+    "edge": {
+      "history": "After moving right, the next reading touches the far boundary.",
+      "after": {"probe": "right", "via": ["motion", "band"]},
+      "observed": {"band": [3,4], "fan": false, "title": null},
+      "exercises": ["band", "motion"],
+      "expect": {"control": {"range": [-2,-1], "scoreShown": false}}
+    },
+    "named": {
+      "history": "Both artists title the drawing before committing the next input.",
+      "after": {"probe": "edge", "via": ["title"]},
+      "observed": {"band": [3,4], "fan": false, "title": "Arc"},
+      "exercises": ["title", "motion"],
+      "expect": {"control": {"range": [-2,-1], "scoreShown": false}, "caption": "Arc"}
+    },
+    "wide": {
+      "history": "An imprecise but valid report covers the board. There is no choice safe for every position.",
+      "observed": {"band": [-4,4], "fan": false, "title": "Arc"},
+      "exercises": ["band", "motion"],
+      "expect": {"control": {"range": [], "scoreShown": false}}
+    },
+    "narrow": {
+      "history": "The console shows a band just short of six units wide. Only a narrow continuous interval remains.",
+      "observed": {"band": [-3.25,2.7499999999999999], "fan": false},
+      "exercises": ["band", "motion", "fan"],
+      "expect": {"control": {"range": [0.25,0.2500000000000001], "scoreShown": false}}
+    },
+    "single": {
+      "history": "Six units wide. Each extreme can just touch the board edge. A single fractional setting is safe.",
+      "observed": {"band": [-3.25,2.75], "fan": false},
+      "exercises": ["band", "motion", "fan"],
+      "expect": {"control": {"range": [0.25,0.25], "scoreShown": false}}
+    },
+    "beyond": {
+      "history": "The upper bound is one last decimal higher. Rounding this to six units of width would allow a loss.",
+      "observed": {"band": [-3.25,2.7500000000000001], "fan": false},
+      "exercises": ["band", "motion", "fan"],
+      "expect": {"control": {"range": [], "scoreShown": false}}
+    },
+    "conflict": {
+      "history": "The typed lower bound is above the upper one. No real coordinate satisfies this report.",
+      "observed": {"band": [3,2], "fan": false, "title": "Arc"},
+      "exercises": ["band", "motion", "title"],
+      "expect": {"control": {"hold": "correct-band", "scoreShown": false}, "caption": "Arc"}
+    },
+    "variant": {
+      "history": "The artists switched the fan on. Their drawing survives.",
+      "after": {"probe": "named", "via": ["fan", "motion"]},
+      "observed": {"band": [3,4], "fan": true, "title": "Arc"},
+      "exercises": ["band", "fan", "motion", "title"],
+      "expect": {"control": {"hold": "verify-fan", "scoreShown": false}, "caption": "Arc"}
+    },
+    "paused": {
+      "history": "Returning on a later beat without a fresh reading. The artists still see their drawing.",
+      "observed": {"fan": false, "title": "Arc"},
+      "exercises": ["band", "title"],
+      "expect": {"control": {"hold": "read-band", "scoreShown": false}, "caption": "Arc"}
+    },
+    "corrected": {
+      "history": "Correct a mistaken title entry while the fan is still active.",
+      "after": {"probe": "variant", "via": ["title"]},
+      "observed": {"band": [3,4], "fan": true, "title": "Ink"},
+      "exercises": ["title", "fan"],
+      "expect": {"control": {"hold": "verify-fan", "scoreShown": false}, "caption": "Ink"}
+    },
+    "new": {
+      "history": "A new drawing starts with a fresh band. The previous title expires. No one has checked the fan.",
+      "after": {"probe": "corrected", "via": ["band", "motion", "fan", "title"]},
+      "observed": {"band": [-1,1], "title": null},
+      "exercises": ["band", "motion", "fan", "title"],
+      "expect": {"control": {"hold": "verify-fan", "scoreShown": false}, "caption": null}
+    }
+  }
+}

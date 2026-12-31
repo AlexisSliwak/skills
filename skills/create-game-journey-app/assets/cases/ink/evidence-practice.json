@@ -1,0 +1,49 @@
+{
+  "facts": [
+    "は",
+    "ば"
+  ],
+  "rules": [],
+  "cases": [
+    {
+      "checked": [],
+      "result": [],
+      "unknown": [
+        "は",
+        "ば"
+      ]
+    },
+    {
+      "checked": [
+        "は"
+      ],
+      "result": [
+        "は"
+      ],
+      "unknown": [
+        "ば"
+      ]
+    },
+    {
+      "checked": [
+        "ば"
+      ],
+      "result": [
+        "ば"
+      ],
+      "unknown": [
+        "は"
+      ]
+    },
+    {
+      "checked": [
+        "は",
+        "ば"
+      ],
+      "result": [
+        "は",
+        "ば"
+      ]
+    }
+  ]
+}

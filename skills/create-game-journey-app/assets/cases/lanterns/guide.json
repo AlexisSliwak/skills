@@ -1,0 +1,69 @@
+{
+  "title": "Café & Co — Lanterns",
+  "scope": {
+    "kind": "finite",
+    "label": "Full card",
+    "detail": "One tabletop round, the two printed lamp stamps and a star. A player may receive a prepared sheet. The stamps alone do not identify who prepared it."
+  },
+  "routeLabel": "Set the table",
+  "extraLabel": "Bonus move",
+  "worldGoal": {
+    "label": "Printed scorecard",
+    "detail": "Count both stamped lanterns. You can stamp them in either order."
+  },
+  "steps": [
+    {
+      "id": "layout",
+      "title": "Lay out the strips",
+      "description": "Place the folded paper beside the blank card.",
+      "safe": {
+        "display": "open",
+        "finish": "The card is visible next to the paper."
+      }
+    },
+    {
+      "id": "award:shell",
+      "title": "Fold a shell",
+      "description": "Fold the triangular corner until the dots meet. Stamp the left lamp.",
+      "safe": {
+        "display": "open",
+        "finish": "The left lamp is stamped."
+      },
+      "extra": true,
+      "world": true,
+      "access": ["layout"]
+    },
+    {
+      "id": "灯:二",
+      "title": "Rotate the paper",
+      "description": "Turn the sheet until the arrow points away. Stamp the right lamp.",
+      "safe": {
+        "display": "protected",
+        "title": "Right lamp",
+        "hint": "Make the second move on the scorecard.",
+        "finish": "The right lamp is stamped."
+      },
+      "world": true,
+      "access": ["layout"]
+    }
+  ],
+  "awards": [
+    {
+      "id": "star",
+      "title": "Calligrapher",
+      "safe": {
+        "display": "open",
+        "finish": "A star is printed only when the left lamp came before the right."
+      },
+      "support": ["award:shell", "灯:二"]
+    }
+  ],
+  "sequences": [
+    {
+      "events": ["award:shell", "灯:二"],
+      "grants": ["star"],
+      "provenBy": ["star"],
+      "reason": "The left lamp must have been stamped before the right lamp to receive the star."
+    }
+  ]
+}

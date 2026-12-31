@@ -1,0 +1,180 @@
+.fieldwork {
+  margin: 24px 0;
+  padding: 4px 16px;
+  border: 1px solid #394853;
+  border-radius: 14px;
+  background: #161c24;
+  overflow-wrap: anywhere;
+}
+.fieldwork summary {
+  margin: 0;
+  padding: 12px 0;
+  min-height: 45px;
+  color: #f5d29e;
+  font-weight: 600;
+}
+.fieldwork > summary small {
+  display: block;
+  font-weight: 400;
+}
+.fieldwork-part {
+  padding: 16px 0;
+  border-top: 1px solid #343944;
+}
+.fieldwork h3,
+.fieldwork h4 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.fieldwork h4 {
+  margin-top: 18px;
+  font-size: 14px;
+}
+.fieldwork p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+.fieldwork a {
+  color: #b4d9fb;
+}
+.fieldwork ul,
+.fieldwork ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fieldwork li {
+  padding: 10px 0;
+  border-top: 1px solid #2a323d;
+}
+.fieldwork li:first-child {
+  border-top: 0;
+}
+.fieldwork-modes,
+.fieldwork-order {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+}
+.fieldwork-order span {
+  margin-right: auto;
+  color: #b6beca;
+  font-size: 13px;
+}
+.fieldwork-modes button,
+.fieldwork-order button {
+  padding: 8px 10px;
+  min-height: 44px;
+  font-size: 13px;
+}
+.fieldwork-modes button {
+  flex: 1 0 auto;
+}
+.fieldwork-modes button[aria-pressed='true'] {
+  color: #191d23;
+  background: #f5d29e;
+}
+.fieldwork-plan li:focus-visible {
+  outline: 2px solid #f5d29e;
+  outline-offset: 3px;
+}
+.fieldwork-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.fieldwork-link > :first-child {
+  min-width: 0;
+}
+.fieldwork-link > a {
+  padding: 10px 0;
+}
+.fieldwork-link button {
+  flex: none;
+  min-height: 44px;
+}
+.fieldwork .fieldwork-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #1d2b2c;
+  color: #a0e5d5;
+}
+.fieldwork .fieldwork-status:is(.verify, .window, .waiting) {
+  background: #322819;
+  color: #f2cb8c;
+}
+.fieldwork .fieldwork-status:is(.blocked, .conflict) {
+  background: #3a2023;
+  color: #ffb9b3;
+}
+.fieldwork .fieldwork-risk {
+  color: #f2cb8c;
+}
+.fieldwork table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.fieldwork th,
+.fieldwork td {
+  padding: 8px 4px;
+  text-align: left;
+  border-bottom: 1px solid #2a323d;
+}
+.fieldwork-money {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid #2a323d;
+}
+.fieldwork-money > * {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.fieldwork-money label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  color: #bccbd2;
+}
+/* 16px keeps iOS from zooming into the field. */
+.fieldwork-money input {
+  width: 100%;
+  min-height: 45px;
+  padding: 9px 12px;
+  border: 1px solid #353f4d;
+  border-radius: 9px;
+  background: #242b36;
+  color: #f2f4f8;
+  font: inherit;
+  font-size: 16px;
+}
+.fieldwork-branches,
+.fieldwork-add {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 8px;
+}
+.fieldwork-branches > div {
+  padding: 12px;
+  border-radius: 10px;
+  background: #222d3a;
+}
+.fieldwork-add button {
+  text-align: left;
+}
+.fieldwork-add small {
+  display: block;
+  color: #f2cb8c;
+}

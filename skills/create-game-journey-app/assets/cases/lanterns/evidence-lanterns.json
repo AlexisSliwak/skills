@@ -1,0 +1,44 @@
+{
+  "facts": ["star", "灯:二", "award:shell"],
+  "sequences": [
+    {
+      "events": ["award:shell", "灯:二"],
+      "grants": ["star"],
+      "provenBy": ["star"]
+    }
+  ],
+  "cases": [
+    {
+      "checked": [],
+      "result": []
+    },
+    {
+      "checked": ["star"],
+      "result": ["star", "灯:二", "award:shell"]
+    },
+    {
+      "checked": ["灯:二"],
+      "result": ["灯:二"]
+    },
+    {
+      "checked": ["award:shell"],
+      "result": ["award:shell"]
+    },
+    {
+      "checked": ["star", "灯:二"],
+      "result": ["star", "灯:二", "award:shell"]
+    },
+    {
+      "checked": ["star", "award:shell"],
+      "result": ["star", "灯:二", "award:shell"]
+    },
+    {
+      "checked": ["灯:二", "award:shell"],
+      "result": ["灯:二", "award:shell"]
+    },
+    {
+      "checked": ["star", "灯:二", "award:shell"],
+      "result": ["star", "灯:二", "award:shell"]
+    }
+  ]
+}

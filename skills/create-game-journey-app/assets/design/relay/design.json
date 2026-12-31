@@ -1,0 +1,36 @@
+{
+  "scope": "Relay Editions, cabinet A, one ticket",
+  "variables": {
+    "ticket": "State of this ticket. Empty, white, void or unknown. Keep a confirmed result until corrected.",
+    "dial": "Current cabinet reading. Steady, charging or unknown. Invalidate after a miss or interruption."
+  },
+  "rules": {
+    "print": {
+      "reads": ["ticket", "dial"],
+      "writes": ["ticket"],
+      "effect": "An empty ticket and steady dial permit a press. A white latch proves success. A miss leaves it empty and triggers recharge."
+    },
+    "recharge": {
+      "reads": ["ticket", "dial"],
+      "writes": ["dial", "ticket"],
+      "effect": "On a miss the dial charges until it settles. An early press voids the empty ticket. Waiting never earns a print."
+    }
+  },
+  "answers": {
+    "now": {
+      "reads": ["ticket", "dial"],
+      "contract": "Stop on void, finish on white. Inspect missing inputs before offering a press. Wait if charging. A legal press might miss.",
+      "surface": "Show the ticket result or a single dial prompt before offering Press. Re-read after a miss. Correct a mistaken reading without changing the ticket.",
+      "fit": "compose",
+      "why": "Combine durable evidence with a fresh inspection and an explicit void state. A print checkbox alone merges ready and miss."
+    }
+  },
+  "projection": {
+    "ready":   {"ticket": "empty", "dial": "steady"},
+    "miss":    {"ticket": "empty", "dial": "charging"},
+    "again":   {"ticket": "empty", "dial": "steady"},
+    "return":  {"ticket": "empty", "dial": null},
+    "success": {"ticket": "white", "dial": "steady"},
+    "void":    {"ticket": "void", "dial": "charging"}
+  }
+}

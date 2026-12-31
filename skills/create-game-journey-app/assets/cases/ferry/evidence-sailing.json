@@ -1,0 +1,16 @@
+{
+  "facts": ["notice","board","ticket","back","stamp","close"],
+  "rules": [
+    {"from":["stamp"],"target":"ticket"},
+    {"from":["stamp"],"target":"back"},
+    {"from":["back"],"target":"board"},
+    {"from":["back"],"target":"ticket"},
+    {"from":["close"],"target":"board"}
+  ],
+  "cases": [
+    {"checked":[],"result":[]},
+    {"checked":["board"],"result":["board"],"unknown":["back","ticket","stamp","notice","close"]},
+    {"checked":["stamp"],"result":["stamp","board","ticket","back"],"unknown":["notice","close"]},
+    {"checked":["close"],"result":["board","close"],"unknown":["notice","ticket","back","stamp"]}
+  ]
+}

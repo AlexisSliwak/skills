@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "scope": "Night Ferry on one travel card. A ticket must be reserved before boarding. The trip back is required even though only the final stamp counts.",
+  "components": [],
+  "clocks": [],
+  "decisions": [],
+  "omitted": {
+    "components": "One independent travel card with fixed rules.",
+    "clocks": "Boarding and closing are events. There is no time limit or measured duration.",
+    "decisions": "The order of the six actions matters. There is no separate lasting contract or upgrade to choose."
+  },
+  "walkthroughs": [
+    {
+      "name": "Reserve the return outside the stamp goal",
+      "goal": "world",
+      "checkpoints": [
+        {"next":"ticket","count":[0,1],"avoid":["notice","board","back","close"],"toward":"stamp"},
+        {"play":"ticket","next":"board","count":[0,1],"review":false,"warnings":{}},
+        {
+          "play": "board",
+          "next": "back",
+          "count": [0,1],
+          "review": true,
+          "warnings": {"pausing":["stamp"],"verify":["notice"]},
+          "unknown": ["notice","stamp"]
+        },
+        {"play":"back","next":"stamp","count":[0,1],"review":false,"warnings":{"reopening":["stamp"]}},
+        {
+          "play": "stamp",
+          "next": null,
+          "count": [1,1],
+          "finished": true,
+          "review": false,
+          "unknown": ["notice","close"]
+        },
+        {
+          "set": {"stamp":"todo"},
+          "next": "stamp",
+          "count": [0,1],
+          "finished": false,
+          "review": false,
+          "warnings": {}
+        }
+      ]
+    },
+    {
+      "name": "All six stops in the same trip",
+      "goal": "everything",
+      "checkpoints": [
+        {"next":"notice","count":[0,6],"avoid":["board","back","stamp","close"]},
+        {"play":"notice","next":"ticket","count":[1,6],"review":false},
+        {"play":"ticket","next":"board","count":[2,6],"review":false},
+        {
+          "play": "board",
+          "next": "back",
+          "count": [3,6],
+          "review": true,
+          "warnings": {"pausing":["stamp"]},
+          "unknown": ["back","stamp"]
+        },
+        {
+          "play": "back",
+          "next": "stamp",
+          "count": [4,6],
+          "review": false,
+          "warnings": {"reopening":["stamp"]},
+          "avoid": ["close"]
+        },
+        {"play":"stamp","next":"close","count":[5,6],"review":false},
+        {"play":"close","next":null,"count":[6,6],"finished":true,"review":false,"warnings":{}},
+        {"set":{"close":"todo"},"next":"close","count":[5,6],"finished":false,"review":false}
+      ]
+    },
+    {
+      "name": "Arrive with the ticket unrecorded, then check the two arrows",
+      "goal": "world",
+      "checkpoints": [
+        {"next":"ticket","count":[0,1]},
+        {
+          "set": {"board":"done"},
+          "next": null,
+          "review": true,
+          "count": [0,1],
+          "warnings": {"verify":["notice"],"closing":["ticket"],"pausing":["stamp"]},
+          "unknown": ["ticket","notice","back","stamp"]
+        },
+        {"set":{"ticket":"done"},"next":"back","review":false,"count":[0,1],"warnings":{}},
+        {
+          "set": {"board":"todo","ticket":"todo"},
+          "next": "ticket",
+          "review": false,
+          "warnings": {"reopening":["notice","ticket","stamp"]},
+          "count": [0,1]
+        },
+        {
+          "set": {"stamp":"done"},
+          "next": null,
+          "review": true,
+          "gained": ["ticket","board","back"],
+          "warnings": {"verify":["notice"]},
+          "unknown": ["notice","close"],
+          "count": [1,1]
+        },
+        {
+          "set": {"stamp":"todo"},
+          "next": "ticket",
+          "review": false,
+          "lost": ["ticket","board","back"],
+          "warnings": {"reopening":["notice","ticket"]},
+          "count": [0,1]
+        }
+      ]
+    }
+  ],
+  "strategies": [
+    {
+      "name": "The stamp needs a round trip",
+      "basis": "The home press accepts only a completed return ticket. The gate locks its machine at departure. The notice has no effect on either scanner. Collapse trips that vary only by reading the placard.",
+      "goal": "world",
+      "start": ["quay"],
+      "expected": 4,
+      "shortest": true,
+      "budgets": [
+        {
+          "unit": "boat crossings",
+          "basis": "Boarding and the trip home each use one crossing. The ticket machine, stamp press and terminal switch are on land.",
+          "limit": 2,
+          "optimal": true,
+          "charges": {
+            "quay": {"ticket":0,"board":1},
+            "reserved": {"board":1},
+            "away": {"back":1,"close":0},
+            "home": {"stamp":0,"close":0},
+            "stranded": {"close":0}
+          }
+        },
+        {
+          "unit": "actions",
+          "basis": "Each input, including a terminal switch, takes one action.",
+          "perMove": 1,
+          "limit": 4,
+          "optimal": true
+        }
+      ],
+      "states": {
+        "quay": {"see":"quay","moves":{"ticket":["reserved"],"board":["stranded"]}},
+        "reserved": {"see":"reserved","moves":{"board":["away"]}},
+        "away": {"see":"away","moves":{"back":["home"],"close":["shut"]}},
+        "home": {"see":"home","moves":{"stamp":["sealed"],"close":["shut"]}},
+        "stranded": {"see":"oneway","moves":{"close":["shut"]}},
+        "shut": {"see":"shut"},
+        "sealed": {"see":"sealed","won":true}
+      },
+      "views": {
+        "quay": [],
+        "reserved": [{"ticket":"done"}],
+        "away": [{"ticket":"done"},{"board":"done"}],
+        "home": [{"ticket":"done"},{"board":"done"},{"back":"done"}],
+        "sealed": [{"ticket":"done"},{"board":"done"},{"back":"done"},{"stamp":"done"}]
+      }
+    }
+  ]
+}

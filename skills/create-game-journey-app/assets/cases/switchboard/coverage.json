@@ -1,0 +1,6 @@
+{
+  "scope": "One attempt on a fictional circuit board. The live socket depends on two visible signals.",
+  "basis": { "panel": "The three sockets are marked above, beside and below the notch. Only one is live." },
+  "roster": { "source": "panel", "steps": ["top", "middle", "bottom"], "awards": [] },
+  "noFamilies": "A single plug closes the circuit. No collections exist."
+}

@@ -1,0 +1,68 @@
+name: journey-starter
+x-convex: &convex ghcr.io/convex/convex-backend@sha256:3f80ac31cae019a7bf7cd638bf4c2b046e3f0f1038fe673c1e7679c1a43577f7
+services:
+  backend:
+    image: *convex
+    restart: unless-stopped
+    environment:
+      CONVEX_CLOUD_ORIGIN: http://backend:3210
+      CONVEX_SITE_ORIGIN: http://backend:3211
+      DISABLE_BEACON: "true"
+      REDACT_LOGS_TO_CLIENT: "true"
+    volumes:
+      - convex-data:/convex/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3210/version"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    stop_grace_period: 30s
+    networks: [private]
+  credentials:
+    image: *convex
+    entrypoint: ["/bin/bash", "-ec"]
+    command: ["umask 077 && ./generate_admin_key.sh > /deploy/key"]
+    volumes:
+      - convex-data:/convex/data
+      - deploy-key:/deploy
+    network_mode: none
+    depends_on:
+      backend:
+        condition: service_healthy
+  deploy:
+    build:
+      context: .
+      target: deploy
+    environment:
+      CONVEX_SELF_HOSTED_URL: http://backend:3210
+      CONVEX_DISABLE_TELEMETRY: "1"
+    volumes:
+      - deploy-key:/deploy:ro
+    networks: [private]
+    depends_on:
+      credentials:
+        condition: service_completed_successfully
+  app:
+    build:
+      context: .
+      target: runtime
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-4173}:4173"
+    environment:
+      LAN_HOST: ${LAN_HOST:-}
+      APP_PORT: ${APP_PORT:-4173}
+      BACKEND_URL: http://backend:3210
+    depends_on:
+      backend:
+        condition: service_healthy
+      deploy:
+        condition: service_completed_successfully
+    networks: [default, private]
+networks:
+  private:
+    internal: true
+volumes:
+  convex-data:
+  deploy-key:

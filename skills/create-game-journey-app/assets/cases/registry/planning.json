@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "scope": "Dated list of verifiable results",
+  "components": [],
+  "decisions": [],
+  "clocks": [],
+  "omitted": {
+    "components": "No active setting changes the cards. Historical role is a proof condition only.",
+    "clocks": "No duration is recorded.",
+    "decisions": "No documented future choice."
+  },
+  "walkthroughs": [
+    {
+      "name": "Unknown role, then confirmed host, then corrected role",
+      "goal": "awards",
+      "checkpoints": [
+        {
+          "next": null,
+          "count": [0, 2]
+        },
+        {
+          "set": {
+            "pair": "done"
+          },
+          "review": false,
+          "unknown": ["host"],
+          "count": [1, 2]
+        },
+        {
+          "set": {
+            "history:role": "lead"
+          },
+          "review": true,
+          "gained": ["host"],
+          "count": [2, 2],
+          "next": null,
+          "finished": true
+        },
+        {
+          "set": {
+            "history:role": "guest"
+          },
+          "lost": ["host"],
+          "count": [1, 2],
+          "finished": false,
+          "next": null,
+          "known": ["pair"],
+          "unknown": ["host"]
+        },
+        {
+          "set": {
+            "host": "done"
+          },
+          "review": false,
+          "finished": true
+        }
+      ]
+    }
+  ]
+}

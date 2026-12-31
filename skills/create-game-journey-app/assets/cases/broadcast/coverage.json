@@ -1,0 +1,27 @@
+{
+  "scope": "Faint Sky Dispatch, exhibit 6, one listener's single recording reel. Three independently audited terminals.",
+  "basis": {
+    "reels": "Counter terminal prints carrier and stereo slips. The hall terminal issues a constellation seal. The classroom preview does not store awards."
+  },
+  "roster": {
+    "source": "reels",
+    "steps": [],
+    "awards": [
+      "constellation",
+      "carrier",
+      "stereo"
+    ],
+    "kind": "finite",
+    "platforms": {
+      "counter": [
+        "carrier",
+        "stereo"
+      ],
+      "hall": [
+        "constellation"
+      ],
+      "classroom": []
+    }
+  },
+  "noFamilies": "Only the stopping slips can be inspected. No tuneable stations, missions, inventory or aggregate counters are exposed."
+}

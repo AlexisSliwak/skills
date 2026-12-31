@@ -1,0 +1,95 @@
+{
+  "facts": ["host", "pair"],
+  "context": {
+    "axes": {
+      "role": ["lead", "guest"]
+    }
+  },
+  "rules": [
+    {
+      "target": "host",
+      "context": {
+        "role": "lead"
+      },
+      "from": ["pair"]
+    }
+  ],
+  "cases": [
+    {
+      "checked": [],
+      "observed": {},
+      "result": []
+    },
+    {
+      "checked": ["host"],
+      "observed": {},
+      "result": ["host"]
+    },
+    {
+      "checked": ["pair"],
+      "observed": {},
+      "result": ["pair"]
+    },
+    {
+      "checked": ["host", "pair"],
+      "observed": {},
+      "result": ["host", "pair"]
+    },
+    {
+      "checked": [],
+      "observed": {
+        "role": "guest"
+      },
+      "result": []
+    },
+    {
+      "checked": ["host"],
+      "observed": {
+        "role": "guest"
+      },
+      "result": ["host"]
+    },
+    {
+      "checked": ["pair"],
+      "observed": {
+        "role": "guest"
+      },
+      "result": ["pair"]
+    },
+    {
+      "checked": ["host", "pair"],
+      "observed": {
+        "role": "guest"
+      },
+      "result": ["host", "pair"]
+    },
+    {
+      "checked": [],
+      "observed": {
+        "role": "lead"
+      },
+      "result": []
+    },
+    {
+      "checked": ["host"],
+      "observed": {
+        "role": "lead"
+      },
+      "result": ["host"]
+    },
+    {
+      "checked": ["pair"],
+      "observed": {
+        "role": "lead"
+      },
+      "result": ["host", "pair"]
+    },
+    {
+      "checked": ["host", "pair"],
+      "observed": {
+        "role": "lead"
+      },
+      "result": ["host", "pair"]
+    }
+  ]
+}

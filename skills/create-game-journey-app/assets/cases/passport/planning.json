@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "scope": "One passport, any order. Examine the marks before travelling to a station again.",
+  "omitted": {
+    "decisions": "No two stamps exclude one another.",
+    "clocks": "No arrival or stamping times are printed.",
+    "components": "The gallery accepts every combination on a single card."
+  },
+  "decisions": [], "clocks": [], "components": [],
+  "strategies": [
+    {
+      "name": "Every possible card behind one ribbon",
+      "basis": "No stamp repeats. The ribbon prints after three presses. The holder may add the fourth.",
+      "goal": "admission",
+      "expected": 0,
+      "projection": {
+        "facts": ["fern", "kite", "shell", "moon", "ribbon"],
+        "creditSets": [["fern", "kite", "shell", "moon"], ["fern", "kite"], ["shell", "moon", "ribbon"]]
+      },
+      "start": ["a", "b", "c", "d", "all"],
+      "states": {
+        "a": { "see": "faded", "won": true, "real": ["kite", "shell", "moon", "ribbon"] },
+        "b": { "see": "faded", "won": true, "real": ["fern", "shell", "moon", "ribbon"] },
+        "c": { "see": "faded", "won": true, "real": ["fern", "kite", "moon", "ribbon"] },
+        "d": { "see": "faded", "won": true, "real": ["fern", "kite", "shell", "ribbon"] },
+        "all": { "see": "faded", "won": true, "real": ["fern", "kite", "shell", "moon", "ribbon"] }
+      },
+      "views": { "faded": [{ "ribbon": "done" }] }
+    }
+  ],
+  "walkthroughs": [
+    {
+      "name": "Recover a faded card", "goal": "world",
+      "checkpoints": [
+        { "count": [0, 4], "next": "fern", "verifyCredit": false },
+        { "set": { "ribbon": "done" }, "count": [3, 4], "identified": 0, "unnamed": 3, "unknown": ["fern", "kite", "shell", "moon"], "gained": [], "verifyCredit": true },
+        { "set": { "kite": "done", "shell": "done" }, "count": [3, 4], "identified": 2, "unnamed": 1, "verifyCredit": true },
+        { "set": { "moon": "done" }, "count": [3, 4], "identified": 3, "unnamed": 0, "next": "fern", "review": false, "verifyCredit": false },
+        { "set": { "fern": "done" }, "count": [4, 4], "finished": true, "next": null },
+        { "set": { "fern": "todo", "kite": "todo" }, "count": [3, 4], "unnamed": 1, "finished": false, "next": "fern", "verifyCredit": true },
+        { "set": { "ribbon": "todo" }, "count": [2, 4], "unnamed": 0, "verifyCredit": false }
+      ]
+    },
+    {
+      "name": "Three names earn the award", "goal": "awards",
+      "checkpoints": [
+        { "count": [0, 1], "next": "fern" },
+        { "play": "fern", "count": [0, 1], "next": "kite" },
+        { "play": "kite", "count": [0, 1], "next": "shell" },
+        { "play": "shell", "gained": ["ribbon"], "review": true, "next": null, "count": [1, 1], "finished": true },
+        { "set": { "kite": "todo" }, "lost": ["ribbon"], "next": "kite", "count": [0, 1], "finished": false }
+      ]
+    },
+    {
+      "name": "All stamps and their shared receipt", "goal": "everything",
+      "checkpoints": [
+        { "count": [0, 5], "next": "fern" },
+        { "set": { "ribbon": "done" }, "count": [4, 5], "unnamed": 3, "verifyCredit": true },
+        { "set": { "fern": "done", "kite": "done", "shell": "done", "moon": "done" }, "count": [5, 5], "next": null, "finished": true },
+        { "set": { "shell": "todo" }, "count": [4, 5], "next": "shell", "finished": false, "known": ["ribbon"] }
+      ]
+    },
+    {
+      "name": "Admission without identities", "goal": "admission",
+      "checkpoints": [
+        { "next": "fern", "count": [0, 3] },
+        { "set": { "ribbon": "done" }, "next": null, "count": [3, 3], "identified": 0, "unnamed": 3, "finished": true },
+        { "set": { "ribbon": "todo" }, "next": "fern", "count": [0, 3], "finished": false },
+        { "set": { "kite": "done", "moon": "done", "shell": "done" }, "gained": ["ribbon"], "review": true, "unknown": ["fern"], "finished": true }
+      ]
+    }
+  ]
+}

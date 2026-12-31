@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "scope": "One repeatable, untimed signal",
+  "components": [],
+  "clocks": [],
+  "decisions": [],
+  "omitted": {
+    "components": "No configurable rules.",
+    "clocks": "No duration goal or deadline.",
+    "decisions": "No routes to choose between."
+  },
+  "strategies": [
+    {
+      "name": "Press again while the seal is empty",
+      "basis": "A missed pulse leaves the same card in play. There is no limit on consecutive misses.",
+      "goal": "everything",
+      "start": ["ready"],
+      "expected": "conditional",
+      "states": {
+        "ready": { "see": "empty", "moves": { "stamp-12": ["ready", "success"] } },
+        "success": { "see": "filled", "won": true }
+      },
+      "views": { "empty": [], "filled": [{ "stamp-12": "done" }] }
+    }
+  ],
+  "walkthroughs": [
+    {
+      "name": "Fill the practice seal and correct a mistaken press",
+      "goal": "everything",
+      "checkpoints": [
+        {
+          "next": "stamp-12",
+          "count": [0, 1],
+          "unknown": ["stamp-12"],
+          "finished": false
+        },
+        {
+          "play": "stamp-12",
+          "count": [1, 1],
+          "known": ["stamp-12"],
+          "next": null,
+          "review": false,
+          "finished": true,
+          "warnings": {}
+        },
+        {
+          "set": {
+            "stamp-12": "todo"
+          },
+          "count": [0, 1],
+          "unknown": ["stamp-12"],
+          "next": "stamp-12",
+          "review": false,
+          "finished": false,
+          "warnings": {}
+        },
+        {
+          "set": {
+            "stamp-12": "done"
+          },
+          "count": [1, 1],
+          "known": ["stamp-12"],
+          "next": null,
+          "review": false,
+          "finished": true,
+          "warnings": {}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "scope": "One round of the supplied solo puzzle. Latch can precede Bell, but each successful round lights Lamp before Latch.",
+  "components": [],
+  "clocks": [],
+  "decisions": [],
+  "omitted": {
+    "components": "One fixed solo ruleset.",
+    "clocks": "No timer or duration evidence. The scorecard requires at least three actions, the perfect round four.",
+    "decisions": "All four moves coexist. The latch has a one-way effect on Lamp, modeled as a deadline rather than two mutually exclusive moves."
+  },
+  "walkthroughs": [
+    {
+      "name": "Finish both goals in the same round",
+      "goal": "everything",
+      "checkpoints": [
+        {"count":[0,4],"next":"fuse","toward":"lamp","avoid":["lamp","latch"]},
+        {"play":"fuse","count":[1,4],"next":"lamp","toward":null,"avoid":["latch"],"review":false},
+        {"play":"lamp","count":[2,4],"next":"bell","review":false},
+        {"play":"bell","count":[3,4],"next":"latch","review":false},
+        {"play":"latch","count":[4,4],"next":null,"finished":true,"review":false}
+      ]
+    },
+    {
+      "name": "Bell first is safe on the quick scorecard",
+      "goal": "world",
+      "checkpoints": [
+        {"count":[0,2],"next": "fuse", "avoid":["lamp", "latch"]},
+        {
+          "set": {"bell": "done"},
+          "count": [1,2],
+          "next": "fuse",
+          "avoid": ["lamp", "latch"],
+          "review": false
+        },
+        {"set":{"fuse": "done"},"count":[1,2],"next": "lamp", "review":false},
+        {
+          "set": {"lamp": "done"},
+          "count": [2,2],
+          "next": null,
+          "finished": true,
+          "unknown": ["latch"],
+          "review": false
+        },
+        { "set": { "lamp": "todo" }, "count": [1,2], "next": "lamp", "finished": false, "known": ["fuse"] }
+      ]
+    },
+    {
+      "name": "Record Latch first, then check what happened earlier",
+      "goal": "everything",
+      "checkpoints": [
+        {"count":[0,4],"next": "fuse"},
+        {
+          "set": {"latch": "done"},
+          "count": [1,4],
+          "avoid": ["lamp"],
+          "unknown": ["lamp", "fuse", "bell"],
+          "review": true
+        },
+        {
+          "set": {"bell": "done", "fuse": "done"},
+          "count": [3,4],
+          "next": null,
+          "finished": false,
+          "unknown": ["lamp"],
+          "review": false
+        },
+        {
+          "set": {"lamp": "done"},
+          "count": [4,4],
+          "next": null,
+          "finished": true,
+          "gained": [],
+          "review": false
+        },
+        {
+          "set": {"lamp": "todo"},
+          "count": [3,4],
+          "next": null,
+          "finished": false,
+          "unknown": ["lamp"],
+          "review": false
+        },
+        {"set":{"latch": "todo"},"count":[2,4],"next": "lamp", "avoid":["latch"],"review":false}
+      ]
+    },
+    {
+      "name": "Resume from a lit Lamp and preserve distinct evidence",
+      "goal": "everything",
+      "checkpoints": [
+        {"count":[0,4],"next": "fuse"},
+        {
+          "set": {"lamp": "done"},
+          "count": [2,4],
+          "next": "bell",
+          "known": ["lamp", "fuse"],
+          "unknown": ["latch", "bell"],
+          "review": true,
+          "gained": ["fuse"]
+        },
+        {"set":{"lamp": "todo"},"count":[0,4],"next": "fuse", "lost":["fuse"],"review":false},
+        {"set":{"fuse": "done"},"count":[1,4],"next": "lamp"},
+        {"set":{"lamp": "done"},"count":[2,4],"next": "bell", "review":false,"gained":[]},
+        {
+          "set": {"lamp": "todo"},
+          "count": [1,4],
+          "next": "lamp",
+          "review": false,
+          "lost": [],
+          "known": ["fuse"]
+        }
+      ]
+    },
+    {
+      "name": "Latch can come before Bell after Lamp",
+      "goal": "world",
+      "checkpoints": [
+        {"count":[0,2],"next": "fuse"},
+        {
+          "set": {"latch": "done", "lamp": "done"},
+          "count": [1,2],
+          "next": "bell",
+          "known": ["latch", "lamp", "fuse"],
+          "gained": ["fuse"],
+          "review": true
+        },
+        {"set":{"bell": "done"},"count":[2,2],"next":null,"finished":true,"review":false}
+      ]
+    },
+    {
+      "name": "A pin never puts the perfect round at risk",
+      "goal": "everything",
+      "checkpoints": [
+        {"count":[0,4],"next": "fuse", "avoid":["lamp", "latch"]},
+        {
+          "set": {"latch": "pin"},
+          "count": [0,4],
+          "next": "fuse",
+          "avoid": ["lamp", "latch"],
+          "known": [],
+          "review": false
+        },
+        {
+          "set": {"bell": "done", "fuse": "later"},
+          "count": [1,4],
+          "next": null,
+          "avoid": ["fuse", "lamp", "latch"],
+          "review": false
+        },
+        {"set":{"fuse": "done"},"count":[2,4],"next": "lamp", "avoid":["latch"],"review":false},
+        {"set":{"lamp": "done"},"count":[3,4],"next": "latch", "review":false},
+        {"set":{"latch": "done"},"count":[4,4],"next":null,"finished":true,"review":false}
+      ]
+    },
+    {
+      "name": "A passed deadline calls for verification, never an unusable prerequisite",
+      "goal": "world",
+      "checkpoints": [
+        {"count":[0,2],"next": "fuse"},
+        {"set":{"latch": "pin"},"count":[0,2],"next": "fuse", "avoid":["latch"],"review":false},
+        {
+          "set": {"latch": "done"},
+          "count": [0,2],
+          "next": "bell",
+          "avoid": ["fuse", "lamp"],
+          "review": true
+        },
+        {
+          "set": {"bell": "done"},
+          "count": [1,2],
+          "next": null,
+          "finished": false,
+          "unknown": ["fuse", "lamp"],
+          "avoid": ["fuse", "lamp"]
+        },
+        {
+          "set": {"lamp": "done"},
+          "count": [2,2],
+          "next": null,
+          "finished": true,
+          "known": ["fuse", "lamp"],
+          "gained": ["fuse"],
+          "review": true
+        }
+      ]
+    }
+  ]
+}

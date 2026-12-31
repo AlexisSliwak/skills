@@ -1,0 +1,23 @@
+{
+  "scope": "One Night Ferry travel card. Six actions, one stamped result and two visits to the home terminal.",
+  "basis": {
+    "card": "Independent rule card. The notice is easiest before departure. The ticket machine shuts at departure. The stamp needs a return, which can only be reserved at the first dock. Only the press gives the one stamp."
+  },
+  "roster": {
+    "source": "card",
+    "steps": ["ticket","board","notice","back","close","stamp"],
+    "awards": [],
+    "credits": {"world":["stamp"]}
+  },
+  "world": {"world":1},
+  "noFamilies": "Each field describes a different event on the same travel card.",
+  "deadlines": {
+    "total": 3,
+    "critical": ["stamp"],
+    "advisory": ["notice"],
+    "deadlines": {"ticket":"board","notice":"board","stamp":"close"},
+    "returns": {"stamp":["board","close"]},
+    "pauses": {"stamp":["board","back"]},
+    "visitSchedule": {"stamp":{"source":"card","events":[["stamp"],["board"],["back"],["close"]]}}
+  }
+}

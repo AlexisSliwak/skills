@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "scope": "Only the two preview cards have a verified pass stamp. The other practice sheets are unknown.",
+  "components": [
+    {
+      "id": "side",
+      "basis": "The handed sheet's title visibly marks the writing hand.",
+      "axes": {
+        "grip": [
+          "left",
+          "right"
+        ]
+      },
+      "audit": {
+        "grip": {
+          "note": "Only the page heading changes with grip. No access, credit or timing rule changes.",
+          "varies": [
+            "presentation"
+          ],
+          "fixed": [
+            "goals",
+            "identity",
+            "timing",
+            "evidence",
+            "risks",
+            "presence",
+            "mechanics",
+            "access",
+            "routing"
+          ],
+          "outside": [
+            "resources",
+            "sources"
+          ]
+        }
+      },
+      "outputs": {
+        "caption": [
+          "presentation"
+        ]
+      },
+      "cases": [
+        {
+          "at": {
+            "grip": "left"
+          },
+          "expect": {
+            "caption": "は・左手"
+          }
+        },
+        {
+          "at": {
+            "grip": "right"
+          },
+          "expect": {
+            "caption": "は・右手"
+          }
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "clocks": [
+    {
+      "id": "brush",
+      "unit": "minutes",
+      "start": "First brush contact",
+      "end": "Stamp appears on the practice page",
+      "included": "One clean trace, including the second dot for the voiced form",
+      "excluded": "Retry, browsing, interrupted attempts",
+      "basis": "Synthetic card timings of 15 s for は and 75 s for ば",
+      "validation": "Require a pass stamp. The timer alone never grants credit. Compare both duration estimates to the cards."
+    }
+  ],
+  "omitted": {
+    "decisions": "Practising either card leaves the other available."
+  },
+  "walkthroughs": [
+    {
+      "name": "二枚を練習して訂正する",
+      "goal": "everything",
+      "checkpoints": [
+        {
+          "set": {
+            "ctx-grip": "right"
+          },
+          "next": "は",
+          "count": [
+            0,
+            2
+          ],
+          "finished": false,
+          "minutes": {
+            "は": 0.25,
+            "ば": 1.25
+          }
+        },
+        {
+          "count": [
+            0,
+            2
+          ],
+          "next": "は",
+          "unknown": [
+            "は",
+            "ば"
+          ],
+          "finished": false
+        },
+        {
+          "play": "は",
+          "next": "ば",
+          "known": [
+            "は"
+          ],
+          "unknown": [
+            "ば"
+          ],
+          "count": [
+            1,
+            2
+          ],
+          "review": false,
+          "warnings": {}
+        },
+        {
+          "play": "ば",
+          "next": null,
+          "count": [
+            2,
+            2
+          ],
+          "finished": true,
+          "review": false,
+          "warnings": {}
+        },
+        {
+          "set": {
+            "は": "todo"
+          },
+          "next": "は",
+          "count": [
+            1,
+            2
+          ],
+          "known": [
+            "ば"
+          ],
+          "unknown": [
+            "は"
+          ],
+          "finished": false
+        },
+        {
+          "play": "は",
+          "count": [
+            2,
+            2
+          ],
+          "next": null,
+          "finished": true
+        }
+      ]
+    },
+    {
+      "name": "濁点のカードから再開",
+      "goal": "everything",
+      "checkpoints": [
+        {
+          "set": {
+            "ctx-grip": "left"
+          },
+          "next": "は",
+          "count": [
+            0,
+            2
+          ],
+          "finished": false,
+          "minutes": {
+            "は": 0.25,
+            "ば": 1.25
+          }
+        },
+        {
+          "set": {
+            "ば": "done"
+          },
+          "next": "は",
+          "count": [
+            1,
+            2
+          ],
+          "known": [
+            "ば"
+          ],
+          "unknown": [
+            "は"
+          ]
+        },
+        {
+          "set": {
+            "は": "later"
+          },
+          "next": null,
+          "count": [
+            1,
+            2
+          ],
+          "finished": false,
+          "unknown": [
+            "は"
+          ]
+        },
+        {
+          "set": {
+            "は": "pin"
+          },
+          "next": "は",
+          "count": [
+            1,
+            2
+          ],
+          "unknown": [
+            "は"
+          ]
+        },
+        {
+          "play": "は",
+          "next": null,
+          "count": [
+            2,
+            2
+          ],
+          "finished": true
+        },
+        {
+          "set": {
+            "ば": "todo"
+          },
+          "next": "ば",
+          "count": [
+            1,
+            2
+          ],
+          "known": [
+            "は"
+          ],
+          "finished": false
+        }
+      ]
+    }
+  ]
+}

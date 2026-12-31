@@ -1,0 +1,62 @@
+{
+  "title": "The last circuit",
+  "scope": {
+    "kind": "finite",
+    "label": "Close the circuit",
+    "detail": "One socket works on this board. A wrong plug ends the attempt. Start a new tracker with each board."
+  },
+  "testEntry": "middle",
+  "testSetup": { "ctx-pilot": "lit" },
+  "routeLabel": "Live socket",
+  "constraints": [
+    { "members": ["top", "middle", "bottom"], "max": 1, "reason": "The first plug ends this attempt." }
+  ],
+  "settings": [
+    {
+      "id": "stripe",
+      "label": "Stripe position",
+      "inspect": "Look at the short white stripe on the left edge. Is it above or below the notch?",
+      "values": { "up": "Above", "down": "Below" }
+    },
+    {
+      "id": "pilot",
+      "label": "Pilot light",
+      "inspect": "Look above the three sockets. Is the round lamp lit? Leave the plug out until you know.",
+      "values": { "lit": "Lit", "dark": "Dark" }
+    }
+  ],
+  "variants": [
+    {
+      "id": "wiring",
+      "axes": ["stripe", "pilot"],
+      "base": { "socket": "top" },
+      "layers": [
+        { "when": { "pilot": "lit" }, "set": { "socket": "middle" }, "basis": "The round lamp bypasses both side wires." },
+        { "when": { "pilot": "dark", "stripe": "down" }, "set": { "socket": "bottom" }, "basis": "A low stripe selects the lowest socket in the dark." }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "top",
+      "title": "Plug into the top socket",
+      "description": "With a dark lamp and a high stripe, slide the plug into the socket above the notch. Stop if either cue differs.",
+      "safe": { "display": "open", "finish": "The top socket holds the plug and its ring is green." },
+      "adapt": { "outside": { "by": "socket", "cases": { "top": false, "middle": true, "bottom": true } } }
+    },
+    {
+      "id": "middle",
+      "title": "Use the middle socket",
+      "description": "The lit lamp bypasses the side wires. Insert the plug directly beside the notch. Leave the other two empty.",
+      "safe": { "display": "open", "finish": "The middle ring turns green and stays lit." },
+      "adapt": { "outside": { "by": "socket", "cases": { "top": true, "middle": false, "bottom": true } } }
+    },
+    {
+      "id": "bottom",
+      "title": "Use the bottom socket",
+      "description": "Check for a dark lamp and a low stripe, then insert the plug below the notch. Stop if the lamp is lit.",
+      "safe": { "display": "open", "finish": "The lowest ring is green with the plug in place." },
+      "adapt": { "outside": { "by": "socket", "cases": { "top": true, "middle": true, "bottom": false } } }
+    }
+  ]
+}

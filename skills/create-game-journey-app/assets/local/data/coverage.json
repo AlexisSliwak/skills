@@ -1,0 +1,86 @@
+{
+  "scope": "Fictional valley, one playthrough on console and PC",
+  "basis": {
+    "manual": "Demo design. The ridge has three markers. The bridge has a one-time case, a tool that is also sold by a merchant, and a calibration action.",
+    "quests": "Fictional example. One letter, two exclusive uses, two windows for the lookout and a rescue that requires the lamp."
+  },
+  "families": [
+    {
+      "mode": "world",
+      "source": "manual",
+      "sizes": {
+        "ridge": 3
+      }
+    },
+    {
+      "mode": "campaign",
+      "source": "manual",
+      "sizes": {
+        "treasures": 3
+      }
+    },
+    {
+      "mode": "campaign",
+      "source": "quests",
+      "sizes": {
+        "chain": 5
+      }
+    }
+  ],
+  "anchors": {
+    "ridge": ["east", "north", "west"],
+    "treasures": ["case", "compass", "calibrate"],
+    "chain": ["courier", "lookout", "delivery", "signal", "trade"]
+  },
+  "chains": [
+    ["start", "case", "compass", "calibrate", "pass", "summit"],
+    ["start", "courier", "pass", "delivery", "signal", "summit"],
+    ["courier", "pass", "trade"]
+  ],
+  "opportunities": {
+    "case": {
+      "until": "pass",
+      "grants": ["compass"]
+    }
+  },
+  "world": {
+    "world": 3
+  },
+  "recipes": {
+    "ranked": 1,
+    "prices": 1,
+    "units": ["tokens"]
+  },
+  "limits": [
+    "The fictional starter has no artwork or optional modes. Replace its facts and references before release."
+  ],
+  "deadlines": {
+    "total": 5,
+    "consequences": ["trade"],
+    "deadlines": {
+      "courier": "pass",
+      "lookout": "summit",
+      "delivery": "summit",
+      "signal": "summit"
+    },
+    "stops": {
+      "delivery": [["trade"], ["east", "north"]]
+    },
+    "critical": ["courier", "delivery", "signal"],
+    "exclusive": [["delivery", "trade"]],
+    "returns": {
+      "lookout": ["pass", "summit"]
+    },
+    "verify": {
+      "delivery": [["award:pair"]]
+    },
+    "affects": {
+      "courier": ["delivery", "signal", "award:rescue"],
+      "delivery": ["signal", "award:rescue"],
+      "signal": ["award:rescue"]
+    },
+    "pauses": {
+      "lookout": ["pass", "east"]
+    }
+  }
+}

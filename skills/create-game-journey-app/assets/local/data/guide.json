@@ -1,0 +1,900 @@
+{
+  "slug": "journey-starter",
+  "title": "Journey starter",
+  "fixture": true,
+  "version": 3,
+  "platforms": [
+    {
+      "id": "console",
+      "label": "Console example",
+      "award": "Trophies",
+      "action": "Interact"
+    },
+    {
+      "id": "pc",
+      "label": "PC example",
+      "award": "Achievements",
+      "action": "Use"
+    }
+  ],
+  "discoveryGroups": [
+    {
+      "key": "ridge",
+      "mode": "world",
+      "label": "Ridge markers",
+      "ids": ["east", "north", "west"]
+    },
+    {
+      "key": "treasures",
+      "mode": "campaign",
+      "label": "Bridge finds",
+      "ids": ["case", "compass", "calibrate"]
+    },
+    {
+      "key": "chain",
+      "mode": "campaign",
+      "label": "Mira and the lookout",
+      "ids": ["courier", "lookout", "delivery", "signal", "trade"]
+    }
+  ],
+  "steps": [
+    {
+      "id": "start",
+      "worldSupport": true,
+      "title": "Enter the valley",
+      "description": "Start the tutorial route by the trail sign.",
+      "area": "Gate",
+      "minutes": 3,
+      "safe": {
+        "title": "Find the trail sign",
+        "hint": "Start at the sign and follow the tutorial prompt.",
+        "display": "open",
+        "finish": "You started the tutorial at the valley sign."
+      }
+    },
+    {
+      "id": "case",
+      "title": "Open the bronze case",
+      "description": "At the trail sign, turn toward the wooden bridge. Open the bronze case tucked beneath its first step.",
+      "area": "Gate",
+      "minutes": 2,
+      "access": ["start"],
+      "extra": true,
+      "window": {
+        "until": "pass",
+        "landmark": "Before pulling the gate lever",
+        "recovery": "The bridge collapses. A merchant on the ridge sells the compass. Leave this visit open if you bought it there.",
+        "type": "reward",
+        "when": "After entering the valley at the gate sign",
+        "impact": "The original case is lost, but the compass is still available.",
+        "priority": "optional"
+      },
+      "grants": ["compass"],
+      "safe": {
+        "title": "By the wooden bridge",
+        "hint": "At the trail sign, face the bridge. Look for an object you can open.",
+        "stop": "Before using the gate lever",
+        "when": "At the trail sign, during the first visit",
+        "impact": "The original pickup will close. Its reward has another source.",
+        "recovery": "Check the shop after the gate. A purchase only confirms ownership.",
+        "display": "open",
+        "finish": "You opened the bronze case under the first bridge step on this visit."
+      }
+    },
+    {
+      "id": "compass",
+      "title": "Brass compass",
+      "ranks": {
+        "base": 1,
+        "costs": [[2, "2 training tokens"]],
+        "recipes": {
+          "2": [["tokens", 2]]
+        }
+      },
+      "description": "Check the tools page for a brass dial with a blue needle. Find it under the first bridge step or buy it on the ridge.",
+      "area": "Equipment",
+      "minutes": 1,
+      "extra": true,
+      "portable": true,
+      "access": ["start"],
+      "method": {
+        "site": "case",
+        "after": "pass",
+        "place": "Ridge shop",
+        "detail": "Take the stairs beyond the fallen bridge and buy the brass compass from the first ridge stall. Verify it in Tools. A purchase does not confirm the case."
+      },
+      "safe": {
+        "title": "Check the tools menu",
+        "hint": "Verify what you own separately from the original visit.",
+        "alternative": "Check the first shop beyond the stairs and verify your tools.",
+        "display": "protected",
+        "finish": "The blue-needle dial is listed under Tools, even if you bought it later."
+      },
+      "adapt": {
+        "ranks": {
+          "by": "price",
+          "cases": {
+            "2": {
+              "base": 1,
+              "costs": [[2, "2 training tokens"]],
+              "recipes": {
+                "2": [["tokens", 2]]
+              }
+            },
+            "4": {
+              "base": 1,
+              "costs": [[2, "4 training tokens"]],
+              "recipes": {
+                "2": [["tokens", 4]]
+              }
+            },
+            "null": null
+          }
+        },
+        "method": {
+          "by": "alternate",
+          "cases": {
+            "Ridge shop": {
+              "site": "case",
+              "after": "pass",
+              "place": "Ridge shop",
+              "detail": "After the gate, buy the brass compass at the first ridge stall. Check Tools. Buying it leaves the case unconfirmed."
+            },
+            "Gate stall": {
+              "site": "case",
+              "after": "pass",
+              "place": "Gate stall",
+              "detail": "After the gate, buy the brass compass at the stall beside the lever. Check Tools. Buying it leaves the case unconfirmed."
+            }
+          }
+        },
+        "safe": {
+          "by": "alternate",
+          "cases": {
+            "Ridge shop": {
+              "title": "Check the tools menu",
+              "hint": "Verify what you own separately from the original visit.",
+              "alternative": "Check the first ridge stall after using the lever. Verify the tool separately.",
+              "display": "protected",
+              "finish": "The blue-needle dial is listed under Tools, even if you bought it later."
+            },
+            "Gate stall": {
+              "title": "Check the tools menu",
+              "hint": "Verify what you own separately from the original visit.",
+              "alternative": "Check the stall beside the lever after using the lever. Verify the tool separately.",
+              "display": "protected",
+              "finish": "The blue-needle dial is listed under Tools, even if you bought it later."
+            }
+          }
+        },
+        "description": {
+          "by": "alternate",
+          "cases": {
+            "Ridge shop": "Look for a blue needle in Tools. Find it under the first bridge step or buy it at the first ridge stall after the gate.",
+            "Gate stall": "Look for a blue needle in Tools. Find it under the first bridge step or buy it at the stall beside the lever after the gate."
+          }
+        }
+      }
+    },
+    {
+      "id": "calibrate",
+      "upgrade": {
+        "item": "compass",
+        "rank": 2
+      },
+      "title": "Calibrate the compass",
+      "description": "Spend two training tokens to calibrate the compass in Tools. Then align the blue needle with the ridge sign and confirm that the dial glows.",
+      "area": "Equipment",
+      "minutes": 1,
+      "extra": true,
+      "portable": true,
+      "access": ["compass"],
+      "safe": {
+        "title": "Inspect the upgrade menu",
+        "hint": "Look at the price before spending anything.",
+        "display": "partial",
+        "finish": "The blue needle glows after you aligned it at the sign."
+      },
+      "adapt": {
+        "outside": {
+          "by": "service",
+          "cases": {
+            "true": false,
+            "false": true
+          }
+        },
+        "description": {
+          "by": "price",
+          "cases": {
+            "2": "Spend two training tokens to calibrate the compass in Tools. Then align the blue needle with the ridge sign and confirm that the dial glows.",
+            "4": "Spend four training tokens to calibrate the compass in Tools. Then align the blue needle with the ridge sign and confirm that the dial glows.",
+            "null": "No calibration in these conditions. Earlier records stay saved."
+          }
+        }
+      }
+    },
+    {
+      "id": "courier",
+      "title": "Accept Mira’s sealed letter",
+      "description": "At the bridge sign turn toward the lantern. Speak to Mira twice, accept the letter, then check the red seal in your bag. Keep it intact.",
+      "area": "Gate",
+      "minutes": 2,
+      "access": ["start"],
+      "extra": true,
+      "window": {
+        "until": "pass",
+        "type": "quest",
+        "priority": "critical",
+        "when": "After entering the valley, while the bridge is intact",
+        "landmark": "Before pulling the gate lever",
+        "impact": "Mira leaves the gate. The letter, rescue signal and Safe passage award depend on this meeting.",
+        "recovery": "Check for the sealed letter or a later delivery. If you never accepted it, reload a separate save from before the lever or start another run.",
+        "affects": ["delivery", "signal", "award:rescue"]
+      },
+      "safe": {
+        "title": "By the lantern",
+        "hint": "Turn from the bridge sign toward the lantern. Finish the conversation here.",
+        "stop": "Before using the gate lever",
+        "when": "At the trail sign, during the first visit",
+        "impact": "A quest and its award depend on this meeting.",
+        "recovery": "Check the quest log. You may need a save from before the lever or another run.",
+        "display": "protected",
+        "finish": "A red seal appeared in your bag after the second conversation by the lantern."
+      }
+    },
+    {
+      "id": "lookout",
+      "title": "Hear the lookout’s story",
+      "description": "Speak to the lookout behind the lantern. Wait for the final line about the valley. The same story is available at the east marker later.",
+      "area": "Gate",
+      "minutes": 2,
+      "access": ["start"],
+      "extra": true,
+      "window": {
+        "until": "summit",
+        "priority": "optional",
+        "type": "scene",
+        "when": "At the gate first, then by the east marker",
+        "landmark": "Before riding the summit lift",
+        "impact": "Only the optional story is at risk.",
+        "passes": {
+          "pass": "Before pulling the lever",
+          "summit": "Before riding the summit lift"
+        },
+        "pause": {
+          "from": "pass",
+          "until": "east",
+          "reason": "The lookout moves from the gate to the east marker. Light it before looking there.",
+          "area": "East marker"
+        },
+        "recovery": "There is a second chance at the east marker. After the lift, use an earlier save to see the scene again."
+      },
+      "safe": {
+        "title": "Optional conversation",
+        "hint": "Check behind the lantern and let the dialogue finish.",
+        "when": "On either visit",
+        "stop": "Before boarding the lift",
+        "passes": {
+          "pass": "Before using the lever",
+          "summit": "Before boarding the lift"
+        },
+        "pause": "There is another chance after the eastern stop.",
+        "impact": "Only an optional scene is at risk.",
+        "recovery": "Check again after the eastern stop. Past the lift, use an earlier save.",
+        "display": "protected",
+        "finish": "You heard the final line about the valley at the lantern or the east marker."
+      }
+    },
+    {
+      "id": "pass",
+      "worldSupport": true,
+      "title": "Open the pass",
+      "description": "Follow the trail to the gate lever and pull it until the gate rises.",
+      "area": "Gate",
+      "minutes": 4,
+      "access": ["start"],
+      "safe": {
+        "title": "The gate lever",
+        "hint": "Check nearby visits before using the lever.",
+        "display": "open",
+        "finish": "The gate is fully raised after you used the lever."
+      }
+    },
+    {
+      "id": "delivery",
+      "title": "Deliver the sealed letter",
+      "description": "At the ridge fork, turn left into the watch hut. Give the intact letter to the ranger. Wait until the signal lamp is available.",
+      "area": "Ridge",
+      "minutes": 2,
+      "access": ["courier", "pass"],
+      "extra": true,
+      "window": {
+        "until": "summit",
+        "type": "quest",
+        "priority": "critical",
+        "when": "After the pass opens, with Mira’s intact seal",
+        "landmark": "Before taking the summit lift",
+        "impact": "Losing the seal or driving away the ranger prevents the rescue and its award.",
+        "recovery": "Check whether the ranger already has the letter. If you missed the handoff, return to a save with the seal and the ranger still present, or start a new run.",
+        "stops": [
+          {
+            "all": ["trade"],
+            "label": "Before selling the seal to the trader"
+          },
+          {
+            "all": ["east", "north"],
+            "label": "Before lighting both the east and north markers, in either order"
+          }
+        ],
+        "verify": [
+          {
+            "all": ["award:pair"],
+            "label": "The two-marker award does not identify the pair. Check for the ranger and confirm which lights are on before proceeding."
+          }
+        ],
+        "affects": ["signal", "award:rescue"]
+      },
+      "safe": {
+        "title": "The hut at the fork",
+        "hint": "Go left at the fork. Check for a handoff inside before trading or exploring.",
+        "when": "Beyond the gate, with the quest item intact",
+        "stop": "Before boarding the lift",
+        "stops": {
+          "trade": "Before selling the quest item",
+          "east+north": "Before finishing both eastern and northern stops, in either order"
+        },
+        "verify": {
+          "award:pair": "Check which stops you completed. An award alone cannot identify them."
+        },
+        "impact": "Trading or finishing both stops can close this quest and its award.",
+        "recovery": "Check your log and inventory. If necessary, use a save from before the trade or the second stop.",
+        "display": "protected",
+        "finish": "You handed the intact red seal to the contact inside the hut and the lamp is available."
+      }
+    },
+    {
+      "id": "signal",
+      "path": "delivery",
+      "title": "Send the rescue signal",
+      "description": "After the handoff, climb the watch hut ladder and light the lamp. Wait for the answering flash and the Safe passage award.",
+      "area": "Ridge",
+      "minutes": 2,
+      "access": ["delivery"],
+      "extra": true,
+      "window": {
+        "until": "summit",
+        "type": "quest",
+        "priority": "critical",
+        "when": "After the ranger accepts the letter",
+        "landmark": "Before boarding the summit lift",
+        "impact": "The lift takes you out of range of the lamp. Safe passage needs the signal.",
+        "recovery": "Look for the award. If it is missing and the lamp is no longer reachable, use a save from before the lift or replay.",
+        "affects": ["award:rescue"]
+      },
+      "safe": {
+        "title": "Above the hut",
+        "hint": "Check upstairs after the handoff.",
+        "when": "After the handoff",
+        "stop": "Before boarding the lift",
+        "impact": "A quest award depends on this interaction.",
+        "recovery": "Check the log and award. If needed, return to a save before the lift.",
+        "display": "protected",
+        "finish": "You saw the answering flash after lighting the lamp upstairs."
+      },
+      "adapt": {
+        "minutes": {
+          "by": "signal"
+        }
+      }
+    },
+    {
+      "id": "trade",
+      "title": "Sell Mira’s seal",
+      "description": "At the ridge shop the trader offers coins for the red seal. Decline if you want the rescue quest. Record this only if you sold it.",
+      "area": "Ridge",
+      "minutes": 2,
+      "access": ["courier", "pass"],
+      "extra": true,
+      "manual": true,
+      "consequence": {
+        "title": "Selling the seal ends the rescue route",
+        "cue": "Before accepting the trader’s coins",
+        "effect": "The same seal cannot be given to the ranger. You lose the rescue and its award on this run.",
+        "action": "Keep a separate save or decline the deal. The world markers are unaffected."
+      },
+      "safe": {
+        "title": "A permanent choice",
+        "hint": "Check your open quests before accepting payment.",
+        "stop": "Before accepting payment",
+        "impact": "Selling the quest item locks out the other path and its award on this run.",
+        "display": "protected",
+        "finish": "You accepted payment at the ridge shop and the red seal left your bag."
+      },
+      "adapt": {
+        "payout": {
+          "by": "trade",
+          "cases": {
+            "8": [["coins", 8]],
+            "12": [["coins", 12]]
+          }
+        },
+        "description": {
+          "by": "trade",
+          "cases": {
+            "8": "At the ridge shop the trader offers coins for the red seal. Decline if you want the rescue quest. Record this only if you sold it. The offer is 8 coins.",
+            "12": "At the ridge shop the trader offers coins for the red seal. Decline if you want the rescue quest. Record this only if you sold it. The offer is 12 coins."
+          }
+        }
+      }
+    },
+    {
+      "id": "east",
+      "title": "East marker",
+      "area": "Ridge",
+      "description": "Follow the ridge east from the fork. Light the marker on the eastern path.",
+      "minutes": 5,
+      "access": ["pass"],
+      "world": true,
+      "safe": {
+        "title": "The eastern path",
+        "hint": "Look for an interaction prompt to the east.",
+        "display": "open",
+        "finish": "The marker east of the fork is lit."
+      }
+    },
+    {
+      "id": "north",
+      "title": "North marker",
+      "area": "Ridge",
+      "description": "Climb the north stair and light the marker at the top.",
+      "minutes": 3,
+      "access": ["pass"],
+      "world": true,
+      "safe": {
+        "title": "The northern path",
+        "hint": "Check the path to the north.",
+        "display": "open",
+        "finish": "The marker at the top of the north stair is lit."
+      }
+    },
+    {
+      "id": "west",
+      "title": "West marker",
+      "area": "Shore",
+      "description": "Cross to the west shore and light the marker at the jetty.",
+      "minutes": 6,
+      "access": ["pass"],
+      "world": true,
+      "safe": {
+        "title": "The jetty",
+        "hint": "Cross to the west shore.",
+        "display": "open",
+        "finish": "The marker at the west jetty is lit."
+      },
+      "adapt": {
+        "minutes": {
+          "by": "west"
+        },
+        "area": {
+          "by": "marker",
+          "cases": {
+            "jetty": "Shore",
+            "tower": "Ridge"
+          }
+        },
+        "description": {
+          "by": "marker",
+          "cases": {
+            "jetty": "Cross to the west shore and light the marker at the jetty.",
+            "tower": "Climb the tower west of the ridge shop. Light the marker above the flood."
+          }
+        },
+        "safe": {
+          "by": "marker",
+          "cases": {
+            "jetty": {
+              "title": "The jetty",
+              "hint": "Cross to the west shore.",
+              "display": "open",
+              "finish": "The marker at the west jetty is lit."
+            },
+            "tower": {
+              "title": "The west tower",
+              "hint": "Climb the west tower on the ridge.",
+              "display": "open",
+              "finish": "The marker on the west tower is lit.",
+              "area": "Ridge"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "summit",
+      "title": "Reach the summit",
+      "area": "Summit",
+      "description": "With any two markers lit, take the lift. Confirm when the lift stops at the summit.",
+      "minutes": 7,
+      "access": ["award:pair"],
+      "safe": {
+        "title": "The lift",
+        "hint": "Save separately before boarding.",
+        "display": "protected",
+        "finish": "You rode the lift and it stopped at the top."
+      }
+    }
+  ],
+  "awards": [
+    {
+      "id": "award:pair",
+      "title": "Light any two markers",
+      "safe": {
+        "title": "Two markers",
+        "hint": "Compare the unlock with your platform list.",
+        "display": "open",
+        "finish": "Two different markers are lit. Any two count."
+      }
+    },
+    {
+      "id": "award:peak",
+      "title": "Reach the summit",
+      "safe": {
+        "title": "At the top",
+        "hint": "Compare the unlock with your platform list.",
+        "display": "protected",
+        "finish": "The lift stopped at the top and you earned the travel award."
+      }
+    },
+    {
+      "id": "award:all",
+      "title": "Light every marker",
+      "safe": {
+        "title": "All three markers",
+        "hint": "Compare the unlock with your platform list.",
+        "display": "open",
+        "finish": "The east, north and west markers are all lit."
+      }
+    },
+    {
+      "id": "award:rescue",
+      "path": "delivery",
+      "title": "Safe passage",
+      "safe": {
+        "title": "Reply from the hut",
+        "hint": "Compare the unlock with your platform list.",
+        "display": "protected",
+        "finish": "You saw the answering flash from the hut lamp and earned the linked award."
+      }
+    }
+  ],
+  "safeReasons": [
+    "Opening the pass requires entering the valley.",
+    "The marker can only be reached through the pass.",
+    "Two different markers are lit.",
+    "Every legal pair requires the pass, though the identities are unknown.",
+    "All three distinct markers are lit.",
+    "This specific marker belongs to the complete set."
+  ],
+  "rules": [
+    {
+      "target": "start",
+      "from": ["pass"],
+      "reason": "Opening the pass requires entering the valley."
+    },
+    {
+      "target": "pass",
+      "from": ["east"],
+      "reason": "The marker can only be reached through the pass."
+    },
+    {
+      "target": "pass",
+      "from": ["north"],
+      "reason": "The marker can only be reached through the pass."
+    },
+    {
+      "target": "pass",
+      "from": ["west"],
+      "reason": "The marker can only be reached through the pass."
+    },
+    {
+      "target": "award:pair",
+      "from": ["east", "north", "west"],
+      "minimum": 2,
+      "reason": "Two different markers are lit."
+    },
+    {
+      "target": "pass",
+      "from": ["award:pair"],
+      "reason": "Every legal pair requires the pass, though the identities are unknown."
+    },
+    {
+      "target": "award:all",
+      "from": ["east", "north", "west"],
+      "reason": "All three distinct markers are lit."
+    },
+    {
+      "target": "east",
+      "from": ["award:all"],
+      "reason": "This specific marker belongs to the complete set."
+    },
+    {
+      "target": "north",
+      "from": ["award:all"],
+      "reason": "This specific marker belongs to the complete set."
+    },
+    {
+      "target": "west",
+      "from": ["award:all"],
+      "reason": "This specific marker belongs to the complete set."
+    },
+    {
+      "target": "award:pair",
+      "from": ["summit"],
+      "reason": "The summit lift requires any two markers."
+    },
+    {
+      "target": "award:peak",
+      "from": ["summit"],
+      "reason": "Arriving at the summit grants this award."
+    },
+    {
+      "target": "summit",
+      "from": ["award:peak"],
+      "reason": "The only way to earn this award is to reach the summit."
+    },
+    {
+      "target": "start",
+      "from": ["case"],
+      "reason": "The bronze case is inside the valley."
+    },
+    {
+      "target": "start",
+      "from": ["compass"],
+      "reason": "Every source of the compass is inside the valley."
+    },
+    {
+      "target": "compass",
+      "from": ["case"],
+      "reason": "The bronze case always contains the compass."
+    },
+    {
+      "target": "compass",
+      "from": ["calibrate"],
+      "reason": "Calibration requires the compass."
+    },
+    {
+      "target": "start",
+      "from": ["courier"],
+      "reason": "Mira offers the letter only inside the valley."
+    },
+    {
+      "target": "start",
+      "from": ["lookout"],
+      "reason": "Both meetings happen after entering the valley."
+    },
+    {
+      "target": "courier",
+      "from": ["delivery"],
+      "reason": "The ranger accepts only the letter Mira gave you."
+    },
+    {
+      "target": "pass",
+      "from": ["delivery"],
+      "reason": "The watch hut is beyond the pass."
+    },
+    {
+      "target": "delivery",
+      "from": ["signal"],
+      "reason": "Handing over the letter unlocks the signal lamp."
+    },
+    {
+      "target": "courier",
+      "from": ["trade"],
+      "reason": "The seal comes only from Mira’s letter."
+    },
+    {
+      "target": "pass",
+      "from": ["trade"],
+      "reason": "The trader is beyond the pass."
+    },
+    {
+      "target": "award:rescue",
+      "from": ["signal"],
+      "reason": "The rescue signal always grants Safe passage."
+    },
+    {
+      "target": "signal",
+      "from": ["award:rescue"],
+      "reason": "Only the signal can grant Safe passage on this run."
+    }
+  ],
+  "exclusive": [["delivery", "trade"]],
+  "scope": {
+    "kind": "finite",
+    "label": "Everything",
+    "detail": "Every compatible action and award on this path, including optional finds."
+  },
+  "travelMinutes": 2,
+  "resources": {
+    "coins": {
+      "one": "coin",
+      "many": "coins"
+    },
+    "tokens": {
+      "one": "training token",
+      "many": "training tokens"
+    }
+  },
+  "settings": [
+    {
+      "id": "difficulty",
+      "label": "Difficulty",
+      "values": {
+        "normal": "Normal",
+        "expert": "Expert"
+      },
+      "default": "normal"
+    },
+    {
+      "id": "water",
+      "label": "Water level",
+      "values": {
+        "dry": "Dry",
+        "flooded": "Flooded"
+      },
+      "default": "dry"
+    }
+  ],
+  "variants": [
+    {
+      "id": "valley",
+      "axes": ["difficulty", "water"],
+      "base": {
+        "strength": 3,
+        "price": 2,
+        "service": true,
+        "alternate": "Ridge shop",
+        "marker": "jetty",
+        "signal": 2,
+        "west": 6,
+        "trade": 8
+      },
+      "layers": [
+        {
+          "when": {
+            "difficulty": "expert"
+          },
+          "set": {
+            "strength": 5,
+            "price": 4,
+            "signal": 6,
+            "west": 9,
+            "trade": 12
+          },
+          "basis": "Sample expert rules"
+        },
+        {
+          "when": {
+            "water": "flooded"
+          },
+          "set": {
+            "alternate": "Gate stall",
+            "marker": "tower",
+            "west": 7
+          },
+          "basis": "Sample flood map"
+        },
+        {
+          "when": {
+            "difficulty": "expert",
+            "water": "flooded"
+          },
+          "set": {
+            "service": false,
+            "price": null,
+            "west": 11
+          },
+          "basis": "Expert flood exception"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Signal strength",
+      "by": "strength"
+    },
+    {
+      "label": "Recovery",
+      "by": "alternate"
+    },
+    {
+      "label": "West marker",
+      "by": "marker"
+    },
+    {
+      "label": "Upgrade in tokens",
+      "by": "price"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "path",
+      "label": "Route plan",
+      "title": "One item, two paths",
+      "panel": "fork",
+      "planKey": "ctx-path",
+      "weightKey": "ctx-weight",
+      "description": "Both start at the fork with the item intact. Time includes follow-up actions, excluding the approach. Keep a separate save before you decide.",
+      "safe": "These paths are exclusive. One can close an award. Keep a separate save before choosing.",
+      "priority": "awards",
+      "criteria": [
+        {
+          "key": "awards",
+          "label": "Awards",
+          "direction": "max",
+          "weight": 2,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "time",
+          "label": "Time",
+          "direction": "min",
+          "weight": 1,
+          "min": 2,
+          "max": 8,
+          "unit": "min"
+        },
+        {
+          "key": "coins",
+          "label": "Coins",
+          "direction": "max",
+          "weight": 1,
+          "min": 0,
+          "max": 12
+        }
+      ],
+      "options": [
+        {
+          "id": "delivery",
+          "values": {
+            "awards": 1,
+            "time": {
+              "minutes": ["delivery", "signal"]
+            },
+            "coins": 0
+          },
+          "detail": "Give up payment to keep the award possible. Finish the follow-up before leaving.",
+          "safe": "Keeps the award possible. Complete the next step before leaving."
+        },
+        {
+          "id": "trade",
+          "values": {
+            "awards": 0,
+            "time": {
+              "minutes": ["trade"]
+            },
+            "coins": {
+              "by": "trade"
+            }
+          },
+          "blocks": ["awards"],
+          "detail": "Accepting payment spends the item. The alternate quest and its award become unavailable.",
+          "safe": "Closes an award on this run."
+        }
+      ]
+    }
+  ],
+  "worldGoal": {
+    "label": "World 100%",
+    "detail": "All three markers. Other finds and awards are separate."
+  },
+  "runLabels": {
+    "campaign": "Campaign",
+    "challenge": "Challenge",
+    "branch": "Alternate path",
+    "replay": "Replay"
+  },
+  "shareAwards": true
+}

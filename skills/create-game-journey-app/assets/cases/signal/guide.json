@@ -1,0 +1,70 @@
+{
+  "title": "Signal Box",
+  "scope": {
+    "kind": "finite",
+    "label": "Perfect round",
+    "detail": "Play all four moves once in one solo round. The round ends after move four or when no move remains. Use a new round record for each attempt and keep earlier records separate."
+  },
+  "runLabels": {"round": "Solo round"},
+  "routeLabel": "Moves",
+  "worldGoal": {
+    "label": "Quick scorecard",
+    "detail": "Light the lamp and ring the bell in one round. Fuse enables Lamp but adds no point here. Leave Latch until Lamp is lit to keep a perfect round possible."
+  },
+  "defaultGoal": "everything",
+  "metadata": {
+    "basis": "Synthetic rule card and scorecard. A perfect round here means completing all four moves once."
+  },
+  "steps": [
+    {
+      "id": "fuse",
+      "title": "Use the fuse",
+      "description": "Play Fuse once this round to make Lamp available. If you already pulled the latch, check whether you lit the lamp before that.",
+      "safe": {"display": "open", "finish": "You used the fuse this round."}
+    },
+    {
+      "id": "lamp",
+      "title": "Light the lamp",
+      "world": true,
+      "description": "Play Lamp after Fuse, while the latch is still untouched. Check this only if you lit the lamp in this round.",
+      "access": ["fuse"],
+      "window": {
+        "until": "latch",
+        "priority": "critical",
+        "type": "move",
+        "when": "Once you have played Fuse",
+        "landmark": "Before pulling the latch",
+        "impact": "Pulling the latch before lighting the lamp closes both the perfect round and the quick scorecard for this attempt.",
+        "recovery": "Check whether you lit the lamp before pulling the latch. If you missed it, keep this record and start a new round for either goal. Undo only changes the record."
+      },
+      "safe": {
+        "display": "open",
+        "finish": "You lit the lamp this round.",
+        "stop": "Before pulling the latch",
+        "when": "Once you have used the fuse",
+        "impact": "A premature pull prevents both goals this round.",
+        "recovery": "Check whether the lamp was already lit. If you missed it, try a new round."
+      }
+    },
+    {
+      "id": "bell",
+      "title": "Ring the bell",
+      "world": true,
+      "description": "Play Bell once. You can ring it before or after the latch. It counts for both goals.",
+      "safe": {"display": "open", "finish": "You rang the bell this round."}
+    },
+    {
+      "id": "latch",
+      "title": "Pull the latch",
+      "description": "For either goal, check that you have lit the lamp before you pull. If you pull first, the lamp stays unavailable for the rest of this round. You can still ring the bell if you have not done so.",
+      "safe": {"display": "open", "finish": "You pulled the latch this round."}
+    }
+  ],
+  "rules": [
+    {
+      "target": "fuse",
+      "from": ["lamp"],
+      "reason": "The rule card allows Lamp only after Fuse in the same round."
+    }
+  ]
+}

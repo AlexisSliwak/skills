@@ -1,0 +1,935 @@
+{
+  "facts": [
+    "7",
+    "02",
+    "seal:1",
+    "seal:2"
+  ],
+  "context": {
+    "axes": {
+      "platform": [
+        "paper",
+        "brass"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "from": [
+        "7"
+      ],
+      "target": "seal:1",
+      "context": {
+        "platform": "brass"
+      }
+    },
+    {
+      "from": [
+        "02"
+      ],
+      "target": "seal:1",
+      "context": {
+        "platform": "brass"
+      }
+    },
+    {
+      "from": [
+        "7",
+        "02"
+      ],
+      "target": "seal:2",
+      "context": {
+        "platform": "brass"
+      }
+    },
+    {
+      "from": [
+        "seal:2"
+      ],
+      "target": "02"
+    },
+    {
+      "from": [
+        "seal:2"
+      ],
+      "target": "7"
+    }
+  ],
+  "constraints": [
+    {
+      "members": [
+        "seal:1",
+        "seal:2"
+      ],
+      "max": 0,
+      "context": {
+        "platform": "paper"
+      }
+    },
+    {
+      "when": "seal:1",
+      "members": [
+        "7",
+        "02"
+      ],
+      "min": 1
+    }
+  ],
+  "creditSets": [
+    [
+      "7",
+      "02"
+    ],
+    [
+      "7",
+      "02",
+      "seal:1",
+      "seal:2"
+    ],
+    [
+      "seal:1",
+      "seal:2"
+    ]
+  ],
+  "cases": [
+    {
+      "checked": [],
+      "result": [],
+      "unknown": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "creditFloors": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "checked": [
+        "7"
+      ],
+      "result": [
+        "7"
+      ],
+      "unknown": [
+        "02",
+        "seal:1",
+        "seal:2"
+      ],
+      "creditFloors": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "checked": [
+        "02"
+      ],
+      "result": [
+        "02"
+      ],
+      "unknown": [
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "creditFloors": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "checked": [
+        "7",
+        "02"
+      ],
+      "result": [
+        "02",
+        "7"
+      ],
+      "unknown": [
+        "seal:1",
+        "seal:2"
+      ],
+      "creditFloors": [
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "checked": [
+        "seal:1"
+      ],
+      "result": [
+        "seal:1"
+      ],
+      "unknown": [
+        "02",
+        "7",
+        "seal:2"
+      ],
+      "creditFloors": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "checked": [
+        "7",
+        "seal:1"
+      ],
+      "result": [
+        "7",
+        "seal:1"
+      ],
+      "unknown": [
+        "02",
+        "seal:2"
+      ],
+      "creditFloors": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "checked": [
+        "02",
+        "seal:1"
+      ],
+      "result": [
+        "02",
+        "seal:1"
+      ],
+      "unknown": [
+        "7",
+        "seal:2"
+      ],
+      "creditFloors": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "checked": [
+        "7",
+        "02",
+        "seal:1"
+      ],
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "seal:2"
+      ],
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "7",
+        "seal:2"
+      ],
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "02",
+        "seal:2"
+      ],
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "7",
+        "02",
+        "seal:2"
+      ],
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "seal:1",
+        "seal:2"
+      ],
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "02",
+        "seal:1",
+        "seal:2"
+      ],
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "7",
+        "02",
+        "seal:1",
+        "seal:2"
+      ],
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [],
+      "observed": {
+        "platform": "brass"
+      },
+      "result": [],
+      "unknown": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "creditFloors": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "checked": [
+        "7"
+      ],
+      "observed": {
+        "platform": "brass"
+      },
+      "result": [
+        "7",
+        "seal:1"
+      ],
+      "unknown": [
+        "02",
+        "seal:2"
+      ],
+      "creditFloors": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "checked": [
+        "02"
+      ],
+      "observed": {
+        "platform": "brass"
+      },
+      "result": [
+        "02",
+        "seal:1"
+      ],
+      "unknown": [
+        "7",
+        "seal:2"
+      ],
+      "creditFloors": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "checked": [
+        "7",
+        "02"
+      ],
+      "observed": {
+        "platform": "brass"
+      },
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "seal:1"
+      ],
+      "observed": {
+        "platform": "brass"
+      },
+      "result": [
+        "seal:1"
+      ],
+      "unknown": [
+        "02",
+        "7",
+        "seal:2"
+      ],
+      "creditFloors": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "checked": [
+        "7",
+        "seal:1"
+      ],
+      "observed": {
+        "platform": "brass"
+      },
+      "result": [
+        "7",
+        "seal:1"
+      ],
+      "unknown": [
+        "02",
+        "seal:2"
+      ],
+      "creditFloors": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "checked": [
+        "02",
+        "seal:1"
+      ],
+      "observed": {
+        "platform": "brass"
+      },
+      "result": [
+        "02",
+        "seal:1"
+      ],
+      "unknown": [
+        "7",
+        "seal:2"
+      ],
+      "creditFloors": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "checked": [
+        "7",
+        "02",
+        "seal:1"
+      ],
+      "observed": {
+        "platform": "brass"
+      },
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "seal:2"
+      ],
+      "observed": {
+        "platform": "brass"
+      },
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "7",
+        "seal:2"
+      ],
+      "observed": {
+        "platform": "brass"
+      },
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "02",
+        "seal:2"
+      ],
+      "observed": {
+        "platform": "brass"
+      },
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "7",
+        "02",
+        "seal:2"
+      ],
+      "observed": {
+        "platform": "brass"
+      },
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "seal:1",
+        "seal:2"
+      ],
+      "observed": {
+        "platform": "brass"
+      },
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "observed": {
+        "platform": "brass"
+      },
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "02",
+        "seal:1",
+        "seal:2"
+      ],
+      "observed": {
+        "platform": "brass"
+      },
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [
+        "7",
+        "02",
+        "seal:1",
+        "seal:2"
+      ],
+      "observed": {
+        "platform": "brass"
+      },
+      "result": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "unknown": [],
+      "creditFloors": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "checked": [],
+      "observed": {
+        "platform": "paper"
+      },
+      "result": [],
+      "unknown": [
+        "02",
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "creditFloors": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "checked": [
+        "7"
+      ],
+      "observed": {
+        "platform": "paper"
+      },
+      "result": [
+        "7"
+      ],
+      "unknown": [
+        "02",
+        "seal:1",
+        "seal:2"
+      ],
+      "creditFloors": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "checked": [
+        "02"
+      ],
+      "observed": {
+        "platform": "paper"
+      },
+      "result": [
+        "02"
+      ],
+      "unknown": [
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "creditFloors": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "checked": [
+        "7",
+        "02"
+      ],
+      "observed": {
+        "platform": "paper"
+      },
+      "result": [
+        "02",
+        "7"
+      ],
+      "unknown": [
+        "seal:1",
+        "seal:2"
+      ],
+      "creditFloors": [
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "checked": [
+        "seal:1"
+      ],
+      "observed": {
+        "platform": "paper"
+      },
+      "conflict": true
+    },
+    {
+      "checked": [
+        "7",
+        "seal:1"
+      ],
+      "observed": {
+        "platform": "paper"
+      },
+      "conflict": true
+    },
+    {
+      "checked": [
+        "02",
+        "seal:1"
+      ],
+      "observed": {
+        "platform": "paper"
+      },
+      "conflict": true
+    },
+    {
+      "checked": [
+        "7",
+        "02",
+        "seal:1"
+      ],
+      "observed": {
+        "platform": "paper"
+      },
+      "conflict": true
+    },
+    {
+      "checked": [
+        "seal:2"
+      ],
+      "observed": {
+        "platform": "paper"
+      },
+      "conflict": true
+    },
+    {
+      "checked": [
+        "7",
+        "seal:2"
+      ],
+      "observed": {
+        "platform": "paper"
+      },
+      "conflict": true
+    },
+    {
+      "checked": [
+        "02",
+        "seal:2"
+      ],
+      "observed": {
+        "platform": "paper"
+      },
+      "conflict": true
+    },
+    {
+      "checked": [
+        "7",
+        "02",
+        "seal:2"
+      ],
+      "observed": {
+        "platform": "paper"
+      },
+      "conflict": true
+    },
+    {
+      "checked": [
+        "seal:1",
+        "seal:2"
+      ],
+      "observed": {
+        "platform": "paper"
+      },
+      "conflict": true
+    },
+    {
+      "checked": [
+        "7",
+        "seal:1",
+        "seal:2"
+      ],
+      "observed": {
+        "platform": "paper"
+      },
+      "conflict": true
+    },
+    {
+      "checked": [
+        "02",
+        "seal:1",
+        "seal:2"
+      ],
+      "observed": {
+        "platform": "paper"
+      },
+      "conflict": true
+    },
+    {
+      "checked": [
+        "7",
+        "02",
+        "seal:1",
+        "seal:2"
+      ],
+      "observed": {
+        "platform": "paper"
+      },
+      "conflict": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "scope": "One electronic card, no bonus content",
+  "basis": {
+    "manual": "Printed front of the one-pad practice card."
+  },
+  "roster": {
+    "source": "manual",
+    "steps": [
+      "stamp-12"
+    ],
+    "awards": []
+  },
+  "noFamilies": "One pad, one stamp. No other cards, awards or credit groups exist."
+}

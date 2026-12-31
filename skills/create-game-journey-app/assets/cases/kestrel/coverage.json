@@ -1,0 +1,9 @@
+{
+  "scope":"Kestrel at Dusk, original card 1. One public dispatch pad, one cooperative deal. Players keep private slip faces off the pad.",
+  "basis":{"card":"Rule card 1. The two slip receipts precede the shared seal. Dispatch accepts exactly one method. The optional envelope stays available until dispatch. Only a roll ends the rescue."},
+  "roster":{"source":"card","kind":"bounded","steps":["winch","signal","dispatch","kite","seal","roll","tug","envelope"],"awards":[]},
+  "goals":{"rescue":{"targets":["seal","dispatch","winch","signal","roll"]}},
+  "deadlines":{"total":1,"deadlines":{"envelope":"dispatch"},"exclusive":[["tug","kite"]]},
+  "noFamilies":"No collectible sets. Each checkbox represents a public receipt, including one choice of dispatch method.",
+  "limits":["Private clues stay with their owners. Only publicly announced slip receipts appear.","Timing assumes clean sequential turns and the current weather card at dispatch."]
+}

@@ -1,0 +1,301 @@
+{
+  "title": "Kestrel at Dusk",
+  "scope": {
+    "kind": "bounded",
+    "label": "Full dispatch pad",
+    "detail": "One cooperative deal. File both slip receipts, the seal, the spare envelope, one named method, the dispatch mark and the roll. Keep private clues on paper. A weather change only affects future moves."
+  },
+  "runLabels": {
+    "deal": "Rescue deal"
+  },
+  "routeLabel": "Dispatch strip",
+  "extraLabel": "Optional envelope",
+  "testEntry": "signal",
+  "goals": [
+    {
+      "id": "rescue",
+      "label": "Passengers home",
+      "detail": "Two slip receipts, one seal, dispatch and a passenger roll. Either legal method works. You can skip the envelope.",
+      "targets": [
+        "signal",
+        "winch",
+        "seal",
+        "dispatch",
+        "roll"
+      ],
+      "support": [
+        "kite",
+        "tug"
+      ]
+    }
+  ],
+  "defaultGoal": "rescue",
+  "settings": [
+    {
+      "id": "wind",
+      "label": "Weather card",
+      "inspect": "Read the face-up weather card again before dispatch. Which word is showing?",
+      "values": {
+        "clear": "Clear",
+        "gale": "Gale"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "dispatchWeather",
+      "axes": [
+        "wind"
+      ],
+      "base": {
+        "kiteStop": null,
+        "tugMinutes": 5
+      },
+      "layers": [
+        {
+          "when": {
+            "wind": "gale"
+          },
+          "set": {
+            "kiteStop": "Gale blocks the kite. Use the tug.",
+            "tugMinutes": 8
+          },
+          "basis": "The Gale face prohibits kite dispatch and prints an eight-minute tug turn."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "signal",
+      "title": "Signal · collect your slip",
+      "description": "Take the Signal slip face down. Read it alone and show only its stamped back. If it says Winch on the back, return it untouched.",
+      "minutes": 2,
+      "safe": {
+        "display": "open",
+        "finish": "Signal has shown the stamped back."
+      }
+    },
+    {
+      "id": "winch",
+      "title": "Winch · collect your slip",
+      "description": "Take the Winch slip face down. Read it alone and show only its stamped back. If it says Signal on the back, return it untouched.",
+      "minutes": 3,
+      "safe": {
+        "display": "open",
+        "finish": "Winch has shown the stamped back."
+      }
+    },
+    {
+      "id": "seal",
+      "title": "Team · repeat back",
+      "description": "Once both backs are visible, Signal calls the deal number. Winch repeats it. Press the seal only after they agree. If the call was lost, repeat it.",
+      "access": [
+        "signal",
+        "winch"
+      ],
+      "minutes": 1,
+      "safe": {
+        "display": "open",
+        "finish": "The team seal covers both signature boxes."
+      }
+    },
+    {
+      "id": "envelope",
+      "title": "Moth’s lullaby",
+      "description": "After the seal, slit the small envelope and read the song card together. Do this before either dispatch token moves. A missing card can be checked against its opened flap.",
+      "extra": true,
+      "access": [
+        "seal"
+      ],
+      "minutes": 2,
+      "window": {
+        "until": "dispatch",
+        "priority": "optional",
+        "type": "envelope",
+        "when": "After sealing the call sheet",
+        "landmark": "Before moving either dispatch token",
+        "impact": "Dispatch closes the envelope for this deal.",
+        "recovery": "Check the flap for an earlier opening. If it stayed shut, try another deal."
+      },
+      "safe": {
+        "display": "protected",
+        "title": "Spare envelope",
+        "hint": "Find the small sealed flap beside the call sheet.",
+        "finish": "The small flap was opened after the seal and before dispatch.",
+        "when": "After the seal",
+        "stop": "Before either dispatch token moves",
+        "impact": "This optional turn ends at dispatch.",
+        "recovery": "Check the flap for an earlier opening. Otherwise try another deal.",
+        "explicitReveal": true
+      }
+    },
+    {
+      "id": "kite",
+      "title": "Dispatch by kite",
+      "description": "Read the current weather again. Only on Clear, move the kite token into the stamped box and mark dispatch. Leave the tug still. This ends the envelope turn.",
+      "minutes": 2,
+      "manual": true,
+      "access": [
+        "seal"
+      ],
+      "adapt": {
+        "hold": {
+          "by": "kiteStop"
+        }
+      },
+      "safe": {
+        "display": "open",
+        "finish": "A kite token fills the dispatch box."
+      }
+    },
+    {
+      "id": "tug",
+      "title": "Dispatch by tug",
+      "description": "Move the tug token to the stamped box in either weather and mark dispatch. Leave the kite still. This ends the envelope turn.",
+      "manual": true,
+      "access": [
+        "seal"
+      ],
+      "adapt": {
+        "minutes": {
+          "by": "tugMinutes"
+        }
+      },
+      "safe": {
+        "display": "open",
+        "finish": "A tug token fills the dispatch box."
+      }
+    },
+    {
+      "id": "dispatch",
+      "title": "Confirm dispatch",
+      "description": "Check the dispatch mark. If you can tell which token moved, record its method too. Do not infer it from the weather now.",
+      "accessAny": [
+        "kite",
+        "tug"
+      ],
+      "safe": {
+        "display": "open",
+        "finish": "The dispatch box was stamped this deal."
+      }
+    },
+    {
+      "id": "roll",
+      "title": "Call the passenger roll",
+      "description": "After dispatch, call each passenger token on the pad. Turn the roll slip face up when every token answers. A missing answer leaves the roll open.",
+      "access": [
+        "dispatch"
+      ],
+      "minutes": 1,
+      "safe": {
+        "display": "open",
+        "finish": "The passenger roll is face up."
+      }
+    }
+  ],
+  "exclusive": [
+    [
+      "kite",
+      "tug"
+    ]
+  ],
+  "rules": [
+    {
+      "from": [
+        "seal"
+      ],
+      "target": "signal",
+      "reason": "The seal requires both stamped backs."
+    },
+    {
+      "from": [
+        "seal"
+      ],
+      "target": "winch",
+      "reason": "The seal requires both stamped backs."
+    },
+    {
+      "from": [
+        "roll"
+      ],
+      "target": "dispatch",
+      "reason": "A roll requires a dispatch mark."
+    },
+    {
+      "from": [
+        "kite",
+        "tug"
+      ],
+      "minimum": 1,
+      "target": "dispatch",
+      "reason": "Either token stamps the same dispatch box."
+    },
+    {
+      "from": [
+        "dispatch",
+        "envelope"
+      ],
+      "minimum": 1,
+      "target": "seal",
+      "reason": "Both dispatch and the optional turn require a sealed sheet."
+    }
+  ],
+  "constraints": [
+    {
+      "when": "dispatch",
+      "members": [
+        "kite",
+        "tug"
+      ],
+      "min": 1,
+      "reason": "Dispatch moved one token but the stamp does not tell us which."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "method",
+      "label": "Dispatch method",
+      "title": "Which token will move?",
+      "description": "Check weather before moving. Both methods close the spare envelope. A plan can change until the token moves.",
+      "safe": "Move one token after the seal. A plan records no move.",
+      "criteria": [
+        {
+          "key": "time",
+          "label": "Dispatch turn",
+          "min": 2,
+          "max": 8,
+          "direction": "min",
+          "weight": 1,
+          "unit": "min"
+        }
+      ],
+      "options": [
+        {
+          "id": "kite",
+          "detail": "Works only on Clear.",
+          "safe": "Check for Clear.",
+          "values": {
+            "time": {
+              "minutes": [
+                "kite"
+              ]
+            }
+          }
+        },
+        {
+          "id": "tug",
+          "detail": "Works on either weather card.",
+          "safe": "Legal in both conditions.",
+          "values": {
+            "time": {
+              "minutes": [
+                "tug"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

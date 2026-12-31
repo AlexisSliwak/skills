@@ -1,0 +1,307 @@
+{
+  "title": "Split Circuit",
+  "scope": {
+    "kind": "bounded",
+    "label": "Training card",
+    "detail": "A synthetic two-player racing challenge. This card tracks the listed drills and one division this season. More races can be played."
+  },
+  "routeLabel": "Grid and practice",
+  "platforms": [
+    {
+      "id": "arcade",
+      "label": "Arcade cabinet",
+      "award": "Medals"
+    },
+    {
+      "id": "lounge",
+      "label": "Home edition",
+      "award": "Badges"
+    }
+  ],
+  "runLabels": {
+    "season": "Season",
+    "invitational": "Invitational",
+    "practice": "Practice copy"
+  },
+  "settings": [
+    {
+      "id": "crew",
+      "label": "Drivers available",
+      "values": {
+        "one": "Solo",
+        "two": "Two drivers"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "seat",
+      "axes": ["crew"],
+      "base": {
+        "reason": "Requires a second driver."
+      },
+      "layers": [
+        {
+          "when": {
+            "crew": "two"
+          },
+          "set": {
+            "reason": null
+          },
+          "basis": "Two seats occupied on this device."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "qualify",
+      "title": "Run a qualifying lap",
+      "description": "Finish one clean lap from the practice grid.",
+      "safe": {
+        "display": "open",
+        "finish": "The timing board posts a clean lap."
+      }
+    },
+    {
+      "id": "west",
+      "title": "Brake at the west bend",
+      "description": "Brake just before the second board.",
+      "safe": {
+        "display": "open",
+        "finish": "The split turns green."
+      },
+      "access": ["qualify"]
+    },
+    {
+      "id": "draft",
+      "title": "Follow the pace car",
+      "description": "Stay in the slipstream until the straight ends.",
+      "safe": {
+        "display": "open",
+        "finish": "The draft counter reaches five."
+      },
+      "access": ["qualify"]
+    },
+    {
+      "id": "switch",
+      "title": "Swap drivers",
+      "description": "Exchange seats during the relay pit stop.",
+      "safe": {
+        "display": "open",
+        "finish": "Both drivers have a split."
+      },
+      "adapt": {
+        "hold": {
+          "by": "reason"
+        }
+      },
+      "access": ["qualify"]
+    },
+    {
+      "id": "drift",
+      "title": "Take the drift division",
+      "description": "Choose drifting before the season lock.",
+      "safe": {
+        "display": "open",
+        "finish": "The drifting event shows a finish."
+      },
+      "manual": true,
+      "access": ["qualify"]
+    },
+    {
+      "id": "rally",
+      "title": "Take the rally division",
+      "description": "Choose rally before the season lock.",
+      "safe": {
+        "display": "open",
+        "finish": "The rally event shows a finish."
+      },
+      "manual": true,
+      "access": ["qualify"]
+    },
+    {
+      "id": "sprint",
+      "title": "Take the sprint division",
+      "description": "Choose sprint before the season lock.",
+      "safe": {
+        "display": "open",
+        "finish": "The sprint event shows a finish."
+      },
+      "manual": true,
+      "access": ["qualify"]
+    },
+    {
+      "id": "final",
+      "title": "Finish the last heat",
+      "description": "After a division finish, clear the last heat.",
+      "safe": {
+        "display": "open",
+        "finish": "Your final rank appears."
+      },
+      "accessAny": ["drift", "rally", "sprint"]
+    }
+  ],
+  "awards": [
+    {
+      "id": "podium",
+      "title": "On the podium",
+      "platforms": ["arcade"],
+      "safe": {
+        "display": "open",
+        "finish": "Your award list shows On the podium."
+      }
+    },
+    {
+      "id": "badge-home",
+      "title": "Home straight",
+      "platforms": ["lounge"],
+      "safe": {
+        "display": "open",
+        "finish": "Your award list shows Home straight."
+      }
+    }
+  ],
+  "rules": [
+    {
+      "from": ["final"],
+      "target": "podium",
+      "reason": "The last heat unlocks the local season award."
+    },
+    {
+      "from": ["final"],
+      "target": "badge-home",
+      "reason": "The last heat unlocks the local season award."
+    }
+  ],
+  "exclusive": [["drift", "rally", "sprint"]],
+  "goals": [
+    {
+      "id": "warmup",
+      "label": "Warm-up",
+      "detail": "Complete any two of the three drills. Racing and medals are separate.",
+      "targets": ["west", "draft", "switch"],
+      "minimum": 2
+    }
+  ],
+  "decisions": [
+    {
+      "id": "division",
+      "label": "Division",
+      "title": "Pick a division",
+      "description": "One division per season. Start another season to try the others. Scores use the training rules.",
+      "safe": "One division per season. A new season resets the choice.",
+      "protected": true,
+      "criteria": [
+        {
+          "key": "laps",
+          "label": "Laps",
+          "min": 2,
+          "max": 6,
+          "direction": "min",
+          "weight": 1,
+          "unit": ""
+        },
+        {
+          "key": "reward",
+          "label": "Points",
+          "min": 5,
+          "max": 15,
+          "direction": "max",
+          "weight": 1,
+          "unit": ""
+        },
+        {
+          "key": "grip",
+          "label": "Grip",
+          "min": 1,
+          "max": 5,
+          "direction": "max",
+          "weight": 1,
+          "unit": ""
+        },
+        {
+          "key": "grade",
+          "label": "Climb",
+          "min": 0,
+          "max": 100,
+          "direction": "min",
+          "weight": 1,
+          "unit": "m"
+        }
+      ],
+      "options": [
+        {
+          "id": "rally",
+          "values": {
+            "laps": 6,
+            "reward": 15,
+            "grip": 2,
+            "grade": 90
+          },
+          "detail": "Climb for more points.",
+          "safe": "Climb for more points."
+        },
+        {
+          "id": "drift",
+          "values": {
+            "laps": 4,
+            "reward": 10,
+            "grip": 1,
+            "grade": 20
+          },
+          "detail": "Intermediate distance with less grip.",
+          "safe": "Intermediate distance with less grip."
+        },
+        {
+          "id": "sprint",
+          "values": {
+            "laps": 2,
+            "reward": 5,
+            "grip": 5,
+            "grade": 0
+          },
+          "detail": "Shortest race and the fewest points.",
+          "safe": "Shortest race and the fewest points."
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "label": "Practice order",
+      "title": "First drill",
+      "description": "Both remain available. The order only changes the queue.",
+      "safe": "No drill becomes unavailable.",
+      "preference": true,
+      "criteria": [
+        {
+          "key": "precision",
+          "label": "Precision required",
+          "min": 1,
+          "max": 5,
+          "direction": "min",
+          "weight": 1,
+          "unit": ""
+        }
+      ],
+      "options": [
+        {
+          "id": "west",
+          "values": {
+            "precision": 4
+          },
+          "detail": "Practice braking first.",
+          "safe": "Practice braking first."
+        },
+        {
+          "id": "draft",
+          "values": {
+            "precision": 2
+          },
+          "detail": "Begin with following distance.",
+          "safe": "Begin with following distance."
+        }
+      ]
+    }
+  ]
+}

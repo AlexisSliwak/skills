@@ -1,0 +1,89 @@
+{
+  "title": "墨の秒針 ＆ 筆あそび",
+  "scope": {
+    "kind": "partial",
+    "label": "見本の二枚",
+    "asOf": "2026-12-27",
+    "detail": "試作第2版の「は」と「ば」の合格印を調べます。自由練習と未公開の課題は対象外です。"
+  },
+  "routeLabel": "筆の練習",
+  "runLabels": {
+    "book": "練習帳"
+  },
+  "steps": [
+    {
+      "id": "は",
+      "title": "は",
+      "minutes": 0.25,
+      "description": "「見本」で右上に点のない紙を選び、針が白線に来たら鉛筆で輪を一周します。目安は15秒です。かすれたら「消して再挑戦」を押します。",
+      "safe": {
+        "display": "open",
+        "finish": "点のない紙の下に「合格」が残ります。"
+      },
+      "help": [
+        {
+          "id": "smear",
+          "kind": "problem",
+          "cue": "線がにじむ",
+          "steps": [
+            {
+              "action": "「やり直し」を選び、白線を越えてから筆を置きます。",
+              "expect": "紙の上の早押しマークが消えます。"
+            }
+          ]
+        }
+      ],
+      "adapt": {
+        "title": {
+          "by": "caption"
+        }
+      }
+    },
+    {
+      "id": "ば",
+      "title": "ば",
+      "minutes": 1.25,
+      "description": "「見本」で右上に二つの点がある紙を選びます。輪を描き、針が印を通るたびに点を一つずつ打ちます。目安は75秒です。点が欠けたらその紙だけをやり直せます。",
+      "safe": {
+        "display": "open",
+        "finish": "二つの点がある紙の下に「合格」が残ります。"
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "grip",
+      "label": "筆を持つ手",
+      "values": {
+        "left": "左",
+        "right": "右"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "side",
+      "axes": [
+        "grip"
+      ],
+      "base": {
+        "caption": "は・右手"
+      },
+      "layers": [
+        {
+          "when": {
+            "grip": "left"
+          },
+          "set": {
+            "caption": "は・左手"
+          },
+          "basis": "左利きの練習帳では見出しが異なります。"
+        }
+      ]
+    }
+  ],
+  "testEntry": "は",
+  "testSetup": {
+    "ctx-grip": "right"
+  }
+}

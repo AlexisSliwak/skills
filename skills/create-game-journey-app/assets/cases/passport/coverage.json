@@ -1,0 +1,13 @@
+{
+  "scope": "One synthetic gallery passport. Read the four boxes and the separate metal strip.",
+  "basis": { "card": "The entrance card has four printed outlines and one ribbon space." },
+  "roster": {
+    "source": "card",
+    "steps": ["kite", "fern", "moon", "shell"],
+    "awards": ["ribbon"],
+    "credits": { "world": ["kite", "fern", "moon", "shell"] }
+  },
+  "world": { "world": 4 },
+  "goals": { "admission": { "targets": ["moon", "shell", "fern", "kite"], "minimum": 3 } },
+  "families": [{ "source": "card", "mode": "card", "sizes": { "ink": 4 } }]
+}

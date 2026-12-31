@@ -1,0 +1,123 @@
+{
+  "title": "Night Ferry",
+  "scope": {
+    "kind": "finite",
+    "label": "All six stops",
+    "detail": "One crossing and the return visit. Finish the six checks before closing the terminal. A new trip uses a separate record."
+  },
+  "runLabels": {"sailing":"One sailing"},
+  "routeLabel": "Travel card",
+  "worldGoal": {
+    "label": "Collect the stamp",
+    "detail": "Earn the brass stamp at home after the crossing. The dock notice and closing the terminal add no stamp credit."
+  },
+  "defaultGoal": "everything",
+  "metadata": {
+    "basis": "Fictional transit puzzle. The travel card lists the stamp after the ticket gate. Its return conditions apply before boarding."
+  },
+  "steps": [
+    {
+      "id": "notice",
+      "title": "Read the quay notice",
+      "description": "At the first dock, read the white placard beside the railing. After the boat leaves, check whether the placard is still lit before relying on a return visit.",
+      "window": {
+        "until": "board",
+        "type": "notice",
+        "advisory": true,
+        "when": "While the quay is lit",
+        "landmark": "Before boarding the ferry",
+        "impact": "The lighting on the return trip varies.",
+        "recovery": "Check the quay on the way back. A dark placard alone cannot tell you if you read it earlier."
+      },
+      "safe": {
+        "display": "open",
+        "finish": "You read the white placard on this sailing.",
+        "when": "On the first visit",
+        "stop": "Before boarding the ferry",
+        "impact": "Lighting can change during the trip.",
+        "recovery": "Check the placard on the way back."
+      }
+    },
+    {
+      "id": "ticket",
+      "title": "Reserve a return",
+      "description": "At the blue machine select Round trip before crossing the gate. Look for two arrows on the ticket. The second arrow pays for the way back to the stamp desk.",
+      "window": {
+        "until": "board",
+        "type": "booth",
+        "priority": "optional",
+        "when": "At the blue machine",
+        "landmark": "Before using the ferry gate",
+        "impact": "The machine locks at departure. A one-way ticket strands you away from the stamp desk.",
+        "recovery": "Check your ticket for two arrows. If it has one, keep this record and start a new sailing for the stamp."
+      },
+      "safe": {
+        "display": "open",
+        "finish": "Your ticket has two arrows.",
+        "when": "At the blue machine",
+        "stop": "Before using the ferry gate",
+        "impact": "Only a return ticket gets you back to the desk.",
+        "recovery": "Look for two arrows. With only one, use a new sailing."
+      }
+    },
+    {
+      "id": "board",
+      "title": "Cross to the far dock",
+      "description": "Scan at the gate and ride to the far shore. For the stamp, make sure you have two arrows before you scan. If you have already crossed, check the ticket you used.",
+      "safe": {"display":"open","finish":"The crossing light is on."}
+    },
+    {
+      "id": "back",
+      "title": "Ride home",
+      "access": ["board","ticket"],
+      "description": "At the far dock scan the return arrow. Take the blue ramp back to the home desk. If the scanner stays dark, check that the ticket has two arrows.",
+      "safe": {"display":"open","finish":"The home light and the crossing light are both on."}
+    },
+    {
+      "id": "stamp",
+      "title": "Claim the brass stamp",
+      "world": true,
+      "access": ["board"],
+      "description": "After the crossing and return, take the ticket to the brass press at the home desk. Press once and check for a round seal.",
+      "window": {
+        "until": "close",
+        "priority": "critical",
+        "type": "desk",
+        "when": "Plan the return before leaving home",
+        "landmark": "Before closing the terminal",
+        "impact": "Closing the terminal ends this trip and shuts the press.",
+        "recovery": "Check the round seal. If missing after closing, use a new sailing.",
+        "passes": {"close":"Before the shutter closes","board":"Before boarding, reserve the return"},
+        "visitOrder": ["board","close"],
+        "pause": {
+          "from": "board",
+          "until": "back",
+          "reason": "To use the home press, ride back with the return ticket. Check for two arrows."
+        }
+      },
+      "safe": {
+        "display": "open",
+        "finish": "A round seal appears on the ticket.",
+        "when": "Plan the return before departure",
+        "stop": "Before closing the terminal",
+        "impact": "The press closes for this trip.",
+        "recovery": "Check for a round seal before starting a new sailing.",
+        "passes": {"close":"Before closing the terminal","board":"Before boarding, reserve the return"},
+        "pause": "Ride back with the return ticket. Check for two arrows."
+      }
+    },
+    {
+      "id": "close",
+      "title": "Close the terminal",
+      "access": ["board"],
+      "description": "When you have finished the trip, pull the shutter cord. For all six stops, check the notice and the seal first. This ends access to the press.",
+      "safe": {"display":"open","finish":"The brass shutter is down."}
+    }
+  ],
+  "rules": [
+    {"from":["back"],"target":"ticket","reason":"The home scanner only accepts a reserved return."},
+    {"from":["back"],"target":"board","reason":"The return scanner is at the far dock."},
+    {"from":["stamp"],"target":"back","reason":"The home press requires both lights on this sailing."},
+    {"from":["close"],"target":"board","reason":"The shutter cord unlocks after the crossing."}
+  ]
+}

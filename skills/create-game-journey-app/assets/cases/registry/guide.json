@@ -1,0 +1,54 @@
+{
+  "title": "Archive Cards",
+  "scope": {
+    "kind": "partial",
+    "label": "Published cards",
+    "asOf": "2026-01-07",
+    "detail": "Two verified entries from a changing roster. Unknown seasonal cards stay outside this list."
+  },
+  "steps": [],
+  "awards": [
+    {
+      "id": "pair",
+      "title": "Shared clear",
+      "safe": {
+        "display": "open",
+        "finish": "Both players appear on the results card."
+      }
+    },
+    {
+      "id": "host",
+      "title": "Host credit",
+      "safe": {
+        "display": "open",
+        "finish": "A star appears by your name on the hosted card."
+      }
+    }
+  ],
+  "context": {
+    "axes": {
+      "role": {
+        "key": "history:role",
+        "label": "Role in that clear",
+        "values": ["lead", "guest"],
+        "labels": {
+          "lead": "Host",
+          "guest": "Guest"
+        }
+      }
+    }
+  },
+  "rules": [
+    {
+      "target": "host",
+      "context": {
+        "role": "lead"
+      },
+      "reason": "A shared clear hosted by this player earns host credit.",
+      "from": ["pair"]
+    }
+  ],
+  "runLabels": {
+    "profile": "Account record"
+  }
+}

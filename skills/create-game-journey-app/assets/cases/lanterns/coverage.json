@@ -1,0 +1,18 @@
+{
+  "scope": "One physical card, two independent lamp stamps and one order-dependent star.",
+  "basis": {
+    "paper": "Two printed lamp outlines and the paper setup square. The optional fold is on the scorecard."
+  },
+  "roster": {
+    "source": "paper",
+    "steps": ["layout", "灯:二", "award:shell"],
+    "awards": ["star"],
+    "credits": {
+      "world": ["灯:二", "award:shell"]
+    }
+  },
+  "world": {
+    "world": 2
+  },
+  "noFamilies": "The marks are individual move outcomes with no inventory."
+}

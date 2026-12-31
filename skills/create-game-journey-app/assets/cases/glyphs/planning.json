@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "scope": "Two independent lights on one training card.",
+  "components": [],
+  "clocks": [],
+  "decisions": [],
+  "omitted": {
+    "components": "No configurable rules.",
+    "clocks": "No duration goal or deadline.",
+    "decisions": "No routes to choose between."
+  },
+  "walkthroughs": [
+    {
+      "name": "Light both lamps",
+      "goal": "everything",
+      "checkpoints": [
+        {
+          "next": "press",
+          "count": [
+            0,
+            2
+          ],
+          "unknown": [
+            "press",
+            "lamp"
+          ],
+          "finished": false
+        },
+        {
+          "play": "press",
+          "count": [
+            1,
+            2
+          ],
+          "known": [
+            "press"
+          ],
+          "unknown": [
+            "lamp"
+          ],
+          "next": "lamp",
+          "review": false,
+          "finished": false,
+          "warnings": {}
+        },
+        {
+          "play": "lamp",
+          "count": [
+            2,
+            2
+          ],
+          "known": [
+            "press",
+            "lamp"
+          ],
+          "next": null,
+          "review": false,
+          "finished": true,
+          "warnings": {}
+        },
+        {
+          "set": {
+            "lamp": "todo"
+          },
+          "count": [
+            1,
+            2
+          ],
+          "known": [
+            "press"
+          ],
+          "unknown": [
+            "lamp"
+          ],
+          "next": "lamp",
+          "review": false,
+          "finished": false,
+          "warnings": {}
+        },
+        {
+          "set": {
+            "lamp": "done"
+          },
+          "count": [
+            2,
+            2
+          ],
+          "known": [
+            "press",
+            "lamp"
+          ],
+          "next": null,
+          "review": false,
+          "finished": true,
+          "warnings": {}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2105 @@
+{
+  "version": 1,
+  "scope": "Kestrel at Dusk. Original rule card 1, one shared dispatch sheet. The weather card is re-read at the point of dispatch.",
+  "components": [
+    {
+      "id": "dispatchWeather",
+      "basis": "The Clear card allows both methods. Gale suspends the kite and lengthens the tug turn.",
+      "axes": {
+        "wind": [
+          "clear",
+          "gale"
+        ]
+      },
+      "audit": {
+        "wind": {
+          "note": "Only current access and duration vary. The historical dispatch method and the recorded seal survive a change of weather.",
+          "varies": [
+            "access",
+            "routing",
+            "presentation",
+            "timing"
+          ],
+          "fixed": [
+            "identity",
+            "goals",
+            "risks",
+            "evidence",
+            "presence",
+            "mechanics"
+          ],
+          "outside": [
+            "sources",
+            "resources"
+          ]
+        }
+      },
+      "outputs": {
+        "kiteStop": [
+          "access",
+          "routing",
+          "presentation"
+        ],
+        "tugMinutes": [
+          "timing"
+        ]
+      },
+      "cases": [
+        {
+          "at": {
+            "wind": "clear"
+          },
+          "expect": {
+            "kiteStop": null,
+            "tugMinutes": 5
+          }
+        },
+        {
+          "at": {
+            "wind": "gale"
+          },
+          "expect": {
+            "kiteStop": "Gale blocks the kite. Use the tug.",
+            "tugMinutes": 8
+          }
+        }
+      ]
+    }
+  ],
+  "clocks": [
+    {
+      "id": "turn",
+      "unit": "minutes",
+      "start": "Take the first token or slip for the current move.",
+      "end": "Confirm the public mark.",
+      "included": "Clean sequential turns in the current weather. The common dispatch stamp is included in the method turn.",
+      "excluded": "Failed inputs, repeat calls and changing future weather.",
+      "basis": "Printed minutes on card 1. Clear by kite takes 9 minutes. A Clear tug takes 12. Gale adds 3 to the tug. Add 2 for the envelope.",
+      "validation": "Test all three legal routes and the two-minute optional detour. Changing weather preserves every receipt."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "method",
+      "options": [
+        "tug",
+        "kite"
+      ],
+      "criteria": {
+        "time": [
+          2,
+          8,
+          "min"
+        ]
+      },
+      "clock": "turn",
+      "applies": "After sealing, read weather before moving a token.",
+      "consequence": "Any dispatch closes the envelope and uses one exclusive method.",
+      "recovery": "Correct a mistaken report independently. A new method after real dispatch requires a new deal.",
+      "evidence": "Choosing a method is only a plan. A token in the box evidences the method."
+    }
+  ],
+  "walkthroughs": [
+    {
+      "name": "Clear public rescue by kite, no envelope",
+      "goal": "rescue",
+      "checkpoints": [
+        {
+          "next": "signal",
+          "count": [
+            0,
+            5
+          ],
+          "finished": false,
+          "unknown": [
+            "dispatch",
+            "kite",
+            "tug",
+            "envelope",
+            "seal",
+            "winch",
+            "signal",
+            "roll"
+          ]
+        },
+        {
+          "play": "signal",
+          "next": "winch",
+          "count": [
+            1,
+            5
+          ],
+          "unknown": [
+            "seal",
+            "winch"
+          ],
+          "review": false
+        },
+        {
+          "play": "winch",
+          "next": "seal",
+          "count": [
+            2,
+            5
+          ],
+          "unknown": [
+            "seal"
+          ]
+        },
+        {
+          "set": {
+            "ctx-wind": "clear"
+          },
+          "next": "seal",
+          "count": [
+            2,
+            5
+          ],
+          "minutes": {
+            "signal": 2,
+            "winch": 3,
+            "seal": 1,
+            "envelope": 2,
+            "kite": 2,
+            "tug": 5,
+            "dispatch": null,
+            "roll": 1
+          }
+        },
+        {
+          "play": "seal",
+          "next": null,
+          "decision": "method",
+          "count": [
+            3,
+            5
+          ],
+          "unknown": [
+            "dispatch",
+            "roll",
+            "envelope"
+          ]
+        },
+        {
+          "set": {
+            "ctx-plan:method": "kite"
+          },
+          "next": "kite",
+          "count": [
+            3,
+            5
+          ],
+          "avoid": [
+            "tug"
+          ],
+          "unknown": [
+            "kite",
+            "dispatch"
+          ],
+          "review": false
+        },
+        {
+          "set": {
+            "kite": "done"
+          },
+          "next": "roll",
+          "known": [
+            "dispatch",
+            "kite"
+          ],
+          "unknown": [
+            "tug",
+            "envelope"
+          ],
+          "count": [
+            4,
+            5
+          ],
+          "gained": [
+            "dispatch"
+          ],
+          "warnings": {
+            "closing": [
+              "envelope"
+            ]
+          },
+          "review": true
+        },
+        {
+          "play": "roll",
+          "next": null,
+          "count": [
+            5,
+            5
+          ],
+          "finished": true
+        },
+        {
+          "set": {
+            "ctx-wind": "gale"
+          },
+          "next": null,
+          "count": [
+            5,
+            5
+          ],
+          "finished": true,
+          "known": [
+            "kite",
+            "roll"
+          ],
+          "unknown": [
+            "tug"
+          ],
+          "minutes": {
+            "tug": 8
+          }
+        },
+        {
+          "set": {
+            "roll": "todo"
+          },
+          "next": "roll",
+          "count": [
+            4,
+            5
+          ],
+          "finished": false,
+          "known": [
+            "kite",
+            "dispatch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Complete the pad after a Winch-first start",
+      "goal": "everything",
+      "checkpoints": [
+        {
+          "next": "signal",
+          "count": [
+            0,
+            7
+          ],
+          "finished": false
+        },
+        {
+          "set": {
+            "winch": "done"
+          },
+          "next": "signal",
+          "count": [
+            1,
+            7
+          ],
+          "unknown": [
+            "signal",
+            "seal"
+          ]
+        },
+        {
+          "play": "signal",
+          "next": "seal",
+          "count": [
+            2,
+            7
+          ]
+        },
+        {
+          "play": "seal",
+          "next": "envelope",
+          "count": [
+            3,
+            7
+          ]
+        },
+        {
+          "play": "envelope",
+          "count": [
+            4,
+            7
+          ],
+          "unknown": [
+            "dispatch",
+            "kite",
+            "tug",
+            "roll"
+          ]
+        },
+        {
+          "set": {
+            "ctx-wind": "gale",
+            "ctx-plan:method": "tug"
+          },
+          "next": "tug",
+          "count": [
+            4,
+            7
+          ],
+          "avoid": [
+            "kite"
+          ],
+          "unknown": [
+            "dispatch",
+            "kite",
+            "tug"
+          ]
+        },
+        {
+          "set": {
+            "tug": "done"
+          },
+          "count": [
+            6,
+            7
+          ],
+          "next": "roll",
+          "gained": [
+            "dispatch"
+          ],
+          "warnings": {}
+        },
+        {
+          "set": {
+            "kite": "done"
+          },
+          "count": [
+            6,
+            7
+          ],
+          "next": "roll",
+          "blocked": true,
+          "known": [
+            "tug"
+          ],
+          "unknown": [
+            "kite"
+          ]
+        },
+        {
+          "play": "roll",
+          "count": [
+            7,
+            7
+          ],
+          "next": null,
+          "finished": true
+        },
+        {
+          "set": {
+            "roll": "todo"
+          },
+          "count": [
+            6,
+            7
+          ],
+          "next": "roll",
+          "finished": false
+        }
+      ]
+    },
+    {
+      "name": "Roll reported first, no evidence of method",
+      "goal": "rescue",
+      "checkpoints": [
+        {
+          "count": [
+            0,
+            5
+          ],
+          "next": "signal"
+        },
+        {
+          "set": {
+            "roll": "done"
+          },
+          "count": [
+            5,
+            5
+          ],
+          "finished": true,
+          "next": null,
+          "gained": [
+            "seal",
+            "winch",
+            "signal",
+            "dispatch"
+          ],
+          "unknown": [
+            "kite",
+            "tug",
+            "envelope"
+          ],
+          "warnings": {
+            "closing": [
+              "envelope"
+            ]
+          }
+        },
+        {
+          "set": {
+            "envelope": "done"
+          },
+          "known": [
+            "roll",
+            "envelope"
+          ],
+          "next": null,
+          "review": false
+        },
+        {
+          "set": {
+            "winch": "done",
+            "seal": "done"
+          },
+          "next": null,
+          "gained": [],
+          "review": false
+        },
+        {
+          "set": {
+            "seal": "todo",
+            "envelope": "todo"
+          },
+          "next": null,
+          "known": [
+            "seal",
+            "signal",
+            "winch",
+            "dispatch",
+            "roll"
+          ],
+          "unknown": [
+            "envelope"
+          ],
+          "lost": []
+        },
+        {
+          "set": {
+            "roll": "todo"
+          },
+          "count": [
+            1,
+            5
+          ],
+          "finished": false,
+          "next": "signal",
+          "known": [
+            "winch"
+          ],
+          "lost": [
+            "seal",
+            "signal",
+            "dispatch"
+          ],
+          "unknown": [
+            "seal",
+            "signal",
+            "dispatch",
+            "kite",
+            "tug",
+            "roll",
+            "envelope"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "A saved plan cannot overrule a new weather card",
+      "goal": "rescue",
+      "checkpoints": [
+        {
+          "count": [
+            0,
+            5
+          ],
+          "next": "signal"
+        },
+        {
+          "set": {
+            "seal": "done"
+          },
+          "count": [
+            3,
+            5
+          ],
+          "gained": [
+            "signal",
+            "winch"
+          ],
+          "avoid": [
+            "kite"
+          ],
+          "unknown": [
+            "kite",
+            "tug",
+            "dispatch"
+          ]
+        },
+        {
+          "set": {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "kite"
+          },
+          "next": "kite",
+          "count": [
+            3,
+            5
+          ]
+        },
+        {
+          "set": {
+            "ctx-wind": "gale"
+          },
+          "avoid": [
+            "kite"
+          ],
+          "count": [
+            3,
+            5
+          ],
+          "unknown": [
+            "kite",
+            "tug",
+            "dispatch",
+            "roll"
+          ]
+        },
+        {
+          "set": {
+            "ctx-plan:method": "tug"
+          },
+          "next": "tug",
+          "avoid": [
+            "kite"
+          ],
+          "count": [
+            3,
+            5
+          ]
+        },
+        {
+          "set": {
+            "tug": "done"
+          },
+          "next": "roll",
+          "count": [
+            4,
+            5
+          ],
+          "gained": [
+            "dispatch"
+          ],
+          "unknown": [
+            "envelope",
+            "kite"
+          ],
+          "warnings": {
+            "closing": [
+              "envelope"
+            ]
+          }
+        },
+        {
+          "set": {
+            "tug": "todo"
+          },
+          "next": "tug",
+          "count": [
+            3,
+            5
+          ],
+          "lost": [
+            "dispatch"
+          ],
+          "unknown": [
+            "dispatch",
+            "envelope",
+            "kite",
+            "tug"
+          ]
+        },
+        {
+          "set": {
+            "winch": "done"
+          },
+          "count": [
+            3,
+            5
+          ],
+          "gained": [],
+          "review": false
+        },
+        {
+          "set": {
+            "seal": "todo"
+          },
+          "count": [
+            1,
+            5
+          ],
+          "next": "signal",
+          "lost": [
+            "signal"
+          ],
+          "known": [
+            "winch"
+          ],
+          "unknown": [
+            "signal",
+            "seal"
+          ]
+        }
+      ]
+    }
+  ],
+  "strategies": [
+    {
+      "name": "Current Gale, incoming report of an earlier dispatch",
+      "basis": "Different players can have moved either method token earlier. The stamp discloses neither method nor the optional turn. Both crews can call the roll now.",
+      "goal": "rescue",
+      "start": [
+        "tugOnly",
+        "tugExtra",
+        "kiteOnly",
+        "kiteExtra"
+      ],
+      "states": {
+        "tugOnly": {
+          "see": "stamp",
+          "moves": {
+            "roll": [
+              "tugOnlyHome"
+            ]
+          },
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "tug",
+            "dispatch"
+          ]
+        },
+        "tugOnlyHome": {
+          "see": "finished",
+          "won": true,
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "tug",
+            "dispatch",
+            "roll"
+          ]
+        },
+        "tugExtra": {
+          "see": "stamp",
+          "moves": {
+            "roll": [
+              "tugExtraHome"
+            ]
+          },
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "tug",
+            "dispatch",
+            "envelope"
+          ]
+        },
+        "tugExtraHome": {
+          "see": "finished",
+          "won": true,
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "tug",
+            "dispatch",
+            "envelope",
+            "roll"
+          ]
+        },
+        "kiteOnly": {
+          "see": "stamp",
+          "moves": {
+            "roll": [
+              "kiteOnlyHome"
+            ]
+          },
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "kite",
+            "dispatch"
+          ]
+        },
+        "kiteOnlyHome": {
+          "see": "finished",
+          "won": true,
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "kite",
+            "dispatch",
+            "roll"
+          ]
+        },
+        "kiteExtra": {
+          "see": "stamp",
+          "moves": {
+            "roll": [
+              "kiteExtraHome"
+            ]
+          },
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "kite",
+            "dispatch",
+            "envelope"
+          ]
+        },
+        "kiteExtraHome": {
+          "see": "finished",
+          "won": true,
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "kite",
+            "dispatch",
+            "envelope",
+            "roll"
+          ]
+        }
+      },
+      "expected": 1,
+      "shortest": true,
+      "views": {
+        "stamp": [
+          {
+            "ctx-wind": "gale",
+            "dispatch": "done"
+          }
+        ],
+        "finished": [
+          {
+            "ctx-wind": "gale",
+            "dispatch": "done"
+          },
+          {
+            "roll": "done"
+          }
+        ]
+      },
+      "projection": {
+        "facts": [
+          "signal",
+          "winch",
+          "seal",
+          "envelope",
+          "kite",
+          "tug",
+          "dispatch",
+          "roll"
+        ],
+        "creditSets": [
+          [
+            "kite",
+            "tug"
+          ],
+          [
+            "signal",
+            "winch",
+            "seal",
+            "dispatch",
+            "roll"
+          ]
+        ]
+      },
+      "budget": {
+        "unit": "minutes",
+        "limit": 1,
+        "optimal": true,
+        "perMove": 1,
+        "basis": "One public roll takes one minute. A method was already used."
+      }
+    },
+    {
+      "name": "clear weather, planned kite",
+      "basis": "Weather remains stable during this rehearsal. Both receipt orders and both printed choices where legal. Spare turn outside this rescue-only route.",
+      "goal": "rescue",
+      "start": [
+        "desk"
+      ],
+      "expected": 5,
+      "shortest": true,
+      "projection": {
+        "facts": [
+          "signal",
+          "winch",
+          "seal",
+          "envelope",
+          "kite",
+          "tug",
+          "dispatch",
+          "roll"
+        ],
+        "creditSets": [
+          [
+            "kite",
+            "tug"
+          ],
+          [
+            "signal",
+            "winch",
+            "seal",
+            "dispatch",
+            "roll"
+          ]
+        ]
+      },
+      "states": {
+        "desk": {
+          "see": "desk",
+          "real": [],
+          "moves": {
+            "signal": [
+              "desk-signal"
+            ],
+            "winch": [
+              "desk-winch"
+            ]
+          }
+        },
+        "desk-signal": {
+          "see": "desk-signal",
+          "real": [
+            "signal"
+          ],
+          "moves": {
+            "winch": [
+              "desk-signal-winch"
+            ]
+          }
+        },
+        "desk-signal-winch": {
+          "see": "desk-signal-winch",
+          "real": [
+            "signal",
+            "winch"
+          ],
+          "moves": {
+            "seal": [
+              "desk-signal-winch-seal"
+            ]
+          }
+        },
+        "desk-signal-winch-seal": {
+          "see": "desk-signal-winch-seal",
+          "real": [
+            "signal",
+            "winch",
+            "seal"
+          ],
+          "moves": {
+            "tug": [
+              "desk-signal-winch-seal-tug"
+            ],
+            "kite": [
+              "desk-signal-winch-seal-kite"
+            ]
+          }
+        },
+        "desk-signal-winch-seal-tug": {
+          "see": "desk-signal-winch-seal-tug",
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "tug",
+            "dispatch"
+          ],
+          "moves": {
+            "roll": [
+              "desk-signal-winch-seal-tug-roll"
+            ]
+          }
+        },
+        "desk-signal-winch-seal-tug-roll": {
+          "see": "desk-signal-winch-seal-tug-roll",
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "tug",
+            "roll",
+            "dispatch"
+          ],
+          "won": true
+        },
+        "desk-signal-winch-seal-kite": {
+          "see": "desk-signal-winch-seal-kite",
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "kite",
+            "dispatch"
+          ],
+          "moves": {
+            "roll": [
+              "desk-signal-winch-seal-kite-roll"
+            ]
+          }
+        },
+        "desk-signal-winch-seal-kite-roll": {
+          "see": "desk-signal-winch-seal-kite-roll",
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "kite",
+            "roll",
+            "dispatch"
+          ],
+          "won": true
+        },
+        "desk-winch": {
+          "see": "desk-winch",
+          "real": [
+            "winch"
+          ],
+          "moves": {
+            "signal": [
+              "desk-winch-signal"
+            ]
+          }
+        },
+        "desk-winch-signal": {
+          "see": "desk-winch-signal",
+          "real": [
+            "winch",
+            "signal"
+          ],
+          "moves": {
+            "seal": [
+              "desk-winch-signal-seal"
+            ]
+          }
+        },
+        "desk-winch-signal-seal": {
+          "see": "desk-winch-signal-seal",
+          "real": [
+            "winch",
+            "signal",
+            "seal"
+          ],
+          "moves": {
+            "tug": [
+              "desk-winch-signal-seal-tug"
+            ],
+            "kite": [
+              "desk-winch-signal-seal-kite"
+            ]
+          }
+        },
+        "desk-winch-signal-seal-tug": {
+          "see": "desk-winch-signal-seal-tug",
+          "real": [
+            "winch",
+            "signal",
+            "seal",
+            "tug",
+            "dispatch"
+          ],
+          "moves": {
+            "roll": [
+              "desk-winch-signal-seal-tug-roll"
+            ]
+          }
+        },
+        "desk-winch-signal-seal-tug-roll": {
+          "see": "desk-winch-signal-seal-tug-roll",
+          "real": [
+            "winch",
+            "signal",
+            "seal",
+            "tug",
+            "roll",
+            "dispatch"
+          ],
+          "won": true
+        },
+        "desk-winch-signal-seal-kite": {
+          "see": "desk-winch-signal-seal-kite",
+          "real": [
+            "winch",
+            "signal",
+            "seal",
+            "kite",
+            "dispatch"
+          ],
+          "moves": {
+            "roll": [
+              "desk-winch-signal-seal-kite-roll"
+            ]
+          }
+        },
+        "desk-winch-signal-seal-kite-roll": {
+          "see": "desk-winch-signal-seal-kite-roll",
+          "real": [
+            "winch",
+            "signal",
+            "seal",
+            "kite",
+            "roll",
+            "dispatch"
+          ],
+          "won": true
+        }
+      },
+      "views": {
+        "desk": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "kite"
+          }
+        ],
+        "desk-signal": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "kite"
+          },
+          {
+            "signal": "done"
+          }
+        ],
+        "desk-signal-winch": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "kite"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "winch": "done"
+          }
+        ],
+        "desk-signal-winch-seal": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "kite"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "seal": "done"
+          }
+        ],
+        "desk-signal-winch-seal-kite": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "kite"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "seal": "done"
+          },
+          {
+            "kite": "done"
+          }
+        ],
+        "desk-signal-winch-seal-kite-roll": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "kite"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "seal": "done"
+          },
+          {
+            "kite": "done"
+          },
+          {
+            "roll": "done"
+          }
+        ],
+        "desk-winch": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "kite"
+          },
+          {
+            "winch": "done"
+          }
+        ],
+        "desk-winch-signal": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "kite"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "signal": "done"
+          }
+        ],
+        "desk-winch-signal-seal": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "kite"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "seal": "done"
+          }
+        ],
+        "desk-winch-signal-seal-kite": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "kite"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "seal": "done"
+          },
+          {
+            "kite": "done"
+          }
+        ],
+        "desk-winch-signal-seal-kite-roll": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "kite"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "seal": "done"
+          },
+          {
+            "kite": "done"
+          },
+          {
+            "roll": "done"
+          }
+        ]
+      },
+      "budgets": [
+        {
+          "unit": "minutes",
+          "basis": "Clean turns in sequence, no extra dispatch stamp turn.",
+          "limit": 9,
+          "optimal": true,
+          "charges": {
+            "desk": {
+              "signal": 2,
+              "winch": 3
+            },
+            "desk-signal": {
+              "winch": 3
+            },
+            "desk-signal-winch": {
+              "seal": 1
+            },
+            "desk-signal-winch-seal": {
+              "tug": 5,
+              "kite": 2
+            },
+            "desk-signal-winch-seal-tug": {
+              "roll": 1
+            },
+            "desk-signal-winch-seal-kite": {
+              "roll": 1
+            },
+            "desk-winch": {
+              "signal": 2
+            },
+            "desk-winch-signal": {
+              "seal": 1
+            },
+            "desk-winch-signal-seal": {
+              "tug": 5,
+              "kite": 2
+            },
+            "desk-winch-signal-seal-tug": {
+              "roll": 1
+            },
+            "desk-winch-signal-seal-kite": {
+              "roll": 1
+            }
+          }
+        },
+        {
+          "unit": "moves",
+          "basis": "Two slips, repeat-back, one method and roll.",
+          "limit": 5,
+          "optimal": true,
+          "perMove": 1
+        }
+      ]
+    },
+    {
+      "name": "clear weather, planned tug",
+      "basis": "Weather remains stable during this rehearsal. Both receipt orders and both printed choices where legal. Spare turn outside this rescue-only route.",
+      "goal": "rescue",
+      "start": [
+        "desk"
+      ],
+      "expected": 5,
+      "shortest": true,
+      "projection": {
+        "facts": [
+          "signal",
+          "winch",
+          "seal",
+          "envelope",
+          "kite",
+          "tug",
+          "dispatch",
+          "roll"
+        ],
+        "creditSets": [
+          [
+            "kite",
+            "tug"
+          ],
+          [
+            "signal",
+            "winch",
+            "seal",
+            "dispatch",
+            "roll"
+          ]
+        ]
+      },
+      "states": {
+        "desk": {
+          "see": "desk",
+          "real": [],
+          "moves": {
+            "signal": [
+              "desk-signal"
+            ],
+            "winch": [
+              "desk-winch"
+            ]
+          }
+        },
+        "desk-signal": {
+          "see": "desk-signal",
+          "real": [
+            "signal"
+          ],
+          "moves": {
+            "winch": [
+              "desk-signal-winch"
+            ]
+          }
+        },
+        "desk-signal-winch": {
+          "see": "desk-signal-winch",
+          "real": [
+            "signal",
+            "winch"
+          ],
+          "moves": {
+            "seal": [
+              "desk-signal-winch-seal"
+            ]
+          }
+        },
+        "desk-signal-winch-seal": {
+          "see": "desk-signal-winch-seal",
+          "real": [
+            "signal",
+            "winch",
+            "seal"
+          ],
+          "moves": {
+            "tug": [
+              "desk-signal-winch-seal-tug"
+            ],
+            "kite": [
+              "desk-signal-winch-seal-kite"
+            ]
+          }
+        },
+        "desk-signal-winch-seal-tug": {
+          "see": "desk-signal-winch-seal-tug",
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "tug",
+            "dispatch"
+          ],
+          "moves": {
+            "roll": [
+              "desk-signal-winch-seal-tug-roll"
+            ]
+          }
+        },
+        "desk-signal-winch-seal-tug-roll": {
+          "see": "desk-signal-winch-seal-tug-roll",
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "tug",
+            "roll",
+            "dispatch"
+          ],
+          "won": true
+        },
+        "desk-signal-winch-seal-kite": {
+          "see": "desk-signal-winch-seal-kite",
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "kite",
+            "dispatch"
+          ],
+          "moves": {
+            "roll": [
+              "desk-signal-winch-seal-kite-roll"
+            ]
+          }
+        },
+        "desk-signal-winch-seal-kite-roll": {
+          "see": "desk-signal-winch-seal-kite-roll",
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "kite",
+            "roll",
+            "dispatch"
+          ],
+          "won": true
+        },
+        "desk-winch": {
+          "see": "desk-winch",
+          "real": [
+            "winch"
+          ],
+          "moves": {
+            "signal": [
+              "desk-winch-signal"
+            ]
+          }
+        },
+        "desk-winch-signal": {
+          "see": "desk-winch-signal",
+          "real": [
+            "winch",
+            "signal"
+          ],
+          "moves": {
+            "seal": [
+              "desk-winch-signal-seal"
+            ]
+          }
+        },
+        "desk-winch-signal-seal": {
+          "see": "desk-winch-signal-seal",
+          "real": [
+            "winch",
+            "signal",
+            "seal"
+          ],
+          "moves": {
+            "tug": [
+              "desk-winch-signal-seal-tug"
+            ],
+            "kite": [
+              "desk-winch-signal-seal-kite"
+            ]
+          }
+        },
+        "desk-winch-signal-seal-tug": {
+          "see": "desk-winch-signal-seal-tug",
+          "real": [
+            "winch",
+            "signal",
+            "seal",
+            "tug",
+            "dispatch"
+          ],
+          "moves": {
+            "roll": [
+              "desk-winch-signal-seal-tug-roll"
+            ]
+          }
+        },
+        "desk-winch-signal-seal-tug-roll": {
+          "see": "desk-winch-signal-seal-tug-roll",
+          "real": [
+            "winch",
+            "signal",
+            "seal",
+            "tug",
+            "roll",
+            "dispatch"
+          ],
+          "won": true
+        },
+        "desk-winch-signal-seal-kite": {
+          "see": "desk-winch-signal-seal-kite",
+          "real": [
+            "winch",
+            "signal",
+            "seal",
+            "kite",
+            "dispatch"
+          ],
+          "moves": {
+            "roll": [
+              "desk-winch-signal-seal-kite-roll"
+            ]
+          }
+        },
+        "desk-winch-signal-seal-kite-roll": {
+          "see": "desk-winch-signal-seal-kite-roll",
+          "real": [
+            "winch",
+            "signal",
+            "seal",
+            "kite",
+            "roll",
+            "dispatch"
+          ],
+          "won": true
+        }
+      },
+      "views": {
+        "desk": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "tug"
+          }
+        ],
+        "desk-signal": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "signal": "done"
+          }
+        ],
+        "desk-signal-winch": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "winch": "done"
+          }
+        ],
+        "desk-signal-winch-seal": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "seal": "done"
+          }
+        ],
+        "desk-signal-winch-seal-tug": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "seal": "done"
+          },
+          {
+            "tug": "done"
+          }
+        ],
+        "desk-signal-winch-seal-tug-roll": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "seal": "done"
+          },
+          {
+            "tug": "done"
+          },
+          {
+            "roll": "done"
+          }
+        ],
+        "desk-winch": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "winch": "done"
+          }
+        ],
+        "desk-winch-signal": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "signal": "done"
+          }
+        ],
+        "desk-winch-signal-seal": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "seal": "done"
+          }
+        ],
+        "desk-winch-signal-seal-tug": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "seal": "done"
+          },
+          {
+            "tug": "done"
+          }
+        ],
+        "desk-winch-signal-seal-tug-roll": [
+          {
+            "ctx-wind": "clear",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "seal": "done"
+          },
+          {
+            "tug": "done"
+          },
+          {
+            "roll": "done"
+          }
+        ]
+      },
+      "budgets": [
+        {
+          "unit": "minutes",
+          "basis": "Clean turns in sequence, no extra dispatch stamp turn.",
+          "limit": 12,
+          "optimal": false,
+          "charges": {
+            "desk": {
+              "signal": 2,
+              "winch": 3
+            },
+            "desk-signal": {
+              "winch": 3
+            },
+            "desk-signal-winch": {
+              "seal": 1
+            },
+            "desk-signal-winch-seal": {
+              "tug": 5,
+              "kite": 2
+            },
+            "desk-signal-winch-seal-tug": {
+              "roll": 1
+            },
+            "desk-signal-winch-seal-kite": {
+              "roll": 1
+            },
+            "desk-winch": {
+              "signal": 2
+            },
+            "desk-winch-signal": {
+              "seal": 1
+            },
+            "desk-winch-signal-seal": {
+              "tug": 5,
+              "kite": 2
+            },
+            "desk-winch-signal-seal-tug": {
+              "roll": 1
+            },
+            "desk-winch-signal-seal-kite": {
+              "roll": 1
+            }
+          }
+        },
+        {
+          "unit": "moves",
+          "basis": "Two slips, repeat-back, one method and roll.",
+          "limit": 5,
+          "optimal": true,
+          "perMove": 1
+        }
+      ]
+    },
+    {
+      "name": "gale weather, planned tug",
+      "basis": "Weather remains stable during this rehearsal. Both receipt orders and both printed choices where legal. Spare turn outside this rescue-only route.",
+      "goal": "rescue",
+      "start": [
+        "desk"
+      ],
+      "expected": 5,
+      "shortest": true,
+      "projection": {
+        "facts": [
+          "signal",
+          "winch",
+          "seal",
+          "envelope",
+          "kite",
+          "tug",
+          "dispatch",
+          "roll"
+        ],
+        "creditSets": [
+          [
+            "kite",
+            "tug"
+          ],
+          [
+            "signal",
+            "winch",
+            "seal",
+            "dispatch",
+            "roll"
+          ]
+        ]
+      },
+      "states": {
+        "desk": {
+          "see": "desk",
+          "real": [],
+          "moves": {
+            "signal": [
+              "desk-signal"
+            ],
+            "winch": [
+              "desk-winch"
+            ]
+          }
+        },
+        "desk-signal": {
+          "see": "desk-signal",
+          "real": [
+            "signal"
+          ],
+          "moves": {
+            "winch": [
+              "desk-signal-winch"
+            ]
+          }
+        },
+        "desk-signal-winch": {
+          "see": "desk-signal-winch",
+          "real": [
+            "signal",
+            "winch"
+          ],
+          "moves": {
+            "seal": [
+              "desk-signal-winch-seal"
+            ]
+          }
+        },
+        "desk-signal-winch-seal": {
+          "see": "desk-signal-winch-seal",
+          "real": [
+            "signal",
+            "winch",
+            "seal"
+          ],
+          "moves": {
+            "tug": [
+              "desk-signal-winch-seal-tug"
+            ]
+          }
+        },
+        "desk-signal-winch-seal-tug": {
+          "see": "desk-signal-winch-seal-tug",
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "tug",
+            "dispatch"
+          ],
+          "moves": {
+            "roll": [
+              "desk-signal-winch-seal-tug-roll"
+            ]
+          }
+        },
+        "desk-signal-winch-seal-tug-roll": {
+          "see": "desk-signal-winch-seal-tug-roll",
+          "real": [
+            "signal",
+            "winch",
+            "seal",
+            "tug",
+            "roll",
+            "dispatch"
+          ],
+          "won": true
+        },
+        "desk-winch": {
+          "see": "desk-winch",
+          "real": [
+            "winch"
+          ],
+          "moves": {
+            "signal": [
+              "desk-winch-signal"
+            ]
+          }
+        },
+        "desk-winch-signal": {
+          "see": "desk-winch-signal",
+          "real": [
+            "winch",
+            "signal"
+          ],
+          "moves": {
+            "seal": [
+              "desk-winch-signal-seal"
+            ]
+          }
+        },
+        "desk-winch-signal-seal": {
+          "see": "desk-winch-signal-seal",
+          "real": [
+            "winch",
+            "signal",
+            "seal"
+          ],
+          "moves": {
+            "tug": [
+              "desk-winch-signal-seal-tug"
+            ]
+          }
+        },
+        "desk-winch-signal-seal-tug": {
+          "see": "desk-winch-signal-seal-tug",
+          "real": [
+            "winch",
+            "signal",
+            "seal",
+            "tug",
+            "dispatch"
+          ],
+          "moves": {
+            "roll": [
+              "desk-winch-signal-seal-tug-roll"
+            ]
+          }
+        },
+        "desk-winch-signal-seal-tug-roll": {
+          "see": "desk-winch-signal-seal-tug-roll",
+          "real": [
+            "winch",
+            "signal",
+            "seal",
+            "tug",
+            "roll",
+            "dispatch"
+          ],
+          "won": true
+        }
+      },
+      "views": {
+        "desk": [
+          {
+            "ctx-wind": "gale",
+            "ctx-plan:method": "tug"
+          }
+        ],
+        "desk-signal": [
+          {
+            "ctx-wind": "gale",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "signal": "done"
+          }
+        ],
+        "desk-signal-winch": [
+          {
+            "ctx-wind": "gale",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "winch": "done"
+          }
+        ],
+        "desk-signal-winch-seal": [
+          {
+            "ctx-wind": "gale",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "seal": "done"
+          }
+        ],
+        "desk-signal-winch-seal-tug": [
+          {
+            "ctx-wind": "gale",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "seal": "done"
+          },
+          {
+            "tug": "done"
+          }
+        ],
+        "desk-signal-winch-seal-tug-roll": [
+          {
+            "ctx-wind": "gale",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "seal": "done"
+          },
+          {
+            "tug": "done"
+          },
+          {
+            "roll": "done"
+          }
+        ],
+        "desk-winch": [
+          {
+            "ctx-wind": "gale",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "winch": "done"
+          }
+        ],
+        "desk-winch-signal": [
+          {
+            "ctx-wind": "gale",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "signal": "done"
+          }
+        ],
+        "desk-winch-signal-seal": [
+          {
+            "ctx-wind": "gale",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "seal": "done"
+          }
+        ],
+        "desk-winch-signal-seal-tug": [
+          {
+            "ctx-wind": "gale",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "seal": "done"
+          },
+          {
+            "tug": "done"
+          }
+        ],
+        "desk-winch-signal-seal-tug-roll": [
+          {
+            "ctx-wind": "gale",
+            "ctx-plan:method": "tug"
+          },
+          {
+            "winch": "done"
+          },
+          {
+            "signal": "done"
+          },
+          {
+            "seal": "done"
+          },
+          {
+            "tug": "done"
+          },
+          {
+            "roll": "done"
+          }
+        ]
+      },
+      "budgets": [
+        {
+          "unit": "minutes",
+          "basis": "Clean turns in sequence, no extra dispatch stamp turn.",
+          "limit": 15,
+          "optimal": true,
+          "charges": {
+            "desk": {
+              "signal": 2,
+              "winch": 3
+            },
+            "desk-signal": {
+              "winch": 3
+            },
+            "desk-signal-winch": {
+              "seal": 1
+            },
+            "desk-signal-winch-seal": {
+              "tug": 8
+            },
+            "desk-signal-winch-seal-tug": {
+              "roll": 1
+            },
+            "desk-winch": {
+              "signal": 2
+            },
+            "desk-winch-signal": {
+              "seal": 1
+            },
+            "desk-winch-signal-seal": {
+              "tug": 8
+            },
+            "desk-winch-signal-seal-tug": {
+              "roll": 1
+            }
+          }
+        },
+        {
+          "unit": "moves",
+          "basis": "Two slips, repeat-back, one method and roll.",
+          "limit": 5,
+          "optimal": true,
+          "perMove": 1
+        }
+      ]
+    }
+  ]
+}

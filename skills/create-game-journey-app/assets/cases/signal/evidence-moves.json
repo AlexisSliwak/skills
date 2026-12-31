@@ -1,0 +1,82 @@
+{
+  "facts": ["fuse", "bell", "lamp", "latch"],
+  "rules": [{"from":["lamp"],"target": "fuse"}],
+  "cases": [
+    {"checked":[],"result":[],"locked":[],"unknown":["fuse", "bell", "lamp", "latch"]},
+    {"checked":["fuse"],"result":["fuse"],"locked":[],"unknown":["bell", "lamp", "latch"]},
+    {"checked":["bell"],"result":["bell"],"locked":[],"unknown":["fuse", "lamp", "latch"]},
+    {
+      "checked": ["fuse", "bell"],
+      "result": ["fuse", "bell"],
+      "locked": [],
+      "unknown": ["lamp", "latch"]
+    },
+    {
+      "checked": ["lamp"],
+      "result": ["fuse", "lamp"],
+      "locked": ["fuse"],
+      "unknown": ["bell", "latch"]
+    },
+    {
+      "checked": ["fuse", "lamp"],
+      "result": ["fuse", "lamp"],
+      "locked": ["fuse"],
+      "unknown": ["bell", "latch"]
+    },
+    {
+      "checked": ["bell", "lamp"],
+      "result": ["fuse", "bell", "lamp"],
+      "locked": ["fuse"],
+      "unknown": ["latch"]
+    },
+    {
+      "checked": ["fuse", "bell", "lamp"],
+      "result": ["fuse", "bell", "lamp"],
+      "locked": ["fuse"],
+      "unknown": ["latch"]
+    },
+    {"checked":["latch"],"result":["latch"],"locked":[],"unknown":["fuse", "bell", "lamp"]},
+    {
+      "checked": ["fuse", "latch"],
+      "result": ["fuse", "latch"],
+      "locked": [],
+      "unknown": ["bell", "lamp"]
+    },
+    {
+      "checked": ["bell", "latch"],
+      "result": ["bell", "latch"],
+      "locked": [],
+      "unknown": ["fuse", "lamp"]
+    },
+    {
+      "checked": ["fuse", "bell", "latch"],
+      "result": ["fuse", "bell", "latch"],
+      "locked": [],
+      "unknown": ["lamp"]
+    },
+    {
+      "checked": ["lamp", "latch"],
+      "result": ["fuse", "lamp", "latch"],
+      "locked": ["fuse"],
+      "unknown": ["bell"]
+    },
+    {
+      "checked": ["fuse", "lamp", "latch"],
+      "result": ["fuse", "lamp", "latch"],
+      "locked": ["fuse"],
+      "unknown": ["bell"]
+    },
+    {
+      "checked": ["bell", "lamp", "latch"],
+      "result": ["fuse", "bell", "lamp", "latch"],
+      "locked": ["fuse"],
+      "unknown": []
+    },
+    {
+      "checked": ["fuse", "bell", "lamp", "latch"],
+      "result": ["fuse", "bell", "lamp", "latch"],
+      "locked": ["fuse"],
+      "unknown": []
+    }
+  ]
+}

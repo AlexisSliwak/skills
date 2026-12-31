@@ -1,0 +1,18 @@
+{
+  "facts": ["trade", "west"],
+  "rules": [],
+  "cases": [
+    {
+      "checked": []
+    },
+    {
+      "checked": ["trade"]
+    },
+    {
+      "checked": ["west"]
+    },
+    {
+      "checked": ["trade", "west"]
+    }
+  ]
+}

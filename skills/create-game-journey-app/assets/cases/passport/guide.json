@@ -1,0 +1,55 @@
+{
+  "title": "Midnight passport",
+  "scope": {
+    "kind": "finite",
+    "label": "Full passport",
+    "detail": "Four distinct stamps and the three-stop ribbon on one card. A second print of a stamp adds no credit."
+  },
+  "defaultGoal": "world",
+  "routeLabel": "Stamp stations",
+  "worldGoal": { "label": "Ink marks", "detail": "Count each of the four stamp designs once." },
+  "goals": [
+    {
+      "id": "admission", "label": "Night admission",
+      "detail": "Any three stamps open the gallery. A ribbon confirms admission even when the ink is hard to read.",
+      "targets": ["fern", "kite", "shell", "moon"], "minimum": 3
+    }
+  ],
+  "steps": [
+    {
+      "id": "fern", "title": "Fern", "world": true,
+      "description": "Open the first fold at the greenhouse door. Compare the upper left box with the brass frond before stamping.",
+      "safe": { "display": "open", "finish": "A leaf with five pairs of veins fills the upper left box." }
+    },
+    {
+      "id": "kite", "title": "Kite", "world": true,
+      "description": "Find the square press behind the wind vane. Turn the card so the tail points to the lower seam.",
+      "safe": { "display": "open", "finish": "A diamond with three knots sits in the upper right box." }
+    },
+    {
+      "id": "shell", "title": "Shell", "world": true,
+      "description": "At the fountain, compare the ridged press by the drain with the lower left box.",
+      "safe": { "display": "open", "finish": "A fan of seven ridges fills the lower left box." }
+    },
+    {
+      "id": "moon", "title": "Moon", "world": true,
+      "description": "At the gallery, lift the cover on the small stand. Align the last box with the bronze crescent.",
+      "safe": { "display": "open", "finish": "A crescent opens to the right in the lower right box." }
+    }
+  ],
+  "awards": [
+    {
+      "id": "ribbon", "title": "Three-stop ribbon",
+      "safe": { "display": "open", "finish": "The printed strip on this card has a silver ribbon." }
+    }
+  ],
+  "rules": [
+    { "from": ["fern", "kite", "shell", "moon"], "minimum": 3, "target": "ribbon", "reason": "The third different stamp prints the ribbon." }
+  ],
+  "constraints": [
+    { "when": "ribbon", "members": ["fern", "kite", "shell", "moon"], "min": 3, "symmetric": true, "reason": "At least three designs were stamped on this card." }
+  ],
+  "discoveryGroups": [
+    { "key": "ink", "label": "Stamps", "mode": "card", "ids": ["fern", "kite", "shell", "moon"] }
+  ]
+}

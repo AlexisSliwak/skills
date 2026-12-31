@@ -1,0 +1,11 @@
+{
+  "facts": ["top", "middle", "bottom"],
+  "constraints": [{ "members": ["top", "middle", "bottom"], "max": 1 }],
+  "cases": [
+    { "checked": [], "result": [] },
+    { "checked": ["top"], "result": ["top"] },
+    { "checked": ["middle"], "result": ["middle"] },
+    { "checked": ["bottom"], "result": ["bottom"] },
+    { "checked": ["top", "middle"], "conflict": true }
+  ]
+}

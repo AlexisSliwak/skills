@@ -1,0 +1,19 @@
+{
+  "title": "بطاقة  الورقة",
+  "scope": {
+    "kind": "finite",
+    "label": "One seal",
+    "detail": "Fill the single seal on the practice card."
+  },
+  "steps": [
+    {
+      "id": "stamp-12",
+      "title": "ورقة؟ — 12 (אור)",
+      "description": "اضغط اللوحة حين تتوهج الورقة. كرّر المحاولة إن لم تمتلئ.",
+      "safe": {
+        "display": "open",
+        "finish": "تمتلئ الورقة."
+      }
+    }
+  ]
+}

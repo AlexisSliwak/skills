@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "scope": "Synthetic race, one season.",
+  "clocks": [],
+  "omitted": {
+    "clocks": "Only track lengths and player counts have been verified."
+  },
+  "components": [
+    {
+      "id": "seat",
+      "basis": "A driver change requires two participants.",
+      "axes": {
+        "crew": ["one", "two"]
+      },
+      "audit": {
+        "crew": {
+          "varies": ["access", "routing", "presentation"],
+          "fixed": ["goals", "identity", "timing", "evidence", "risks", "presence", "mechanics"],
+          "outside": ["sources", "resources"],
+          "note": "Only availability and the drill explanation change."
+        }
+      },
+      "outputs": {
+        "reason": ["access", "routing", "presentation"]
+      },
+      "cases": [
+        {
+          "at": {
+            "crew": "one"
+          },
+          "expect": {
+            "reason": "Requires a second driver."
+          }
+        },
+        {
+          "at": {
+            "crew": "two"
+          },
+          "expect": {
+            "reason": null
+          }
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "division",
+      "options": ["drift", "rally", "sprint"],
+      "criteria": {
+        "laps": [2, 6, "min"],
+        "reward": [5, 15, "max"],
+        "grip": [1, 5, "max"],
+        "grade": [0, 100, "min"]
+      },
+      "clock": null,
+      "untimed": "No measured durations.",
+      "applies": "After qualification.",
+      "consequence": "Locks other divisions until next season.",
+      "recovery": "New season or change the planned order.",
+      "evidence": "Planning cannot prove an actual finish."
+    },
+    {
+      "id": "order",
+      "options": ["west", "draft"],
+      "criteria": {
+        "precision": [1, 5, "min"]
+      },
+      "clock": null,
+      "untimed": "No measured durations.",
+      "applies": "After qualification.",
+      "consequence": "Changes order only.",
+      "recovery": "New season or change the planned order.",
+      "evidence": "Planning cannot prove an actual finish."
+    }
+  ],
+  "walkthroughs": [
+    {
+      "name": "Two solo drills in the chosen order",
+      "goal": "warmup",
+      "checkpoints": [
+        {
+          "next": "qualify",
+          "count": [0, 2],
+          "avoid": ["switch"]
+        },
+        {
+          "set": {
+            "ctx-crew": "one",
+            "ctx-plan:order": "draft"
+          },
+          "next": "qualify",
+          "count": [0, 2],
+          "review": false
+        },
+        {
+          "play": "qualify",
+          "next": "draft",
+          "avoid": ["switch"],
+          "count": [0, 2]
+        },
+        {
+          "play": "draft",
+          "next": "west",
+          "avoid": ["switch"],
+          "count": [1, 2]
+        },
+        {
+          "play": "west",
+          "next": null,
+          "finished": true,
+          "count": [2, 2],
+          "unknown": ["switch"]
+        },
+        { "set": { "west": "todo" }, "count": [1, 2], "finished": false, "next": "west" }
+      ]
+    },
+    {
+      "name": "One platform, decision, season award and a contradictory correction",
+      "goal": "awards",
+      "checkpoints": [
+        {
+          "set": {
+            "ctx-platform": "arcade"
+          },
+          "next": "qualify",
+          "count": [0, 1]
+        },
+        {
+          "set": {
+            "qualify": "done"
+          },
+          "next": null,
+          "decision": "division",
+          "avoid": ["drift", "rally", "sprint"]
+        },
+        {
+          "set": {
+            "ctx-plan:division": "sprint",
+            "ctx-weight:division": "grip"
+          },
+          "next": "sprint",
+          "decision": null,
+          "review": false,
+          "unknown": ["sprint", "podium"]
+        },
+        {
+          "set": {
+            "sprint": "done"
+          },
+          "next": "final",
+          "count": [0, 1],
+          "avoid": ["drift", "rally"]
+        },
+        {
+          "set": {
+            "rally": "done"
+          },
+          "blocked": true,
+          "unknown": ["rally"],
+          "next": "final"
+        },
+        {
+          "set": {
+            "final": "done"
+          },
+          "next": null,
+          "gained": ["podium"],
+          "review": true,
+          "count": [1, 1],
+          "finished": true,
+          "unknown": ["badge-home"]
+        },
+        {
+          "set": {
+            "ctx-platform": "lounge"
+          },
+          "gained": ["badge-home"],
+          "lost": ["podium"],
+          "known": ["final"],
+          "review": true,
+          "count": [1, 1]
+        },
+        { "set": { "final": "todo" }, "lost": ["badge-home"], "count": [0, 1], "finished": false, "next": "final" }
+      ]
+    },
+    {
+      "name": "A full relay season on the home machine",
+      "goal": "everything",
+      "checkpoints": [
+        { "set": { "ctx-platform": "lounge", "ctx-crew": "two", "ctx-plan:division": "drift" }, "count": [0, 7], "next": "qualify" },
+        { "set": { "qualify": "done" }, "count": [1, 7], "next": "drift", "avoid": ["rally", "sprint"] },
+        { "set": { "drift": "done" }, "count": [2, 7], "next": "west" },
+        { "set": { "west": "done", "draft": "done" }, "next": "switch" },
+        { "set": { "switch": "done" }, "count": [5, 7], "next": "final" },
+        { "set": { "final": "done" }, "gained": ["badge-home"], "count": [7, 7], "finished": true, "next": null },
+        { "set": { "switch": "todo" }, "count": [6, 7], "finished": false, "next": "switch", "known": ["badge-home"] }
+      ]
+    },
+    {
+      "name": "Second driver joins after the first drill",
+      "goal": "warmup",
+      "checkpoints": [
+        {
+          "set": {
+            "qualify": "done",
+            "west": "done"
+          },
+          "next": "draft",
+          "avoid": ["switch"],
+          "count": [1, 2]
+        },
+        {
+          "set": {
+            "ctx-crew": "two",
+            "draft": "later"
+          },
+          "next": "switch",
+          "count": [1, 2],
+          "review": false
+        },
+        {
+          "set": {
+            "switch": "done"
+          },
+          "next": null,
+          "count": [2, 2],
+          "finished": true
+        }
+      ]
+    }
+  ]
+}

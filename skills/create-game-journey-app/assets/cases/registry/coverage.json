@@ -1,0 +1,12 @@
+{
+  "scope": "Synthetic dated sample from a rotating account card list",
+  "basis": {
+    "cards": "Two preserved results cards, independent of the guide."
+  },
+  "roster": {
+    "source": "cards",
+    "steps": [],
+    "awards": ["host", "pair"]
+  },
+  "noFamilies": "The results screen supplies award records only. No underlying mission details are verified."
+}

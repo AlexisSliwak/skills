@@ -1,0 +1,683 @@
+{
+  "version": 1,
+  "scope": "One physical card with a current selector, reversible controls and persistent squares.",
+  "components": [
+    {
+      "id": "gate",
+      "basis": "Upper and lower notches have opposite catches.",
+      "axes": {
+        "lever": [
+          "up",
+          "down"
+        ]
+      },
+      "audit": {
+        "lever": {
+          "varies": [
+            "routing",
+            "access",
+            "presentation"
+          ],
+          "fixed": [
+            "goals",
+            "identity",
+            "timing",
+            "evidence",
+            "risks",
+            "presence",
+            "mechanics"
+          ],
+          "outside": [
+            "sources",
+            "resources"
+          ],
+          "note": "Turning the selector shifts only the current press and corresponding instructions."
+        }
+      },
+      "outputs": {
+        "line": [
+          "access",
+          "routing",
+          "presentation"
+        ]
+      },
+      "cases": [
+        {
+          "at": {
+            "lever": "up"
+          },
+          "expect": {
+            "line": "upper"
+          }
+        },
+        {
+          "at": {
+            "lever": "down"
+          },
+          "expect": {
+            "line": "lower"
+          }
+        }
+      ]
+    }
+  ],
+  "clocks": [],
+  "decisions": [],
+  "omitted": {
+    "clocks": "No press is timed.",
+    "decisions": "The switch is freely reversible and only its current position matters."
+  },
+  "walkthroughs": [
+    {
+      "name": "Paper starts at top, misses, turns, finishes and corrects",
+      "goal": "everything",
+      "checkpoints": [
+        {
+          "set": {
+            "ctx-platform": "paper"
+          },
+          "count": [
+            0,
+            2
+          ],
+          "next": null,
+          "question": "ctx-lever",
+          "unknown": [
+            "7",
+            "02",
+            "seal:1",
+            "seal:2"
+          ]
+        },
+        {
+          "set": {
+            "ctx-lever": "up"
+          },
+          "count": [
+            0,
+            2
+          ],
+          "next": "7",
+          "avoid": [
+            "02"
+          ],
+          "minutes": {
+            "7": null,
+            "02": null
+          }
+        },
+        {
+          "set": {
+            "ctx-lever": "down"
+          },
+          "count": [
+            0,
+            2
+          ],
+          "next": "02",
+          "avoid": [
+            "7"
+          ],
+          "unknown": [
+            "7",
+            "02",
+            "seal:1",
+            "seal:2"
+          ]
+        },
+        {
+          "set": {
+            "ctx-lever": "up"
+          },
+          "count": [
+            0,
+            2
+          ],
+          "next": "7",
+          "avoid": [
+            "02"
+          ],
+          "unknown": [
+            "7",
+            "02",
+            "seal:1",
+            "seal:2"
+          ]
+        },
+        {
+          "play": "7",
+          "count": [
+            1,
+            2
+          ],
+          "next": null,
+          "known": [
+            "7"
+          ],
+          "unknown": [
+            "seal:1",
+            "seal:2",
+            "02"
+          ],
+          "review": false,
+          "gained": [],
+          "warnings": {}
+        },
+        {
+          "set": {
+            "ctx-lever": "down"
+          },
+          "count": [
+            1,
+            2
+          ],
+          "next": "02",
+          "known": [
+            "7"
+          ],
+          "finished": false
+        },
+        {
+          "play": "02",
+          "count": [
+            2,
+            2
+          ],
+          "next": null,
+          "known": [
+            "7",
+            "02"
+          ],
+          "unknown": [
+            "seal:1",
+            "seal:2"
+          ],
+          "finished": true,
+          "review": false,
+          "gained": []
+        },
+        {
+          "set": {
+            "02": "todo"
+          },
+          "count": [
+            1,
+            2
+          ],
+          "next": "02",
+          "lost": [],
+          "finished": false
+        },
+        {
+          "set": {
+            "seal:1": "done"
+          },
+          "blocked": true,
+          "count": [
+            1,
+            2
+          ],
+          "next": "02",
+          "unknown": [
+            "seal:1",
+            "seal:2"
+          ]
+        },
+        {
+          "play": "02",
+          "count": [
+            2,
+            2
+          ],
+          "next": null,
+          "finished": true
+        }
+      ]
+    },
+    {
+      "name": "Brass starts at bottom and completes both hinges",
+      "goal": "everything",
+      "checkpoints": [
+        {
+          "set": {
+            "ctx-platform": "brass"
+          },
+          "count": [
+            0,
+            4
+          ],
+          "next": null,
+          "question": "ctx-lever",
+          "unknown": [
+            "7",
+            "02",
+            "seal:1",
+            "seal:2"
+          ]
+        },
+        {
+          "set": {
+            "ctx-lever": "down"
+          },
+          "count": [
+            0,
+            4
+          ],
+          "next": "02",
+          "avoid": [
+            "7"
+          ],
+          "finished": false
+        },
+        {
+          "play": "02",
+          "count": [
+            2,
+            4
+          ],
+          "next": null,
+          "known": [
+            "02",
+            "seal:1"
+          ],
+          "unknown": [
+            "7",
+            "seal:2"
+          ],
+          "gained": [
+            "seal:1"
+          ],
+          "review": true,
+          "warnings": {}
+        },
+        {
+          "set": {
+            "ctx-lever": "up"
+          },
+          "count": [
+            2,
+            4
+          ],
+          "next": "7",
+          "known": [
+            "02",
+            "seal:1"
+          ],
+          "unknown": [
+            "7",
+            "seal:2"
+          ]
+        },
+        {
+          "play": "7",
+          "count": [
+            4,
+            4
+          ],
+          "next": null,
+          "known": [
+            "7",
+            "02",
+            "seal:1",
+            "seal:2"
+          ],
+          "gained": [
+            "seal:2"
+          ],
+          "review": true,
+          "finished": true
+        },
+        {
+          "set": {
+            "02": "todo"
+          },
+          "count": [
+            2,
+            4
+          ],
+          "next": null,
+          "known": [
+            "7",
+            "seal:1"
+          ],
+          "unknown": [
+            "02",
+            "seal:2"
+          ],
+          "lost": [
+            "seal:2"
+          ],
+          "finished": false
+        },
+        {
+          "set": {
+            "ctx-lever": "down"
+          },
+          "next": "02",
+          "count": [
+            2,
+            4
+          ],
+          "known": [
+            "7",
+            "seal:1"
+          ],
+          "finished": false
+        },
+        {
+          "play": "02",
+          "count": [
+            4,
+            4
+          ],
+          "next": null,
+          "gained": [
+            "seal:2"
+          ],
+          "finished": true
+        }
+      ]
+    },
+    {
+      "name": "A rubbed top plaque proves one anonymous register",
+      "goal": "everything",
+      "checkpoints": [
+        {
+          "set": {
+            "ctx-platform": "brass",
+            "ctx-lever": "up"
+          },
+          "count": [
+            0,
+            4
+          ],
+          "next": "7"
+        },
+        {
+          "set": {
+            "seal:1": "done"
+          },
+          "known": [
+            "seal:1"
+          ],
+          "unknown": [
+            "7",
+            "02",
+            "seal:2"
+          ],
+          "count": [
+            2,
+            4
+          ],
+          "identified": 1,
+          "unnamed": 1,
+          "verifyCredit": true,
+          "gained": [],
+          "review": false
+        },
+        {
+          "set": {
+            "ctx-lever": "down"
+          },
+          "known": [
+            "seal:1"
+          ],
+          "unknown": [
+            "7",
+            "02",
+            "seal:2"
+          ],
+          "count": [
+            2,
+            4
+          ],
+          "identified": 1,
+          "unnamed": 1,
+          "verifyCredit": true
+        },
+        {
+          "set": {
+            "02": "done"
+          },
+          "count": [
+            2,
+            4
+          ],
+          "known": [
+            "02",
+            "seal:1"
+          ],
+          "unknown": [
+            "7",
+            "seal:2"
+          ],
+          "review": false,
+          "gained": [],
+          "unnamed": 0,
+          "next": null
+        },
+        {
+          "set": {
+            "seal:1": "todo"
+          },
+          "count": [
+            2,
+            4
+          ],
+          "known": [
+            "02",
+            "seal:1"
+          ],
+          "unknown": [
+            "7",
+            "seal:2"
+          ],
+          "lost": [],
+          "next": null
+        },
+        {
+          "set": {
+            "02": "todo"
+          },
+          "count": [
+            0,
+            4
+          ],
+          "next": "02",
+          "unknown": [
+            "7",
+            "02",
+            "seal:1",
+            "seal:2"
+          ],
+          "lost": [
+            "seal:1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bottom plaque, edition conflict and independent support",
+      "goal": "awards",
+      "checkpoints": [
+        {
+          "set": {
+            "ctx-platform": "brass",
+            "ctx-lever": "down"
+          },
+          "count": [
+            0,
+            2
+          ],
+          "next": "02",
+          "finished": false
+        },
+        {
+          "set": {
+            "seal:2": "done"
+          },
+          "known": [
+            "7",
+            "02",
+            "seal:1",
+            "seal:2"
+          ],
+          "gained": [
+            "7",
+            "02",
+            "seal:1"
+          ],
+          "review": true,
+          "count": [
+            2,
+            2
+          ],
+          "next": null,
+          "finished": true
+        },
+        {
+          "set": {
+            "ctx-platform": "paper"
+          },
+          "blocked": true,
+          "count": [
+            2,
+            2
+          ],
+          "finished": true,
+          "next": null
+        },
+        {
+          "set": {
+            "7": "done"
+          },
+          "count": [
+            2,
+            2
+          ],
+          "gained": [],
+          "review": false,
+          "finished": true,
+          "next": null
+        },
+        {
+          "set": {
+            "seal:2": "todo"
+          },
+          "count": [
+            1,
+            2
+          ],
+          "known": [
+            "7",
+            "seal:1"
+          ],
+          "unknown": [
+            "02",
+            "seal:2"
+          ],
+          "lost": [
+            "02"
+          ],
+          "next": "02",
+          "finished": false
+        },
+        {
+          "play": "02",
+          "count": [
+            2,
+            2
+          ],
+          "gained": [
+            "seal:2"
+          ],
+          "review": true,
+          "finished": true,
+          "next": null
+        },
+        {
+          "set": {
+            "7": "todo"
+          },
+          "count": [
+            1,
+            2
+          ],
+          "lost": [
+            "seal:2"
+          ],
+          "finished": false,
+          "next": null
+        }
+      ]
+    },
+    {
+      "name": "Late arrival at the other press",
+      "goal": "everything",
+      "checkpoints": [
+        {
+          "set": {
+            "ctx-platform": "brass",
+            "ctx-lever": "down"
+          },
+          "count": [
+            0,
+            4
+          ],
+          "next": "02",
+          "finished": false
+        },
+        {
+          "set": {
+            "7": "done"
+          },
+          "count": [
+            2,
+            4
+          ],
+          "next": "02",
+          "known": [
+            "7",
+            "seal:1"
+          ],
+          "unknown": [
+            "02",
+            "seal:2"
+          ],
+          "review": true,
+          "gained": [
+            "seal:1"
+          ]
+        },
+        {
+          "play": "02",
+          "count": [
+            4,
+            4
+          ],
+          "next": null,
+          "gained": [
+            "seal:2"
+          ],
+          "finished": true
+        },
+        {
+          "set": {
+            "7": "todo",
+            "02": "todo"
+          },
+          "count": [
+            0,
+            4
+          ],
+          "lost": [
+            "seal:1",
+            "seal:2"
+          ],
+          "finished": false,
+          "next": "02"
+        }
+      ]
+    }
+  ]
+}

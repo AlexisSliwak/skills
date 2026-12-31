@@ -1,0 +1,7 @@
+interface:
+  display_name: "Create Game Journey App"
+  short_description: "Design and verify a companion for the way a game works"
+  default_prompt: "Use $create-game-journey-app to study my game's rules, design a local companion around my decisions, build it and verify the results."
+
+policy:
+  allow_implicit_invocation: false

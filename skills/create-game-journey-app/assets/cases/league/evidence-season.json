@@ -1,0 +1,164 @@
+{
+  "fixtures": [
+    {
+      "facts": ["rally", "drift", "sprint"],
+      "constraints": [
+        {
+          "members": ["rally", "drift", "sprint"],
+          "max": 1
+        }
+      ],
+      "cases": [
+        {
+          "checked": [],
+          "conflict": false
+        },
+        {
+          "checked": ["rally"],
+          "conflict": false
+        },
+        {
+          "checked": ["drift", "sprint"],
+          "conflict": true
+        }
+      ]
+    },
+    {
+      "facts": ["final", "podium", "badge-home"],
+      "context": {
+        "axes": {
+          "platform": ["arcade", "lounge"]
+        }
+      },
+      "rules": [
+        {
+          "target": "podium",
+          "from": ["final"],
+          "context": {
+            "platform": "arcade"
+          }
+        },
+        {
+          "target": "badge-home",
+          "from": ["final"],
+          "context": {
+            "platform": "lounge"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "members": ["podium"],
+          "max": 0,
+          "context": {
+            "platform": "lounge"
+          }
+        },
+        {
+          "members": ["badge-home"],
+          "max": 0,
+          "context": {
+            "platform": "arcade"
+          }
+        }
+      ],
+      "cases": [
+        {
+          "checked": [],
+          "observed": {},
+          "conflict": false
+        },
+        {
+          "checked": [],
+          "observed": {
+            "platform": "arcade"
+          },
+          "conflict": false
+        },
+        {
+          "checked": [],
+          "observed": {
+            "platform": "lounge"
+          },
+          "conflict": false
+        },
+        {
+          "checked": ["final"],
+          "observed": {},
+          "conflict": false
+        },
+        {
+          "checked": ["final"],
+          "observed": {
+            "platform": "arcade"
+          },
+          "conflict": false
+        },
+        {
+          "checked": ["final"],
+          "observed": {
+            "platform": "lounge"
+          },
+          "conflict": false
+        },
+        {
+          "checked": ["podium"],
+          "observed": {},
+          "conflict": false
+        },
+        {
+          "checked": ["podium"],
+          "observed": {
+            "platform": "arcade"
+          },
+          "conflict": false
+        },
+        {
+          "checked": ["podium"],
+          "observed": {
+            "platform": "lounge"
+          },
+          "conflict": true
+        },
+        {
+          "checked": ["badge-home"],
+          "observed": {},
+          "conflict": false
+        },
+        {
+          "checked": ["badge-home"],
+          "observed": {
+            "platform": "arcade"
+          },
+          "conflict": true
+        },
+        {
+          "checked": ["badge-home"],
+          "observed": {
+            "platform": "lounge"
+          },
+          "conflict": false
+        },
+        {
+          "checked": ["podium", "badge-home"],
+          "observed": {},
+          "conflict": true
+        },
+        {
+          "checked": ["podium", "badge-home"],
+          "observed": {
+            "platform": "arcade"
+          },
+          "conflict": true
+        },
+        {
+          "checked": ["podium", "badge-home"],
+          "observed": {
+            "platform": "lounge"
+          },
+          "conflict": true
+        }
+      ]
+    }
+  ]
+}

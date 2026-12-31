@@ -1,0 +1,28 @@
+{
+  "facts": [
+    "press",
+    "lamp"
+  ],
+  "rules": [],
+  "cases": [
+    {
+      "checked": []
+    },
+    {
+      "checked": [
+        "press"
+      ]
+    },
+    {
+      "checked": [
+        "lamp"
+      ]
+    },
+    {
+      "checked": [
+        "press",
+        "lamp"
+      ]
+    }
+  ]
+}

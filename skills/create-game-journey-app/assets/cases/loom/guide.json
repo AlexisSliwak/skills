@@ -1,0 +1,175 @@
+{
+  "title": "Echo Loom — Pressing Card",
+  "scope": {
+    "kind": "finite",
+    "label": "One card",
+    "detail": "Check both Fold squares. Brass adds two gold plaques. A switch or a failed hit adds nothing. Separate cards use separate records."
+  },
+  "routeLabel": "Registers",
+  "runLabels": {
+    "card": "Pressing card"
+  },
+  "platforms": [
+    {
+      "id": "paper",
+      "label": "Paper card"
+    },
+    {
+      "id": "brass",
+      "label": "Brass card",
+      "award": "Plaques"
+    }
+  ],
+  "settings": [
+    {
+      "id": "lever",
+      "label": "Selector",
+      "inspect": "Read the pointer between the two presses. Does it point up or down?",
+      "values": {
+        "down": "Down",
+        "up": "Up"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "gate",
+      "axes": [
+        "lever"
+      ],
+      "base": {
+        "line": "upper"
+      },
+      "layers": [
+        {
+          "when": {
+            "lever": "down"
+          },
+          "set": {
+            "line": "lower"
+          },
+          "basis": "The lower catch only punches with a down pointer."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "7",
+      "title": "Fold",
+      "description": "With the pointer up, squeeze the top press. If you hear a beep, align the pointer upward and try again.",
+      "safe": {
+        "display": "open",
+        "finish": "A permanent square appears on the left of the top line."
+      },
+      "adapt": {
+        "hold": {
+          "by": "line",
+          "cases": {
+            "upper": null,
+            "lower": "Turn the pointer up to punch the top line."
+          }
+        }
+      }
+    },
+    {
+      "id": "02",
+      "title": "Fold",
+      "description": "With the pointer down, squeeze the bottom press. If you hear a beep, align the pointer downward and try again.",
+      "safe": {
+        "display": "open",
+        "finish": "A permanent square appears on the right of the bottom line."
+      },
+      "adapt": {
+        "hold": {
+          "by": "line",
+          "cases": {
+            "upper": "Turn the pointer down to punch the bottom line.",
+            "lower": null
+          }
+        }
+      }
+    }
+  ],
+  "awards": [
+    {
+      "id": "seal:1",
+      "title": "Glittering Shuttle",
+      "description": "On Brass open the top hinge and look for the first inscription. Reinspect the card if the hinge is blank.",
+      "platforms": [
+        "brass"
+      ],
+      "safe": {
+        "display": "protected",
+        "explicitReveal": true,
+        "title": "Plaque 1",
+        "hint": "Locate the small top hinge on the brass card.",
+        "finish": "The top numeral 1 is permanently gold."
+      }
+    },
+    {
+      "id": "seal:2",
+      "title": "Glittering Shuttle",
+      "description": "On Brass open the bottom hinge and look for the second inscription. Reinspect the card if the hinge is blank.",
+      "platforms": [
+        "brass"
+      ],
+      "safe": {
+        "display": "protected",
+        "explicitReveal": true,
+        "title": "Plaque 2",
+        "hint": "Locate the wide bottom hinge on the brass card.",
+        "finish": "The bottom numeral 2 is permanently gold."
+      }
+    }
+  ],
+  "rules": [
+    {
+      "from": [
+        "7",
+        "02"
+      ],
+      "minimum": 1,
+      "target": "seal:1",
+      "reason": "A permanent notch on either line gilds the top number on Brass."
+    },
+    {
+      "from": [
+        "7",
+        "02"
+      ],
+      "target": "seal:2",
+      "reason": "Both permanent notches gild the bottom number on Brass."
+    },
+    {
+      "from": [
+        "seal:2"
+      ],
+      "target": "7",
+      "reason": "The bottom number needs the top square."
+    },
+    {
+      "from": [
+        "seal:2"
+      ],
+      "target": "02",
+      "reason": "The bottom number needs the bottom square."
+    }
+  ],
+  "constraints": [
+    {
+      "when": "seal:1",
+      "members": [
+        "7",
+        "02"
+      ],
+      "min": 1,
+      "reason": "The gold top number requires one or both squares."
+    }
+  ],
+  "testEntry": "7",
+  "testSetup": {
+    "ctx-platform": "brass",
+    "ctx-lever": "up"
+  }
+}
