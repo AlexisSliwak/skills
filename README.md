@@ -31,7 +31,9 @@ Updates run when you invoke the command. No background service is installed.
 
 ## Docker Lifecycle
 
-[Docker Lifecycle](skills/docker-lifecycle/SKILL.md) helps an agent track the Docker resources it creates, clean up temporary jobs and preserve persistent data, shared services and build caches. The bundled inventory script is read-only. The agent makes cleanup decisions while it is working. Closing a session does not trigger a cleanup job.
+[Docker Lifecycle](skills/docker-lifecycle/SKILL.md) lets an agent clean up verified, disposable resources it created for a task without prompting for each one. It preserves requested previews and shared data. If ownership or impact is unclear, the agent asks for explicit approval before proceeding with the affected resources. An earlier approval for the same action and consequences still counts.
+
+The inventory script is read-only. The skill guides the agent while it works. It cannot enforce Docker permissions or trigger cleanup after a session closes.
 
 Use a working Docker CLI and engine, Bash, OpenSSL for generating task IDs, and Docker Compose for multi-service stacks. In a new Codex session, try the following prompt.
 
