@@ -1,0 +1,4 @@
+interface:
+  display_name: "Docker Lifecycle"
+  short_description: "Manage task-owned Docker resources and preserve shared data"
+  default_prompt: "Use $docker-lifecycle to run this task in Docker and clean up its temporary resources safely."
