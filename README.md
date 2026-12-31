@@ -1,28 +1,30 @@
-# Alexis Skills
+# Skills
 
 A collection of [Agent Skills](https://agentskills.io/) for coding agents. Each skill lives in its own folder under [skills](skills).
 
 ## Install or refresh the collection
 
-Use Git and a current Node.js LTS release with npm and npx. The commands below were tested with Node.js 24 and the [Skills CLI](https://github.com/vercel-labs/skills) 1.13.1.
+Use Git and a current Node.js LTS release with npm and npx. These commands were tested with Node.js 24 and the [Skills CLI](https://github.com/vercel-labs/skills) 1.13.1.
 
 ```bash
-npx --yes skills@latest add AlexisSliwak/alexis-skills -g -s '*' -y
+npx --yes skills@latest add AlexisSliwak/skills -g -s '*' -y
 ```
+
+`npx` runs the version of Vercel's `skills` CLI tagged [`latest` on npm](https://docs.npmjs.com/cli/v11/commands/npm-dist-tag/). `AlexisSliwak/skills` is the GitHub repository the CLI downloads from.
 
 This installs every skill globally for the selected or detected agents without prompts. Run it again to refresh the collection, including new skills. Keep the quotes around `'*'` so Bash passes the wildcard to the CLI. Installation can replace local edits to skills with the same name.
 
 To install only Docker Lifecycle for Codex, use this instead.
 
 ```bash
-npx --yes skills@latest add AlexisSliwak/alexis-skills -g -a codex -s docker-lifecycle -y
+npx --yes skills@latest add AlexisSliwak/skills -g -a codex -s docker-lifecycle -y
 ```
 
 Check the global list for `docker-lifecycle`. Once installed from GitHub, you can update the skills you already selected from this repository.
 
 ```bash
 npx --yes skills@latest list -g
-npx --yes skills@latest update -g --source AlexisSliwak/alexis-skills -y
+npx --yes skills@latest update -g --source AlexisSliwak/skills -y
 ```
 
 Updates run when you invoke the command. No background service is installed.
