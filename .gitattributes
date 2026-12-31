@@ -2,3 +2,4 @@
 *.sh text eol=lf
 *.md text eol=lf
 *.yaml text eol=lf
+skills/create-game-journey-app/** text=auto eol=lf

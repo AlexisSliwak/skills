@@ -52,6 +52,25 @@ class GameJourneyInstall(unittest.TestCase):
         self.assertIn(DOCKER, listing)
         self.assertFalse(self.skills.exists())
 
+    def test_checkout_preserves_the_same_bytes_on_windows(self):
+        # A local CLI install skips the Git checkout used for a GitHub source.
+        paths = subprocess.check_output(["git", "ls-files", "-z", "--", f"skills/{GAME}"], cwd=ROOT)
+
+        def checkout(autocrlf):
+            export = self.workspace / autocrlf
+            export.mkdir()
+            subprocess.run(
+                ["git", "-c", f"core.autocrlf={autocrlf}", "checkout-index",
+                 f"--prefix={export.as_posix()}/", "-z", "--stdin"],
+                input=paths, cwd=ROOT, check=True,
+            )
+            return contents(export / "skills" / GAME)
+
+        windows, unix = checkout("true"), checkout("input")
+        self.assertIn("scripts/create_project.py", windows)
+        self.assertEqual(windows.keys(), unix.keys())
+        self.assertEqual([p for p in windows if windows[p] != unix[p]], [])
+
     def test_install_and_refresh_one_skill(self):
         def install(name):
             self.add("--project", "--agent", "codex", "--skill", name, "--copy", "-y")
